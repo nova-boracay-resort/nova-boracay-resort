@@ -190,11 +190,10 @@ def admin():
 def update_booking(booking_id):
     csrf_protect()
     status = request.form.get("status")
-    payment = request.form.get("payment_status")
-    if status not in ("Pending", "Confirmed", "Cancelled") or payment not in ("Unpaid", "Paid", "Refunded"):
+    if status not in ("Pending", "Confirmed", "Cancelled"):
         abort(400)
     with db() as c:
-        c.execute("UPDATE bookings SET status=%s,payment_status=%s WHERE id=%s", (status, payment, booking_id))
+        c.execute("UPDATE bookings SET status=%s WHERE id=%s", (status, booking_id))
     flash("Booking updated.")
     return redirect(url_for("admin"))
 
