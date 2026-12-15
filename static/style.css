@@ -401,3 +401,21 @@ button[aria-busy="true"]{opacity:.75;cursor:wait}
 .nova-christmas .christmas-signoff span{display:block;margin-top:7px;font:600 .62rem 'DM Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#d3dfd9}
 @media(max-width:760px){.nova-christmas{padding:55px 6%}.nova-christmas .christmas-inner{grid-template-columns:1fr;gap:30px}.nova-christmas .christmas-photo{min-height:330px}.nova-christmas .christmas-benefits{grid-template-columns:1fr;margin-top:38px}.nova-christmas .christmas-benefits article,.nova-christmas .christmas-benefits article:first-child{padding:22px 0;border-right:0;border-bottom:1px solid #ffffff30}.nova-christmas .christmas-benefits article:last-child{border-bottom:0}.nova-christmas .christmas-copy h2{font-size:3.35rem}}
 @media(prefers-reduced-motion:reduce){.nova-christmas *{scroll-behavior:auto}}
+
+/* Reservation fee and welcome-perk presentation */
+.reservation-policy-card,.welcome-freebies{margin:18px 0;padding:22px 24px;background:#f6f3eb;border:1px solid #e5ddcd;border-radius:3px;color:#183b36}
+.reservation-policy-card strong{display:block;font-family:'Playfair Display',serif;font-size:1.65rem;margin:4px 0 8px}
+.reservation-policy-card p:not(.eyebrow),.welcome-freebies small{font-size:.78rem;line-height:1.75;color:#66736d}
+.welcome-freebies h3{font-family:'Playfair Display',serif;font-size:1.55rem;margin:5px 0 10px}
+.welcome-freebies ul{margin:0 0 10px;padding-left:20px;display:grid;gap:6px;font-size:.84rem;color:#40564f}
+.welcome-freebies .eyebrow,.reservation-policy-card .eyebrow{color:#9b7845}
+.reservation-terms{margin:75px 0;padding:clamp(26px,5vw,54px);background:#f7f5ef}
+.reservation-terms>h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);margin:8px 0 28px}
+.reservation-terms>h2 em{color:#a88755}
+.terms-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.terms-grid article{padding:22px;background:#fff;border-top:2px solid #c5a777}
+.terms-grid article>span{font-size:.62rem;letter-spacing:.13em;color:#9b7845}
+.terms-grid h3{font-family:'Playfair Display',serif;font-size:1.35rem;margin:14px 0 8px}
+.terms-grid p{font-size:.8rem;line-height:1.75;color:#66736d;margin:0}
+.guide-freebies{margin:0 0 65px}
+@media(max-width:700px){.reservation-policy-card,.welcome-freebies{padding:18px}.terms-grid{grid-template-columns:1fr}.reservation-terms{margin:48px 0;padding:28px 20px}}
