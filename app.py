@@ -92,6 +92,27 @@ def home():
         rooms = c.execute("SELECT * FROM rooms ORDER BY id").fetchall()
     return render_template("index.html", rooms=rooms)
 
+
+SECTION_PAGES = {
+    "stay": {"title":"Stay","kicker":"YOUR PLACE IN PARADISE","description":"Explore room options at NOVA Boracay Resort. Room availability, final rates and inclusions are confirmed directly by NOVA."},
+    "explore": {"title":"Explore Boracay","kicker":"THE ISLAND AWAITS","description":"Discover beaches, coastal scenery and island tours. Confirm tour operators, schedules, prices and safety details before making arrangements."},
+    "experience": {"title":"Island Experiences","kicker":"MAKE MEMORIES","description":"Plan meaningful island moments—from beach days to ocean adventures and sunset views."},
+    "spa": {"title":"Spa & Massage","kicker":"RELAX & RECHARGE","description":"Take a pause during your island escape. Contact NOVA to ask about available spa and massage services, prices and schedules."},
+    "promos": {"title":"Christmas & Stay Promos","kicker":"SEASONAL CELEBRATIONS","description":"Enjoy seasonal inspiration and recommended stay offers. All rates, availability and campaign mechanics are subject to official confirmation."},
+    "guest-guide": {"title":"Guest Guide","kicker":"PLAN WITH CONFIDENCE","description":"Helpful steps for choosing a room, sending your dates and understanding NOVA's reservation and payment process."},
+}
+
+@app.get("/section/<slug>")
+def section(slug):
+    page = SECTION_PAGES.get(slug)
+    if not page:
+        abort(404)
+    rooms = []
+    if slug == "stay":
+        with db() as c:
+            rooms = c.execute("SELECT * FROM rooms ORDER BY id").fetchall()
+    return render_template("section.html", page=page, slug=slug, rooms=rooms)
+
 @app.post("/book")
 def book():
     csrf_protect()
