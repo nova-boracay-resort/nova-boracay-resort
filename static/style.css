@@ -98,3 +98,29 @@
 .raffle-prize strong{color:#f2d9a7;font-size:clamp(1.6rem,4vw,2.1rem)}
 .share-feedback{color:#f3e7d1}
 @media(max-width:700px){.christmas-scene{min-height:135px;gap:10px}.scene-sparkles{letter-spacing:0}.bottom-garland{font-size:.65rem}}
+
+/* Refined motion across the page */
+@keyframes gentleGlow{0%,100%{filter:drop-shadow(0 0 0 #f0d39a00)}50%{filter:drop-shadow(0 0 13px #f0d39a55)}}
+@keyframes festiveDrift{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+.hero-shade{animation:shadeBreath 12s ease-in-out infinite alternate}
+@keyframes shadeBreath{from{opacity:.88}to{opacity:1}}
+.room-card,.promo-card,.guide-card,.booking-panel,.payment-explainer{transition:transform .35s ease,box-shadow .35s ease}
+.room-card:hover,.promo-card:hover,.payment-explainer:hover{transform:translateY(-5px);box-shadow:0 22px 48px #153c3920}
+.christmas-garland{animation:gentleGlow 3.5s ease-in-out infinite}
+.scene-tree,.scene-car{animation:festiveDrift 4.5s ease-in-out infinite}
+.scene-gifts{animation:softFloat 5s ease-in-out infinite;animation-delay:.7s}
+.payment-explainer{margin-top:30px;padding:28px;background:#fff;border-left:4px solid var(--gold);box-shadow:0 14px 36px #153c3910}
+.payment-explainer h3{font-size:1.8rem;margin:0 0 20px}
+.payment-steps{list-style:none;padding:0;margin:0;display:grid;gap:15px}
+.payment-steps li{display:grid;gap:4px;padding:0 0 13px;border-bottom:1px solid #e8e6de}
+.payment-steps b{font-size:.88rem;color:var(--deep)}
+.payment-steps span,.payment-example small{font-size:.76rem;line-height:1.65;color:var(--muted)}
+.payment-example{display:grid;gap:6px;margin-top:20px;padding:18px;background:#f5f1e8}
+.payment-example span{font-size:.62rem;letter-spacing:.15em;color:#987342;text-transform:uppercase}
+.payment-example strong{font-family:'Playfair Display',serif;font-size:1.35rem}
+.payment-safety,.admin-payment-note{padding:14px 16px;background:#eef5f1;border-left:3px solid #39786d;color:#244b43;font-size:.78rem;line-height:1.7}
+.payment-form-note{padding:15px;background:#f5f1e8;line-height:1.7}
+.confirmation-payment{padding:22px;background:#fff;margin:24px 0;border-left:4px solid var(--gold)}
+.confirmation-payment li{line-height:1.7;margin:8px 0}
+.admin-payment-note{margin:14px 0 24px}
+@media(prefers-reduced-motion:reduce){.hero-shade,.christmas-garland,.scene-tree,.scene-car,.scene-gifts{animation:none!important}}
