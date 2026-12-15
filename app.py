@@ -1,7 +1,8 @@
 import os
 import re
 import secrets
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 from functools import wraps
 
 import psycopg
@@ -105,7 +106,7 @@ def book():
         room_id = int(request.form["room_id"])
         if not guest or len(guest) > 120 or not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email) or len(email) > 254 or len(phone) > 40:
             raise ValueError()
-        if ci < date.today() or co <= ci or guests < 1 or qty < 1 or qty > 20:
+        if ci < datetime.now(ZoneInfo("Asia/Manila")).date() or co <= ci or guests < 1 or qty < 1 or qty > 20:
             raise ValueError()
     except (KeyError, ValueError):
         flash("Please check your booking details and dates.")
@@ -132,7 +133,7 @@ def book():
                VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
             (ref, guest, email, phone, ci, co, guests, qty, room_id, total),
         )
-    return render_template("confirmation.html", reference=ref, total=total)
+    return render_template("confirmation.html", reference=ref, total=total, deposit_estimate=total / 2)
 
 @app.get("/health")
 def health():
