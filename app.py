@@ -221,6 +221,12 @@ def submit_guest_request():
             or (email and (len(email) > 254 or not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email)))
             or category not in REQUEST_AUTO_REPLIES or len(preferred_date) > 40
             or not message or len(message) > 2000):
+        phone_digits = re.sub(r"\D", "", phone)
+        if phone_digits.startswith("0") and len(phone_digits) == 11:
+            phone_digits = "63" + phone_digits[1:]
+        if not 8 <= len(phone_digits) <= 15:
+            raise ValueError()
+        phone = phone_digits
             raise ValueError()
     except ValueError:
         flash("Pakisuri ang iyong pangalan, contact number at mensahe.")
