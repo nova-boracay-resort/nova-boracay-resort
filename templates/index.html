@@ -120,7 +120,7 @@
  <div class="booking-panel reveal"><p class="eyebrow">BOOK YOUR STAY</p><h3>Reservation request</h3><form method="post" action="/book">
   <input type="hidden" name="_csrf_token" value="{{ session.get('_csrf_token','') }}">
   <label>Full name<input name="guest" autocomplete="name" placeholder="Your full name" required></label>
-  <div class="formgrid"><label>Email address<input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label><label>Phone number<input name="phone" autocomplete="tel" placeholder="+63"></label></div>
+  <div class="formgrid"><label>Email address<input type="email" name="email" autocomplete="email" placeholder="Email Address" required></label><label>Phone number<input name="phone" autocomplete="tel" placeholder="+63"></label></div>
   <div class="formgrid"><label>Check-in<input type="date" name="checkin" required></label><label>Check-out<input type="date" name="checkout" required></label></div>
   <div class="formgrid"><label>Guests<input type="number" name="guests" min="1" value="2" required></label><label>Rooms<input type="number" name="rooms" min="1" value="1" required></label></div>
   <label>Room type<select name="room_id" required>{% for r in rooms %}<option value="{{r.id}}">{{r.name}} · Max {{r.capacity}} guests per room</option>{% endfor %}</select></label>
