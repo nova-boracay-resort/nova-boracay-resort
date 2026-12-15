@@ -100,6 +100,7 @@ SECTION_PAGES = {
     "spa": {"title":"Spa & Massage","kicker":"RELAX & RECHARGE","description":"Take a pause during your island escape. Contact NOVA to ask about available spa and massage services, prices and schedules."},
     "promos": {"title":"Christmas & Stay Promos","kicker":"SEASONAL CELEBRATIONS","description":"Enjoy seasonal inspiration and recommended stay offers. All rates, availability and campaign mechanics are subject to official confirmation."},
     "guest-guide": {"title":"Guest Guide","kicker":"PLAN WITH CONFIDENCE","description":"Helpful steps for choosing a room, sending your dates and understanding NOVA's reservation and payment process."},
+    "contact-booking": {"title":"Contact & Booking","kicker":"WE'RE HERE TO HELP","description":"Send your reservation request or contact NOVA about room availability, rates, spa services and your Boracay stay."},
 }
 
 @app.get("/section/<slug>")
@@ -108,7 +109,7 @@ def section(slug):
     if not page:
         abort(404)
     rooms = []
-    if slug == "stay":
+    if slug in ("stay", "contact-booking"):
         with db() as c:
             rooms = c.execute("SELECT * FROM rooms ORDER BY id").fetchall()
     return render_template("section.html", page=page, slug=slug, rooms=rooms)
