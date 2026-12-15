@@ -1,1 +1,82 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOVA Boracay Resort | Reservations</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head><body><header><a class="brand" href="/">NOVA <span>BORACAY</span></a><nav><a href="#rooms">Rooms</a><a href="#discover">Explore Boracay</a><a href="#book">Reservations</a><a href="/admin/login">Admin</a></nav></header><main><section class="hero"><p class="eyebrow">YOUR ISLAND ESCAPE · BORACAY, AKLAN</p><h1>Find your island<br>state of mind.</h1><p>White sands, clear blue water, and the warm island welcome of Boracay.</p><a class="button" href="#book">Plan your stay</a></section>{% with messages=get_flashed_messages() %}{% if messages %}<div class="notice">{% for m in messages %}<p>{{m}}</p>{% endfor %}</div>{% endif %}{% endwith %}<section id="rooms"><p class="eyebrow">ACCOMMODATION</p><h2>Find your room</h2><div class="cards">{% for r in rooms %}<article class="card"><div class="photo"></div><h3>{{r.name}}</h3><p>{{r.description}}</p><p>Up to {{r.capacity}} guests · {{r.quantity}} room(s)</p><strong>{% if r.rate %}₱{{'%.2f'|format(r.rate)}} / night{% else %}Rate to be confirmed{% endif %}</strong></article>{% endfor %}</div></section><section id="discover" class="discover"><p class="eyebrow">THE ISLAND OF BORACAY</p><h2>Explore the island</h2><p class="intro">A few of Boracay’s best-known coastal views, from the famous White Beach to quieter coves and island-hopping shores.</p><div class="gallery"><figure><img src="https://gttp.images.tshiftcdn.com/431246/x/0/enjoy-boracay-s-white-beach-with-its-pristine-white-sand-crystal-clear-waters-and-stunning-sunsets.jpg?crop=1.91%3A1&fit=crop&width=1200" alt="Aerial view of Boracay White Beach"><figcaption><strong>White Beach</strong><span>Iconic white sand and turquoise water</span></figcaption></figure><figure><img src="https://static.aviasales.com/psgr-v2/Puka_Shell_Beach_72965f4462.jpg" alt="Puka Shell Beach in Boracay"><figcaption><strong>Puka Shell Beach</strong><span>A quieter stretch of sand and sea</span></figcaption></figure><figure><img src="https://ik.imagekit.io/tvlk/xpe-asset/AyJ40ZAo1DOyPyKLZ9c3RGQHTP2oT4ZXW%2BQmPVVkFQiXFSv42UaHGzSmaSzQ8DO5QIbWPZuF%2BVkYVRk6gh-Vg4ECbfuQRQ4pHjWJ5Rmbtkk%3D/8789536700966/Boracay-Island-Hopping-Day-Tour-Puka-Beach-Tambisaan-Beach-Coral-Garden-Crocodile-Island-Ilig-Iligan-Beach-Philippines-51fe27bc-b671-4b96-a9f2-950c74d87152.jpeg?_src=imagekit&tr=c-at_max" alt="Traditional outrigger boats at Boracay shore"><figcaption><strong>Island Hopping</strong><span>Traditional boats and clear coastal waters</span></figcaption></figure></div><p class="photo-note">Destination photos are illustrative Boracay scenery, not photographs of NOVA’s rooms or property.</p></section><section id="book" class="booking"><p class="eyebrow">BOOK YOUR STAY</p><h2>Reservation request</h2><p>Submitting this form sends a request; it does not confirm availability or payment.</p><form method="post" action="/book"><label>Full name<input name="guest" required></label><label>Email<input type="email" name="email" required></label><label>Phone<input name="phone"></label><div class="formgrid"><label>Check-in<input type="date" name="checkin" required></label><label>Check-out<input type="date" name="checkout" required></label><label>Guests<input type="number" name="guests" min="1" value="5" required></label><label>Rooms<input type="number" name="rooms" min="1" value="1" required></label></div><label>Room type<select name="room_id" required>{% for r in rooms %}<option value="{{r.id}}">{{r.name}} (max {{r.capacity}} guests per room)</option>{% endfor %}</select></label><button class="button" type="submit">Submit reservation request</button></form></section></main><footer>© NOVA Boracay Resort · Destination imagery: Guide to the Philippines, Aviasales and Traveloka. Replace with property-owned room and resort photos before launch.</footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103f3b">
+<meta name="description" content="Discover Boracay and send a reservation request to NOVA Boracay Resort.">
+<title>NOVA Boracay Resort | Island Escape & Reservations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+<header class="site-header" id="top">
+  <a class="brand" href="#top" aria-label="NOVA Boracay Resort home">NOVA <span>BORACAY RESORT</span></a>
+  <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <nav class="main-nav" aria-label="Main navigation">
+    <a href="#top">Home</a><a href="#rooms">Stay</a><a href="#discover">Explore</a><a href="#features">Experience</a><a href="#book">Contact & Booking</a><a class="nav-book" href="#book">Book Now <span>↗</span></a>
+  </nav>
+</header>
+<main>
+<section class="hero">
+ <div class="hero-shade"></div><div class="hero-content reveal">
+  <p class="eyebrow light">YOUR ISLAND ESCAPE · BORACAY, AKLAN</p>
+  <h1>Find your island<br><em>state of mind.</em></h1>
+  <p class="hero-copy">A tropical escape begins with the right stay. Discover Boracay’s beaches, blue waters, and unforgettable island moments.</p>
+  <div class="hero-actions"><a class="button button-gold" href="#book">Plan your stay <span>↗</span></a><a class="text-link" href="#discover">Explore Boracay <span>↓</span></a></div>
+ </div>
+ <a class="scroll-cue" href="#intro">SCROLL TO DISCOVER <span>↓</span></a>
+ <div class="hero-tag"><span>PHILIPPINES</span><b>BORACAY ISLAND</b></div>
+</section>
+{% with messages=get_flashed_messages() %}{% if messages %}<div class="notice">{% for m in messages %}<p>{{m}}</p>{% endfor %}</div>{% endif %}{% endwith %}
+<section class="intro-section" id="intro">
+ <div class="intro-mark reveal"><span class="eyebrow">WELCOME TO NOVA</span><span class="mark-line"></span></div>
+ <div class="intro-copy reveal"><h2>Slow down.<br><em>Sea more.</em></h2><p>Let the island set the pace. From powder-soft shores to calm coves and ocean adventures, Boracay is a destination worth exploring.</p><a class="under-link" href="#discover">Discover the island <span>↗</span></a></div>
+ <div class="intro-number">01 <span>/ THE ISLAND</span></div>
+</section>
+<section id="rooms" class="stay-section">
+ <div class="section-heading reveal"><div><p class="eyebrow">YOUR PLACE IN PARADISE</p><h2>Find your <em>stay.</em></h2></div><p>Choose your room and send a reservation request. Final room details and rates will be confirmed by NOVA.</p></div>
+ <div class="room-grid">
+ {% for r in rooms %}
+ <article class="room-card reveal">
+  <div class="room-art"><div class="room-art-label">NOVA · BORACAY</div><span class="room-art-icon">⌂</span><span class="room-art-caption">ROOM DETAILS</span></div>
+  <div class="room-info"><div><p class="eyebrow">ACCOMMODATION</p><h3>{{r.name}}</h3></div><p>{{r.description}}</p><div class="room-meta"><span>Up to {{r.capacity}} guests</span><span>{{r.quantity}} room(s)</span></div><div class="room-bottom"><strong>{% if r.rate %}₱{{'%.2f'|format(r.rate)}} <small>/ night</small>{% else %}Rate to be confirmed{% endif %}</strong><a href="#book" class="circle-link" aria-label="Check availability for {{r.name}}">↗</a></div></div>
+ </article>
+ {% endfor %}
+ </div>
+ <p class="small-note">Room illustrations are placeholders, not photographs of the actual accommodation. Please confirm room photos, rates, and inclusions before publishing.</p>
+</section>
+<section id="discover" class="discover-section">
+ <div class="section-heading reveal"><div><p class="eyebrow">THE ISLAND OF BORACAY</p><h2>Somewhere between<br><em>blue & beautiful.</em></h2></div><p>Explore some of the island’s best-known coastal scenery. Tap any photo to view it larger.</p></div>
+ <div class="gallery">
+  <button class="gallery-item gallery-tall reveal" type="button" data-full="https://gttp.images.tshiftcdn.com/431246/x/0/enjoy-boracay-s-white-sand-crystal-clear-waters-and-stunning-sunsets.jpg?crop=1.91%3A1&fit=crop&width=1200" data-caption="White Beach · Boracay"><img loading="lazy" src="https://gttp.images.tshiftcdn.com/431246/x/0/enjoy-boracay-s-white-sand-crystal-clear-waters-and-stunning-sunsets.jpg?crop=1.91%3A1&fit=crop&width=1200" alt="White Beach, Boracay"><span class="gallery-caption"><b>01 / White Beach</b><i>View photo ↗</i></span></button>
+  <button class="gallery-item reveal" type="button" data-full="https://static.aviasales.com/psgr-v2/Puka_Shell_Beach_72965f4462.jpg" data-caption="Puka Shell Beach · Boracay"><img loading="lazy" src="https://static.aviasales.com/psgr-v2/Puka_Shell_Beach_72965f4462.jpg" alt="Puka Shell Beach, Boracay"><span class="gallery-caption"><b>02 / Puka Shell Beach</b><i>View photo ↗</i></span></button>
+  <button class="gallery-item reveal" type="button" data-full="https://ik.imagekit.io/tvlk/xpe-asset/AyJ40ZAo1DOyPyKLZ9c3RGQHTP2oT4ZXW%2BQmPVVkFQiXFSv42UaHGzSmaSzQ8DO5QIbWPZuF%2BVkYVRk6gh-Vg4ECbfuQRQ4pHjWJ5Rmbtkk%3D/8789536700966/Boracay-Island-Hopping-Day-Tour-Puka-Beach-Tambisaan-Beach-Coral-Garden-Crocodile-Island-Ilig-Iligan-Beach-Philippines-51fe27bc-b671-4b96-a9f2-950c74d87152.jpeg?_src=imagekit&tr=c-at_max" data-caption="Island Hopping · Boracay"><img loading="lazy" src="https://ik.imagekit.io/tvlk/xpe-asset/AyJ40ZAo1DOyPyKLZ9c3RGQHTP2oT4ZXW%2BQmPVVkFQiXFSv42UaHGzSmaSzQ8DO5QIbWPZuF%2BVkYVRk6gh-Vg4ECbfuQRQ4pHjWJ5Rmbtkk%3D/8789536700966/Boracay-Island-Hopping-Day-Tour-Puka-Beach-Tambisaan-Beach-Coral-Garden-Crocodile-Island-Ilig-Iligan-Beach-Philippines-51fe27bc-b671-4b96-a9f2-950c74d87152.jpeg?_src=imagekit&tr=c-at_max" alt="Island hopping boat trip in Boracay"><span class="gallery-caption"><b>03 / Island Hopping</b><i>View photo ↗</i></span></button>
+ </div>
+ <p class="small-note">Destination photography is for island inspiration only; these are not photos of NOVA’s property. Image credits are listed below.</p>
+</section>
+<section id="features" class="features-section">
+ <div class="features-heading reveal"><p class="eyebrow light">MAKE THE MOST OF YOUR ESCAPE</p><h2>Island days.<br><em>Lasting memories.</em></h2><p>Make room for the experiences that bring you to Boracay.</p></div>
+ <div class="feature-list">
+  <a class="feature-row reveal" href="#discover"><span>01</span><b>Explore the beaches</b><i>↗</i></a>
+  <a class="feature-row reveal" href="#discover"><span>02</span><b>Discover island adventures</b><i>↗</i></a>
+  <a class="feature-row reveal" href="#book"><span>03</span><b>Plan your Boracay stay</b><i>↗</i></a>
+ </div>
+</section>
+<section class="booking-section" id="book">
+ <div class="booking-intro reveal"><p class="eyebrow">YOUR BORACAY STORY STARTS HERE</p><h2>Make it a stay<br><em>to remember.</em></h2><p>Send your preferred dates and guest details. Our team can confirm the actual availability, room assignment, and final rate.</p><div class="booking-contact">NOVA BORACAY RESORT <span>Reservation request · No payment is collected on this page</span></div></div>
+ <div class="booking-panel reveal"><p class="eyebrow">BOOK YOUR STAY</p><h3>Reservation request</h3><form method="post" action="/book">
+  <label>Full name<input name="guest" autocomplete="name" placeholder="Your full name" required></label>
+  <div class="formgrid"><label>Email address<input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label><label>Phone number<input name="phone" autocomplete="tel" placeholder="+63"></label></div>
+  <div class="formgrid"><label>Check-in<input type="date" name="checkin" required></label><label>Check-out<input type="date" name="checkout" required></label></div>
+  <div class="formgrid"><label>Guests<input type="number" name="guests" min="1" value="2" required></label><label>Rooms<input type="number" name="rooms" min="1" value="1" required></label></div>
+  <label>Room type<select name="room_id" required>{% for r in rooms %}<option value="{{r.id}}">{{r.name}} · Max {{r.capacity}} guests per room</option>{% endfor %}</select></label>
+  <button class="button button-dark" type="submit">Send reservation request <span>↗</span></button>
+  <p class="form-disclaimer">This is a request only. Your reservation is not confirmed until NOVA contacts you.</p>
+ </form></div>
+</section>
+</main>
+<footer class="site-footer"><a class="brand footer-brand" href="#top">NOVA <span>BORACAY RESORT</span></a><p>Find your island state of mind.</p><div class="footer-links"><a href="#rooms">Stay</a><a href="#discover">Explore</a><a href="#book">Reservations</a><a href="/admin/login">Admin</a></div><small>© NOVA Boracay Resort · Boracay, Aklan, Philippines<br>Destination photo credits: Guide to the Philippines, Aviasales, and Traveloka. Replace placeholders with approved property photography before launch.</small></footer>
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true"><button class="lightbox-close" type="button" aria-label="Close photo">×</button><button class="lightbox-prev" type="button" aria-label="Previous photo">‹</button><img src="" alt=""><button class="lightbox-next" type="button" aria-label="Next photo">›</button><p></p></div>
+<script src="{{ url_for('static',filename='site.js') }}" defer></script>
+</body></html>
