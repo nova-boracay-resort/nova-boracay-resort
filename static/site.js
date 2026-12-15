@@ -45,22 +45,38 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(shareButton){shareButton.addEventListener('click',async()=>{const url=window.location.origin+window.location.pathname;try{if(navigator.share){await navigator.share({title:'NOVA Boracay Resort',text:'Discover NOVA Boracay Resort and upcoming Christmas campaign updates.',url});if(shareFeedback)shareFeedback.textContent='Thanks for sharing the NOVA Christmas spirit! 🎄🎁';}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);if(shareFeedback)shareFeedback.textContent='Christmas joy link copied! Share it with friends and family. 🎄';}else{if(shareFeedback)shareFeedback.textContent='Share the NOVA website with friends and family this Christmas. 🎄';}}catch(err){if(err?.name!=='AbortError'&&shareFeedback)shareFeedback.textContent='You can copy the NOVA website address and share the Christmas joy. 🎁';}});}
  const form=document.querySelector('#book form');form?.addEventListener('submit',e=>{const a=form.querySelector('[name=checkin]'),b=form.querySelector('[name=checkout]');if(a?.value&&b?.value&&b.value<=a.value){e.preventDefault();b.setCustomValidity('Check-out must be after check-in.');b.reportValidity();b.addEventListener('change',()=>b.setCustomValidity(''),{once:true})}});
 
- // External booking availability search: send dates in the booking provider's expected format.
- document.querySelectorAll('.availability-form').forEach(form=>{
-  const arrival=form.querySelector('[data-arrival]'),departure=form.querySelector('[data-departure]');
+ // Reservation inquiry: collect dates and send a clearly labelled inquiry to NOVA via WhatsApp.
+ document.querySelectorAll('[data-whatsapp-inquiry]').forEach(form=>{
+  const arrival=form.querySelector('[name=arrival]'),departure=form.querySelector('[name=departure]');
   const today=new Date();today.setHours(0,0,0,0);
-  const iso=d=>{const x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;};
+  const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
   const tomorrow=new Date(today);tomorrow.setDate(tomorrow.getDate()+1);
   if(arrival)arrival.min=iso(today);
   if(departure)departure.min=iso(tomorrow);
-  arrival?.addEventListener('change',()=>{if(!arrival.value)return;const d=new Date(arrival.value+'T00:00:00');d.setDate(d.getDate()+1);departure.min=iso(d);if(departure.value&&departure.value<=arrival.value)departure.value='';});
+  arrival?.addEventListener('change',()=>{
+   if(!arrival.value)return;
+   const d=new Date(arrival.value+'T00:00:00');d.setDate(d.getDate()+1);
+   departure.min=iso(d);
+   if(departure.value&&departure.value<=arrival.value)departure.value='';
+  });
   form.addEventListener('submit',event=>{
    event.preventDefault();
-   if(!arrival?.value||!departure?.value||departure.value<=arrival.value){departure?.setCustomValidity('Departure date must be after arrival date.');departure?.reportValidity();return;}
+   if(!arrival?.value||!departure?.value||departure.value<=arrival.value){
+    departure?.setCustomValidity('Departure date must be after arrival date.');
+    departure?.reportValidity();return;
+   }
    departure.setCustomValidity('');
-   const pretty=value=>{const [y,m,d]=value.split('-').map(Number);return new Intl.DateTimeFormat('en-US',{month:'short',day:'2-digit',year:'numeric'}).format(new Date(y,m-1,d));};
-   const params=new URLSearchParams({check_in_date:pretty(arrival.value),check_out_date:pretty(departure.value),special_code:form.querySelector('[name=special_code]')?.value.trim()||'',p:'1'});
-   window.location.assign('https://booking.altavistadeboracay.com.ph/4.52/?'+params.toString());
+   const data=new FormData(form);
+   const message=[
+    'Hello NOVA Boracay Resort, I would like to inquire about a stay.',
+    'Name: '+data.get('guest_name'),
+    'Arrival: '+data.get('arrival'),
+    'Departure: '+data.get('departure'),
+    'Guests: '+data.get('guests'),
+    'Preferred room: '+data.get('room'),
+    'Please confirm availability, final rates and reservation terms. Thank you.'
+   ].join('\\n');
+   window.open('https://wa.me/639918070017?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
   });
  });
 
