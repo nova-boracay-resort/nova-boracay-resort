@@ -137,3 +137,23 @@
 .tab-actions{display:flex;gap:25px;align-items:center;flex-wrap:wrap;margin-top:55px}
 .tab-christmas{margin:25px 0 40px}
 @media(max-width:700px){.tab-page{padding:70px 6%}.tab-actions{align-items:stretch;flex-direction:column}.tab-actions .button{text-align:center}}
+
+
+/* Dedicated Contact & Booking page */
+.contact-booking-page{max-width:1180px;margin:38px auto 0;padding:clamp(28px,5vw,58px);gap:clamp(28px,5vw,65px);align-items:start;background:linear-gradient(135deg,#fff,#f5f1e8);border:1px solid #e4ddce;box-shadow:0 24px 70px #153c3910}
+.contact-booking-page .booking-intro{padding-top:12px}
+.contact-booking-page .booking-intro h2{font-size:clamp(2.7rem,5vw,4.3rem)}
+.contact-booking-page .booking-panel{border:1px solid #e9e4d9;box-shadow:0 20px 55px #153c3915}
+.contact-booking-page .booking-panel h3{font-size:clamp(1.65rem,3vw,2.15rem)}
+.contact-booking-page form{gap:18px}
+.contact-booking-page input,.contact-booking-page select{min-height:48px;border-radius:3px;background:#fdfdfb}
+.contact-booking-page input:focus,.contact-booking-page select:focus{outline:2px solid #246b6530;outline-offset:1px}
+.contact-booking-page .button-dark{min-height:54px;letter-spacing:.02em}
+.contact-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:34px 0 0}
+.contact-highlights article{padding:22px 24px;background:#fff;border:1px solid #e8e2d6;border-top:3px solid var(--gold);box-shadow:0 12px 30px #153c3909}
+.contact-highlights span{display:block;font-size:.62rem;letter-spacing:.18em;color:#ad8955;margin-bottom:13px}
+.contact-highlights b{font-family:'Playfair Display',serif;font-size:1.18rem;font-weight:500}
+.contact-highlights p{font-size:.75rem;line-height:1.65;color:var(--muted);margin:8px 0 0}
+.contact-booking-page .payment-explainer{margin-top:32px}
+.contact-booking-page .payment-steps li{padding-bottom:15px}
+@media(max-width:700px){.contact-highlights{grid-template-columns:1fr;gap:10px}.contact-highlights article{padding:18px 20px}.contact-booking-page{margin:24px 0 0;padding:25px 18px;gap:28px}.contact-booking-page .booking-intro{padding:0}.contact-booking-page .payment-explainer{padding:20px 17px}}
