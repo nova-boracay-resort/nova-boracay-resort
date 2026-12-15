@@ -26,3 +26,23 @@
 @media(max-width:900px){.spa-section{padding:85px 7%;gap:40px}}
 @media(max-width:700px){.hero{background-attachment:scroll}.spa-section{grid-template-columns:1fr;padding:75px 6%}.spa-video{aspect-ratio:4/3}}
 @media(prefers-reduced-motion:reduce){.hero-content,.room-art-icon{animation:none!important}.hero{background-attachment:scroll}}
+
+
+/* Guest guide, booking steps and accessible FAQ */
+.guest-guide{padding:105px 9%;background:#f8f6f0}
+.guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:35px 0 65px}
+.guide-card{background:#fff;padding:30px;min-height:210px;border-top:2px solid var(--gold);box-shadow:0 12px 35px #153c390b;transition:transform .3s,box-shadow .3s}
+.guide-card:hover{transform:translateY(-6px);box-shadow:0 18px 42px #153c3918}
+.guide-number{font-size:.65rem;letter-spacing:.2em;color:#b18d57}
+.guide-card h3,.faq-wrap h3{font-size:1.55rem;margin:22px 0 12px}
+.guide-card p,.faq-wrap details p{font-size:.84rem;line-height:1.8;color:var(--muted)}
+.faq-wrap{max-width:850px;margin:0 auto}
+.faq-wrap>h3{font-size:2rem;margin:0 0 22px}
+.faq-wrap details{border-top:1px solid #dcded7;padding:20px 2px}
+.faq-wrap details:last-child{border-bottom:1px solid #dcded7}
+.faq-wrap summary{cursor:pointer;list-style:none;font-family:'Playfair Display',serif;font-size:1.15rem;display:flex;justify-content:space-between;gap:20px}
+.faq-wrap summary::-webkit-details-marker{display:none}
+.faq-wrap summary:after{content:'+';font-family:'DM Sans',sans-serif;color:#b18d57}
+.faq-wrap details[open] summary:after{content:'−'}
+.faq-wrap details p{max-width:700px;margin:14px 0 0}
+@media(max-width:700px){.guest-guide{padding:75px 6%}.guide-grid{grid-template-columns:1fr;margin:28px 0 48px}.guide-card{min-height:0;padding:25px}}
