@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#103f3b">
-<meta name="description" content="Discover Boracay and send a reservation request to NOVA Boracay Resort.">
+<meta name="description" content="Discover NOVA Boracay Resort, explore island experiences, and check room availability online.">
 <title>NOVA Boracay Resort | Island Escape & Reservations</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -28,7 +28,7 @@
  <a class="scroll-cue" href="#intro">SCROLL TO DISCOVER <span>↓</span></a>
  <div class="hero-tag"><span>PHILIPPINES</span><b>BORACAY ISLAND</b></div>
 </section>
-<section class="trust-strip" aria-label="NOVA booking highlights"><div><span>✦</span><b>BO R A C A Y · AKLAN</b><small>A beautiful island escape</small></div><div><span>✓</span><b>DIRECT REQUESTS</b><small>Send your preferred stay dates</small></div><div><span>◇</span><b>PAYMENT CLARITY</b><small>Deposit only after confirmation</small></div></section>
+<section class="trust-strip" aria-label="NOVA booking highlights"><div><span>✦</span><b>BO R A C A Y · AKLAN</b><small>A beautiful island escape</small></div><div><span>✓</span><b>ONLINE AVAILABILITY</b><small>Check dates and room options</small></div><div><span>◇</span><b>PAYMENT CLARITY</b><small>Deposit only after confirmation</small></div></section>
 {% with messages=get_flashed_messages() %}{% if messages %}<div class="notice">{% for m in messages %}<p>{{m}}</p>{% endfor %}</div>{% endif %}{% endwith %}
 <section class="intro-section" id="intro">
  <div class="intro-mark reveal"><span class="eyebrow">WELCOME TO NOVA</span><span class="mark-line"></span></div>
@@ -36,11 +36,11 @@
  <div class="intro-number">01 <span>/ THE ISLAND</span></div>
 </section>
 <section id="rooms" class="stay-section">
- <div class="section-heading reveal"><div><p class="eyebrow">YOUR PLACE IN PARADISE</p><h2>Find your <em>stay.</em></h2></div><p>Choose your room and send a reservation request. Final room details and rates will be confirmed by NOVA.</p></div>
+ <div class="section-heading reveal"><div><p class="eyebrow">YOUR PLACE IN PARADISE</p><h2>Find your <em>stay.</em></h2></div><p>Explore room options, then check your travel dates and current rates through our online booking partner.</p></div>
  <div class="room-grid">
  {% for r in rooms %}
  <article class="room-card reveal">
-  {% if loop.index0 % 3 == 0 %}<div class="room-art"><img src="https://images.pexels.com/photos/14025909/pexels-photo-14025909.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Resort tropical beach resort room inspiration" loading="lazy"><span class="room-art-label">NOVA · BORACAY</span><span class="room-art-caption">ROOM INSPIRATION</span></div>{% elif loop.index0 % 3 == 1 %}<div class="room-art"><img src="https://images.unsplash.com/photo-1793891703633-0623d02dde98?auto=format&fit=crop&w=1200&q=80" alt="Ocean-view tropical beach resort room inspiration" loading="lazy"><span class="room-art-label">NOVA · BORACAY</span><span class="room-art-caption">ROOM INSPIRATION</span></div>{% else %}<div class="room-art"><img src="https://images.unsplash.com/photo-1718942899965-4fc10607d805?auto=format&fit=crop&w=1200&q=80" alt="Tropical tropical beach resort room inspiration" loading="lazy"><span class="room-art-label">NOVA · BORACAY</span><span class="room-art-caption">ROOM INSPIRATION</span></div>{% endif %}
+  {% if loop.index0 % 3 == 0 %}<div class="room-art"><img src="https://images.pexels.com/photos/14025909/pexels-photo-14025909.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Tropical resort room inspiration" loading="lazy"><span class="room-art-label">NOVA · BORACAY</span><span class="room-art-caption">ROOM INSPIRATION</span></div>{% elif loop.index0 % 3 == 1 %}<div class="room-art"><img src="https://images.unsplash.com/photo-1793891703633-0623d02dde98?auto=format&fit=crop&w=1200&q=80" alt="Ocean-view tropical beach resort room inspiration" loading="lazy"><span class="room-art-label">NOVA · BORACAY</span><span class="room-art-caption">ROOM INSPIRATION</span></div>{% else %}<div class="room-art"><img src="https://images.unsplash.com/photo-1718942899965-4fc10607d805?auto=format&fit=crop&w=1200&q=80" alt="Tropical resort room inspiration" loading="lazy"><span class="room-art-label">NOVA · BORACAY</span><span class="room-art-caption">ROOM INSPIRATION</span></div>{% endif %}
   <div class="room-info"><div><p class="eyebrow">ACCOMMODATION</p><h3>{{r.name}}</h3></div><p>{{r.description}}</p><div class="room-meta"><span>Up to {{r.capacity}} guests</span><span>{{r.quantity}} room(s)</span></div><div class="room-bottom"><strong>{% if r.rate %}₱{{'%.2f'|format(r.rate)}} <small>/ night</small>{% else %}Rate to be confirmed{% endif %}</strong><a href="#book" class="circle-link" aria-label="Check availability for {{r.name}}">↗</a></div></div>
  </article>
  {% endfor %}
