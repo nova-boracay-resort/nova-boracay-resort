@@ -335,3 +335,23 @@ button[aria-busy="true"]{opacity:.75;cursor:wait}
 .faq-wrap details p{font-size:.82rem;line-height:1.75;color:#74817c}
 @media(max-width:800px){.season-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.location-card{grid-template-columns:1fr}.location-map,.location-map iframe{min-height:270px}}
 @media(max-width:520px){.comparison-section,.seasonal-section,.reviews-section,.location-section,.official-contact{padding:42px 18px}.season-grid{grid-template-columns:1fr}.season-grid article{padding:21px}.comparison-table th,.comparison-table td{padding:13px 12px;font-size:.75rem}.location-map,.location-map iframe{min-height:235px}.review-empty{padding:28px 18px}}
+
+
+/* NOVA signature luxury contact experience */
+.official-contact{padding-top:clamp(70px,9vw,112px);padding-bottom:clamp(70px,9vw,112px);background:radial-gradient(ellipse at 50% 0%,#d9bd8e24,transparent 52%),linear-gradient(135deg,#092d2a,#174d45 58%,#0d3935)}
+.official-contact .eyebrow{color:#e3c58f;letter-spacing:.24em}
+.official-contact h2{font-size:clamp(2.8rem,6vw,5rem);line-height:1.05;letter-spacing:-.035em}
+.official-contact>p:not(.eyebrow){max-width:580px;margin:20px auto 32px;font-size:.92rem}
+.luxury-contact-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px;margin:30px auto 32px}
+.luxury-contact-link{display:grid;gap:9px;padding:24px 26px;text-align:left;text-decoration:none;color:#fff;background:#ffffff0c;border:1px solid #d9bd8e70;transition:background .25s,border-color .25s,transform .25s;overflow-wrap:anywhere}
+.luxury-contact-link:hover{background:#ffffff18;border-color:#e6c994;transform:translateY(-3px)}
+.luxury-contact-link span{font-size:.62rem;letter-spacing:.2em;color:#e6c994;font-weight:700}
+.luxury-contact-link strong{font:500 clamp(1.05rem,2vw,1.45rem) 'Playfair Display',serif}
+.luxury-contact-link small{font-size:.7rem;color:#d3dfd9;letter-spacing:.04em}
+.official-contact .button-gold{margin-top:5px}
+.direct-contact-panel{margin:44px 0;padding:clamp(28px,5vw,52px);text-align:center;background:linear-gradient(135deg,#0d3935,#174d45);border:1px solid #c9a66e;box-shadow:0 24px 70px #102f2b18;color:#fff}
+.direct-contact-panel h2{font:500 clamp(2.2rem,5vw,3.7rem) 'Playfair Display',serif;margin:8px 0}
+.direct-contact-panel h2 em{color:#e6c994}
+.direct-contact-panel>p:not(.eyebrow){color:#d3dfd9;line-height:1.7}
+.direct-contact-panel .luxury-contact-actions{margin-bottom:0}
+@media(max-width:600px){.luxury-contact-actions{grid-template-columns:1fr;gap:10px}.luxury-contact-link{padding:21px}.official-contact h2{font-size:2.65rem}}
