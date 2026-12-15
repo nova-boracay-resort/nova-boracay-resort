@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     'Guests: '+data.get('guests'),
     'Preferred room: '+data.get('room'),
     'Please confirm availability, final rates and reservation terms. Thank you.'
-   ].join('\\n');
+   ].join(String.fromCharCode(10));
    window.open('https://wa.me/639918070017?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
   });
  });
