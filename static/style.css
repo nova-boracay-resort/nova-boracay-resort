@@ -304,3 +304,34 @@ button[aria-busy="true"]{opacity:.75;cursor:wait}
 .rate-tier-premium .rate-tier-link{color:#f0d39a;border-color:#d9bd8e}
 .rate-tier-link:hover{opacity:.75}
 @media(max-width:420px){.rate-tier .rate-price strong{font-size:1.55rem}.rate-tier{overflow:hidden}}
+
+/* Guest information, room comparison, season guide, location and SEO-ready layout */
+.comparison-section,.seasonal-section,.reviews-section,.location-section,.official-contact{padding:clamp(44px,7vw,82px) 8%;background:#fff}
+.comparison-table-wrap{width:100%;overflow-x:auto;border:1px solid #e5dece;background:#fff}
+.comparison-table{width:100%;border-collapse:collapse;min-width:620px;text-align:left}
+.comparison-table th,.comparison-table td{padding:17px 18px;border-bottom:1px solid #eee9df;font-size:.82rem;line-height:1.55}
+.comparison-table thead th{background:#103f3b;color:#fff;font-size:.68rem;letter-spacing:.1em}
+.comparison-table tbody th{font-weight:700;color:#153c39;background:#faf8f3}
+.comparison-table td{color:#66736d}
+.seasonal-section{background:#f4f0e7}
+.season-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.season-grid article{padding:25px 20px;background:#fff;border-top:3px solid #b18d57;min-width:0}
+.season-grid article span{font-size:.62rem;letter-spacing:.13em;color:#a47e48;font-weight:700}
+.season-grid h3,.location-copy h3,.review-empty h3{font:500 1.45rem 'Playfair Display',serif;color:#103f3b;margin:12px 0}
+.season-grid p,.location-copy p,.review-empty p{font-size:.8rem;line-height:1.7;color:#74817c}
+.review-empty{padding:38px 24px;text-align:center;border:1px solid #e5dece;background:#faf8f3}
+.review-empty>span{color:#b18d57;font-size:1.6rem}
+.location-card{display:grid;grid-template-columns:1.25fr 1fr;gap:0;background:#f4f0e7;border:1px solid #e5dece}
+.location-map{min-height:330px}
+.location-map iframe{display:block;width:100%;height:100%;min-height:330px;border:0}
+.location-copy{padding:clamp(25px,4vw,45px);align-self:center}
+.location-copy .under-link{display:inline-block;margin-top:14px}
+.official-contact{text-align:center;background:#103f3b;color:#fff}
+.official-contact h2{font:500 clamp(2rem,4vw,3.2rem) 'Playfair Display',serif;margin:0 0 14px}
+.official-contact p:not(.eyebrow){max-width:650px;margin:0 auto 24px;color:#d3dfd9;font-size:.85rem;line-height:1.75}
+.official-contact h2 em{color:#e6c994}
+.faq-wrap details{border-bottom:1px solid #e5dece;padding:17px 0}
+.faq-wrap summary{cursor:pointer;font-weight:600;color:#153c39;line-height:1.5}
+.faq-wrap details p{font-size:.82rem;line-height:1.75;color:#74817c}
+@media(max-width:800px){.season-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.location-card{grid-template-columns:1fr}.location-map,.location-map iframe{min-height:270px}}
+@media(max-width:520px){.comparison-section,.seasonal-section,.reviews-section,.location-section,.official-contact{padding:42px 18px}.season-grid{grid-template-columns:1fr}.season-grid article{padding:21px}.comparison-table th,.comparison-table td{padding:13px 12px;font-size:.75rem}.location-map,.location-map iframe{min-height:235px}.review-empty{padding:28px 18px}}
