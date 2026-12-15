@@ -276,3 +276,14 @@ button[aria-busy="true"]{opacity:.75;cursor:wait}
 .rate-tier-premium ul{color:#e3ebe6}
 .rate-disclaimer{max-width:900px;margin:22px auto 0;padding:13px 16px;background:#f8f3e8;border-left:3px solid #b18d57;color:#705d3f;font-size:.7rem;line-height:1.7}
 @media(max-width:700px){.rate-guide{margin-top:38px;padding:25px 17px}.rate-tier-grid{grid-template-columns:1fr}.rate-tier{padding:24px 20px}.rate-tier-desc{min-height:0}}
+
+/* External live availability search */
+.availability-panel{border-top:3px solid var(--gold)}
+.availability-panel h3{margin-bottom:25px}
+.availability-form{gap:17px}
+.availability-form label{font-weight:600;color:var(--deep)}
+.availability-form input{min-height:52px;border-radius:3px;background:#fdfdfb}
+.availability-form input:focus{border-color:var(--sea);box-shadow:0 0 0 3px #246b6518}
+.availability-form .button-dark{min-height:56px;letter-spacing:.09em;font-size:.78rem;font-weight:700}
+.optional-label{font-weight:400;color:var(--muted);font-size:.68rem}
+.availability-form .form-disclaimer{padding-top:3px}
