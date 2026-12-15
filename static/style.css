@@ -46,3 +46,17 @@
 .faq-wrap details[open] summary:after{content:'−'}
 .faq-wrap details p{max-width:700px;margin:14px 0 0}
 @media(max-width:700px){.guest-guide{padding:75px 6%}.guide-grid{grid-template-columns:1fr;margin:28px 0 48px}.guide-card{min-height:0;padding:25px}}
+
+
+/* Refined NOVA SPA cinematic video presentation */
+.spa-section{position:relative;isolation:isolate;background:radial-gradient(ellipse at 80% 15%,#39786d55,transparent 42%),linear-gradient(125deg,#092a27 0%,#12483f 55%,#1b5b50 100%)}
+.spa-section:before{content:"";position:absolute;inset:18px;border:1px solid #d9bd8e35;pointer-events:none;z-index:-1}
+.spa-copy{position:relative;z-index:1}
+.spa-copy h2{max-width:560px}
+.spa-video-wrap{position:relative}
+.spa-video-frame{border:1px solid #d9bd8e70;border-radius:4px;box-shadow:0 30px 80px #03191699}
+.spa-video{width:100%;aspect-ratio:16/9;max-height:none;object-fit:cover;background:#071c19}
+.video-caption{left:20px;bottom:20px;padding:10px 14px;border:1px solid #d9bd8e66;letter-spacing:.2em}
+.video-status{position:absolute;inset:auto 14px 58px 14px;padding:12px 14px;background:#092a27eF;color:#fff;font-size:.78rem;line-height:1.5;border-left:2px solid var(--gold)}
+.spa-video:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+@media(max-width:700px){.spa-section:before{inset:10px}.spa-video{aspect-ratio:16/10}.video-caption{left:12px;bottom:12px;font-size:.52rem}}
