@@ -124,3 +124,16 @@
 .confirmation-payment li{line-height:1.7;margin:8px 0}
 .admin-payment-note{margin:14px 0 24px}
 @media(prefers-reduced-motion:reduce){.hero-shade,.christmas-garland,.scene-tree,.scene-car,.scene-gifts{animation:none!important}}
+
+/* Dedicated clickable navigation pages */
+.tab-page{min-height:72vh;padding:clamp(70px,10vw,125px) 9%;background:linear-gradient(145deg,#f8f6f0,#eee9de)}
+.tab-page>h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,8vw,6rem);font-weight:500;line-height:1;margin:0 0 22px;color:var(--deep)}
+.tab-lead{max-width:760px;color:var(--muted);font-size:1rem;line-height:1.9;margin:0 0 45px}
+.tab-feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin:35px 0}
+.tab-feature-grid article{background:#fff;padding:30px;border-top:2px solid var(--gold);box-shadow:0 12px 35px #153c3910}
+.tab-feature-grid article>span{font-size:.7rem;letter-spacing:.15em;color:#ad8955}
+.tab-feature-grid h2{font-size:1.8rem;margin:18px 0 12px}
+.tab-feature-grid p{font-size:.86rem;line-height:1.8;color:var(--muted)}
+.tab-actions{display:flex;gap:25px;align-items:center;flex-wrap:wrap;margin-top:55px}
+.tab-christmas{margin:25px 0 40px}
+@media(max-width:700px){.tab-page{padding:70px 6%}.tab-actions{align-items:stretch;flex-direction:column}.tab-actions .button{text-align:center}}
