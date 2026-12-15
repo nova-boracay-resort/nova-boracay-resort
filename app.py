@@ -49,6 +49,8 @@ def init_db():
             created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
         );
         CREATE INDEX IF NOT EXISTS bookings_room_dates_idx ON bookings(room_id, checkin, checkout);
+        ALTER TABLE bookings ADD COLUMN IF NOT EXISTS reservation_fee NUMERIC(12,2) NOT NULL DEFAULT 0;
+        ALTER TABLE bookings ADD COLUMN IF NOT EXISTS payment_method TEXT NOT NULL DEFAULT 'GCash';
         CREATE TABLE IF NOT EXISTS admins(
             id BIGSERIAL PRIMARY KEY, username TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL
         );
@@ -101,6 +103,9 @@ def book():
         guests = int(request.form["guests"])
         qty = int(request.form["rooms"])
         room_id = int(request.form["room_id"])
+        payment_method = request.form.get("payment_method", "")
+        if payment_method not in ("GCash", "Maya"):
+            raise ValueError()
         if not guest or len(guest) > 120 or not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email) or len(email) > 254 or len(phone) > 40:
             raise ValueError()
         if ci < date.today() or co <= ci or guests < 1 or qty < 1 or qty > 20:
@@ -124,13 +129,15 @@ def book():
             return redirect(url_for("home"))
         nights = (co - ci).days
         total = nights * qty * room["rate"]
+        reservation_fee = (total * 0.50).quantize(__import__("decimal").Decimal("0.01"))
+        balance = total - reservation_fee
         ref = "NOVA-" + secrets.token_hex(4).upper()
         c.execute(
-            """INSERT INTO bookings(reference,guest,email,phone,checkin,checkout,guests,rooms,room_id,total)
-               VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
-            (ref, guest, email, phone, ci, co, guests, qty, room_id, total),
+            """INSERT INTO bookings(reference,guest,email,phone,checkin,checkout,guests,rooms,room_id,total,reservation_fee,payment_method)
+               VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
+            (ref, guest, email, phone, ci, co, guests, qty, room_id, total, reservation_fee, payment_method),
         )
-    return render_template("confirmation.html", reference=ref, total=total)
+    return render_template("confirmation.html", reference=ref, total=total, reservation_fee=reservation_fee, balance=balance, payment_method=payment_method)
 
 @app.get("/health")
 def health():
