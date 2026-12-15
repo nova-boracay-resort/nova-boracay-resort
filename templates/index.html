@@ -35,7 +35,7 @@
  <a class="scroll-cue" href="#intro">SCROLL TO DISCOVER <span>↓</span></a>
  <div class="hero-tag"><span>PHILIPPINES</span><b>BORACAY ISLAND</b></div>
 </section>
-<section class="trust-strip" aria-label="NOVA booking highlights"><div><span>✦</span><b>BO R A C A Y · AKLAN</b><small>A beautiful island escape</small></div><div><span>✓</span><b>ONLINE AVAILABILITY</b><small>Check dates and room options</small></div><div><span>◇</span><b>PAYMENT CLARITY</b><small>Deposit only after confirmation</small></div></section>
+<section class="trust-strip" aria-label="NOVA booking highlights"><div><span>✦</span><b>BO R A C A Y · AKLAN</b><small>A beautiful island escape</small></div><div><span>✓</span><b>RESERVATION INQUIRIES</b><small>Ask about dates and current rates</small></div><div><span>◇</span><b>PAYMENT CLARITY</b><small>Deposit only after confirmation</small></div></section>
 {% with messages=get_flashed_messages() %}{% if messages %}<div class="notice">{% for m in messages %}<p>{{m}}</p>{% endfor %}</div>{% endif %}{% endwith %}
 <section class="intro-section" id="intro">
  <div class="intro-mark reveal"><span class="eyebrow">WELCOME TO NOVA</span><span class="mark-line"></span></div>
@@ -43,7 +43,7 @@
  <div class="intro-number">01 <span>/ THE ISLAND</span></div>
 </section>
 <section id="rooms" class="stay-section">
- <div class="section-heading reveal"><div><p class="eyebrow">YOUR PLACE IN PARADISE</p><h2>Find your <em>stay.</em></h2></div><p>Explore room options, then check your travel dates and current rates through our online booking partner.</p></div>
+ <div class="section-heading reveal"><div><p class="eyebrow">YOUR PLACE IN PARADISE</p><h2>Find your <em>stay.</em></h2></div><p>Explore room options, then contact NOVA to confirm your travel dates, current rates and availability.</p></div>
  <div class="room-grid">
  {% for r in rooms %}
  <article class="room-card reveal">
@@ -100,11 +100,11 @@
  <p class="christmas-signoff">Merry Christmas <span>from NOVA Boracay</span></p>
 </section>
 <section class="booking-section" id="book">
- <div class="booking-intro reveal"><p class="eyebrow">YOUR BORACAY STORY STARTS HERE</p><h2>Make it a stay<br><em>to remember.</em></h2><p>Explore our room options, ask about current rates, and check your travel dates through NOVA’s dedicated Contact & Booking page.</p><div class="booking-contact">NOVA BORACAY RESORT <span>One dedicated place for availability inquiries and reservation details.</span></div></div>
- <div class="booking-panel reveal availability-panel"><p class="eyebrow">NOVA RESERVATIONS</p><h3>Ready to plan your stay?</h3><p>Choose your dates and view available room options through our booking page.</p><a class="button button-dark" href="/section/contact-booking">CONTACT & BOOKING <span>↗</span></a><p class="form-disclaimer">Your reservation is not confirmed until availability and final rates are verified.</p></div>
+ <div class="booking-intro reveal"><p class="eyebrow">YOUR BORACAY STORY STARTS HERE</p><h2>Make it a stay<br><em>to remember.</em></h2><p>Explore our room options, ask about current rates, and check your travel dates through NOVA’s dedicated Contact & Booking page.</p><div class="booking-contact">NOVA BORACAY RESORT <span>One dedicated place for date inquiries, room options and reservation details.</span></div></div>
+ <div class="booking-panel reveal availability-panel"><p class="eyebrow">NOVA RESERVATIONS</p><h3>Ready to plan your stay?</h3><p>Send your preferred dates and room details to NOVA for confirmation.</p><a class="button button-dark" href="/section/contact-booking">CONTACT & BOOKING <span>↗</span></a><p class="form-disclaimer">Your reservation is not confirmed until availability and final rates are verified.</p></div>
 </section>
 </main>
-<footer class="site-footer"><a class="brand footer-brand" href="#top">NOVA <span>BORACAY RESORT</span></a><p>Find your island state of mind.</p><div class="footer-links"><a href="#rooms">Stay</a><a href="#discover">Explore</a><a href="#spa">Spa & Massage</a><a href="#promos">Promos</a><a href="#guest-guide">Guest Guide</a><a href="#room-comparison">Room Comparison</a><a href="#location">Location</a><a href="#book">Reservations</a><a href="/section/contact-booking">Contact & Booking</a></div><small>© NOVA Boracay Resort · Boracay, Aklan, Philippines<br>Property and room photos are illustrative until replaced with owner-approved photos.</small></footer>
+<footer class="site-footer"><a class="brand footer-brand" href="#top">NOVA <span>BORACAY RESORT</span></a><p>Find your island state of mind.</p><div class="footer-links"><a href="#rooms">Stay</a><a href="#discover">Explore</a><a href="#promos">Christmas</a><a href="#book">Reservations</a><a href="/section/contact-booking">Contact & Booking</a></div><small>© NOVA Boracay Resort · Boracay, Aklan, Philippines<br>Property and room photos are illustrative until replaced with owner-approved photos.</small></footer>
 <div class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true"><button class="lightbox-close" type="button" aria-label="Close photo">×</button><button class="lightbox-prev" type="button" aria-label="Previous photo">‹</button><img src="" alt=""><button class="lightbox-next" type="button" aria-label="Next photo">›</button><p></p></div>
 <script src="{{ url_for('static',filename='site.js') }}" defer></script>
 </body></html>
