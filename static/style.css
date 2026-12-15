@@ -376,3 +376,28 @@ button[aria-busy="true"]{opacity:.75;cursor:wait}
 .contact-booking-page .tab-lead{max-width:760px}
 @media(max-width:800px){.contact-booking-page{grid-template-columns:1fr;gap:28px;margin:16px 12px 0;padding:28px 20px}.contact-booking-page .booking-panel{padding:28px 22px}}
 @media(max-width:600px){.luxury-contact-link{min-height:160px}.contact-icon{width:48px;height:48px}.homepage-contact-cta{width:100%;max-width:340px}.direct-contact-panel{margin:24px 0 14px;padding:28px 18px}}
+
+
+/* Minimal, premium NOVA Christmas section */
+.nova-christmas{padding:clamp(58px,8vw,104px) 8%;background:#103f3b;color:#fff;overflow:hidden}
+.nova-christmas .christmas-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:.85fr 1.15fr;align-items:center;gap:clamp(32px,6vw,82px)}
+.nova-christmas .christmas-copy{max-width:470px}
+.nova-christmas .christmas-copy h2{font:500 clamp(3rem,6vw,5.4rem)/1.02 'Playfair Display',serif;letter-spacing:-.04em;margin:18px 0 20px;color:#fff}
+.nova-christmas .christmas-copy h2 em{color:#e6c994}
+.nova-christmas .christmas-copy>p:not(.eyebrow){max-width:420px;color:#d3dfd9;font-size:.92rem;line-height:1.8;margin:0 0 28px}
+.nova-christmas .christmas-photo{position:relative;min-height:440px;background:linear-gradient(0deg,#062522b8,transparent 58%),url('https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1400&q=85') center/cover;border:1px solid #d9bd8e65;box-shadow:0 25px 65px #061e1b45}
+.nova-christmas .christmas-photo:after{content:"";position:absolute;inset:14px;border:1px solid #ffffff55;pointer-events:none}
+.nova-christmas .christmas-photo-caption{position:absolute;z-index:1;left:clamp(22px,4vw,42px);bottom:clamp(25px,4vw,42px);display:grid;gap:12px}
+.nova-christmas .christmas-photo-caption span{font-size:.62rem;letter-spacing:.22em;color:#f0d39a;font-weight:700}
+.nova-christmas .christmas-photo-caption strong{font:500 clamp(1.8rem,3.3vw,2.8rem)/1.15 'Playfair Display',serif;color:#fff}
+.nova-christmas .christmas-benefits{max-width:1240px;margin:clamp(42px,6vw,70px) auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #ffffff30;border-bottom:1px solid #ffffff30}
+.nova-christmas .christmas-benefits article{padding:28px 26px 30px;border-right:1px solid #ffffff30}
+.nova-christmas .christmas-benefits article:first-child{padding-left:0}
+.nova-christmas .christmas-benefits article:last-child{border-right:0}
+.nova-christmas .christmas-icon{display:block;color:#e6c994;font-size:1.25rem;margin-bottom:15px}
+.nova-christmas .christmas-benefits h3{font:500 1.45rem 'Playfair Display',serif;margin:0 0 9px;color:#fff}
+.nova-christmas .christmas-benefits p{font-size:.78rem;line-height:1.7;color:#d3dfd9;margin:0;max-width:280px}
+.nova-christmas .christmas-signoff{margin:34px auto 0;text-align:center;font:500 clamp(1.8rem,3.5vw,2.6rem) 'Playfair Display',serif;color:#f0d39a}
+.nova-christmas .christmas-signoff span{display:block;margin-top:7px;font:600 .62rem 'DM Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#d3dfd9}
+@media(max-width:760px){.nova-christmas{padding:55px 6%}.nova-christmas .christmas-inner{grid-template-columns:1fr;gap:30px}.nova-christmas .christmas-photo{min-height:330px}.nova-christmas .christmas-benefits{grid-template-columns:1fr;margin-top:38px}.nova-christmas .christmas-benefits article,.nova-christmas .christmas-benefits article:first-child{padding:22px 0;border-right:0;border-bottom:1px solid #ffffff30}.nova-christmas .christmas-benefits article:last-child{border-bottom:0}.nova-christmas .christmas-copy h2{font-size:3.35rem}}
+@media(prefers-reduced-motion:reduce){.nova-christmas *{scroll-behavior:auto}}
