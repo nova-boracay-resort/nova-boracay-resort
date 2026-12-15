@@ -131,17 +131,14 @@
  </div>
 </section>
 <section class="booking-section" id="book">
- <div class="booking-intro reveal"><p class="eyebrow">YOUR BORACAY STORY STARTS HERE</p><h2>Make it a stay<br><em>to remember.</em></h2><p>Send your preferred dates and guest details. Our team can confirm the actual availability, room assignment, and final rate.</p><div class="booking-contact">NOVA BORACAY RESORT <span>A 50% deposit of the confirmed total is required to secure your reservation.</span></div>
-</div>
- <div class="booking-panel reveal"><p class="eyebrow">BOOK YOUR STAY</p><h3>Plan your NOVA stay</h3><form method="post" action="/book">
-  <input type="hidden" name="_csrf_token" value="{{ session.get('_csrf_token','') }}">
-  <label>Full name<input name="guest" autocomplete="name" placeholder="Your full name" required></label>
-  <div class="formgrid"><label>Email address<input type="email" name="email" autocomplete="email" placeholder="Email Address" required></label><label>Phone number<input name="phone" autocomplete="tel" placeholder="+63"></label></div>
-  <div class="formgrid"><label>Check-in<input type="date" name="checkin" required></label><label>Check-out<input type="date" name="checkout" required></label></div>
-  <div class="formgrid"><label>Guests<input type="number" name="guests" min="1" value="2" required></label><label>Rooms<input type="number" name="rooms" min="1" value="1" required></label></div>
-  <label>Room type<select name="room_id" required>{% for r in rooms %}<option value="{{r.id}}">{{r.name}} · Max {{r.capacity}} guests per room</option>{% endfor %}</select></label>
-  
-  <button class="button button-dark" type="submit">Submit reservation request <span>↗</span></button>
+ <div class="booking-intro reveal"><p class="eyebrow">YOUR BORACAY STORY STARTS HERE</p><h2>Make it a stay<br><em>to remember.</em></h2><p>Choose your arrival and departure dates, add an optional promo code, and check room availability through our online booking partner.</p><div class="booking-contact">NOVA BORACAY RESORT <span>Availability, room options and final rates are displayed by the booking system.</span></div></div>
+ <div class="booking-panel reveal availability-panel"><p class="eyebrow">DIRECT ONLINE RESERVATION</p><h3>Check room availability</h3><form class="availability-form" method="get" action="https://booking.altavistadeboracay.com.ph/4.52/">
+  <label>Arrival Date<input type="date" name="check_in_date" data-arrival required></label>
+  <label>Departure Date<input type="date" name="check_out_date" data-departure required></label>
+  <label>Promo Code <span class="optional-label">(optional)</span><input type="text" name="special_code" placeholder="Code Here" autocomplete="off"></label>
+  <input type="hidden" name="p" value="1">
+  <button class="button button-dark" type="submit">CHECK AVAILABILITY <span>↗</span></button>
+  <p class="form-disclaimer">You will continue to the external booking page to view available rooms and current prices.</p>
  </form></div>
 </section>
 </main>
