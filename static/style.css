@@ -355,3 +355,24 @@ button[aria-busy="true"]{opacity:.75;cursor:wait}
 .direct-contact-panel>p:not(.eyebrow){color:#d3dfd9;line-height:1.7}
 .direct-contact-panel .luxury-contact-actions{margin-bottom:0}
 @media(max-width:600px){.luxury-contact-actions{grid-template-columns:1fr;gap:10px}.luxury-contact-link{padding:21px}.official-contact h2{font-size:2.65rem}}
+
+
+/* Cleaner contact and booking layout */
+.homepage-contact-cta{display:inline-flex;min-width:260px;min-height:58px;margin-top:8px;font-weight:700;letter-spacing:.1em}
+.direct-contact-panel{max-width:1320px;margin:30px auto 18px;padding:clamp(28px,4vw,48px)}
+.direct-contact-panel .eyebrow{color:#e3c58f}
+.direct-contact-panel h2{font-size:clamp(2.4rem,4vw,3.8rem)}
+.direct-contact-panel .luxury-contact-actions{max-width:900px;margin:24px auto 0}
+.luxury-contact-link{min-height:190px;align-content:center;gap:10px}
+.contact-icon{display:grid;place-items:center;width:54px;height:54px;margin-bottom:5px;border:1px solid #d9bd8e80;border-radius:50%;color:#e6c994}
+.contact-icon svg{width:27px;height:27px}
+.contact-booking-page{max-width:1320px;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(35px,6vw,90px);padding:clamp(36px,5vw,72px);margin:20px auto 0}
+.contact-booking-page .booking-intro h2{font-size:clamp(3.2rem,6vw,5.3rem)}
+.contact-booking-page .booking-panel{padding:clamp(30px,4vw,52px)}
+.contact-booking-page .booking-panel h3{font-size:clamp(2rem,3.5vw,2.8rem)}
+.contact-booking-page .availability-form{gap:22px}
+.contact-booking-page .availability-form input{min-height:58px;padding:15px;font-size:1rem}
+.contact-booking-page .availability-form .button-dark{min-height:64px;font-size:.85rem}
+.contact-booking-page .tab-lead{max-width:760px}
+@media(max-width:800px){.contact-booking-page{grid-template-columns:1fr;gap:28px;margin:16px 12px 0;padding:28px 20px}.contact-booking-page .booking-panel{padding:28px 22px}}
+@media(max-width:600px){.luxury-contact-link{min-height:160px}.contact-icon{width:48px;height:48px}.homepage-contact-cta{width:100%;max-width:340px}.direct-contact-panel{margin:24px 0 14px;padding:28px 18px}}
