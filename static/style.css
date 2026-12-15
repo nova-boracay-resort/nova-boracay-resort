@@ -73,8 +73,6 @@
 .raffle-prize span,.promo-card>span{font-size:.62rem;letter-spacing:.18em;color:var(--gold)}
 .raffle-prize strong{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:500}
 .raffle-prize small{font-size:.72rem;line-height:1.7;color:#c5d3cc}
-.raffle-notice{text-align:left;background:#fff7e8;color:#51452f;padding:17px 19px;margin:20px auto 25px;max-width:650px;border-left:3px solid #c99d59}
-.raffle-notice strong{font-size:.82rem}.raffle-notice p{font-size:.75rem;line-height:1.7;margin:7px 0 0}
 .share-site{border:0;cursor:pointer;font-weight:700}.share-feedback{font-size:.7rem;line-height:1.6;color:#d5e0d9;margin:14px auto 0;max-width:600px}
 .recommended-promos{margin-top:100px}.recommended-promos .section-heading{align-items:end}.recommended-promos .section-heading>p{color:#d0ddd6}.recommended-promos .section-heading h3{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:500;line-height:1.05;margin:0}.recommended-promos .section-heading h3 em{color:var(--gold)}
 .promo-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -83,3 +81,20 @@
 .promo-card p{font-size:.8rem;line-height:1.75;color:var(--muted);margin:0 0 20px}
 .promo-card a{margin-top:auto;font-size:.72rem;font-weight:700;color:var(--sea);border-bottom:1px solid var(--gold);padding-bottom:5px}
 @media(max-width:700px){.promo-hub{padding:75px 6%}.christmas-raffle{padding:28px 20px}.recommended-promos{margin-top:70px}.promo-cards{grid-template-columns:1fr}.promo-card{min-height:0}.raffle-sparkle{letter-spacing:.5em}}
+
+/* Festive Christmas campaign artwork */
+.promo-hub{background:radial-gradient(ellipse at 12% 8%,#b51f2a2b,transparent 34%),radial-gradient(ellipse at 88% 24%,#d9bd8e24,transparent 32%),linear-gradient(135deg,#082b28,#174d43 55%,#0d3934)}
+.christmas-raffle{overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#d9bd8e35,transparent 52%),linear-gradient(145deg,#123d35,#082b28 72%);border:2px solid #d9bd8e;box-shadow:0 25px 70px #041b1980,inset 0 0 55px #d9bd8e0d}
+.christmas-garland{color:#f0d7a5;font-size:clamp(1rem,3vw,1.55rem);letter-spacing:.25em;margin:0 auto 24px;text-shadow:0 0 18px #e9c87a66}
+.bottom-garland{margin:28px auto 0;font-size:.82rem;letter-spacing:.12em}
+.christmas-raffle h3{font-size:clamp(3rem,7vw,5.6rem);text-shadow:0 5px 24px #0005}
+.christmas-raffle h3 em{color:#f0d39a}
+.christmas-scene{position:relative;max-width:620px;min-height:170px;margin:10px auto 24px;display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,40px);border-top:1px solid #d9bd8e55;border-bottom:1px solid #d9bd8e55;background:radial-gradient(ellipse at 50% 100%,#d9bd8e22,transparent 68%)}
+.scene-tree{font-size:clamp(3.5rem,8vw,5.6rem);filter:drop-shadow(0 8px 10px #0005);animation:softFloat 4s ease-in-out infinite}
+.scene-gifts{font-size:clamp(2rem,5vw,3.3rem);filter:drop-shadow(0 7px 9px #0005)}
+.scene-car{font-size:clamp(4rem,10vw,7rem);filter:drop-shadow(0 12px 12px #0007);animation:softFloat 4.5s ease-in-out infinite;animation-delay:.5s}
+.scene-sparkles{font-size:clamp(1.1rem,3vw,1.8rem);letter-spacing:.25em}
+.raffle-prize{border-color:#d9bd8e99}
+.raffle-prize strong{color:#f2d9a7;font-size:clamp(1.6rem,4vw,2.1rem)}
+.share-feedback{color:#f3e7d1}
+@media(max-width:700px){.christmas-scene{min-height:135px;gap:10px}.scene-sparkles{letter-spacing:0}.bottom-garland{font-size:.65rem}}
