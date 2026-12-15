@@ -55,6 +55,21 @@ def init_db():
         CREATE TABLE IF NOT EXISTS admins(
             id BIGSERIAL PRIMARY KEY, username TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS guest_requests(
+            id BIGSERIAL PRIMARY KEY,
+            reference TEXT UNIQUE NOT NULL,
+            guest_name TEXT NOT NULL,
+            phone TEXT NOT NULL,
+            email TEXT,
+            category TEXT NOT NULL,
+            preferred_date TEXT,
+            message TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'New' CHECK(status IN ('New','In Progress','Replied','Resolved')),
+            auto_reply TEXT NOT NULL,
+            created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+        );
+        CREATE INDEX IF NOT EXISTS guest_requests_created_idx ON guest_requests(created_at DESC);
+
         """)
         if c.execute("SELECT COUNT(*) AS n FROM rooms").fetchone()["n"] == 0:
             c.execute(
@@ -181,6 +196,72 @@ def admin_required(fn):
             return redirect(url_for("login"))
         return fn(*a, **kw)
     return wrapped
+
+
+REQUEST_AUTO_REPLIES = {
+    "Reservation": "Thank you for contacting NOVA Boracay Resort. We received your reservation inquiry. Our team will review your preferred dates and room request, then confirm availability and send a written quotation. Please do not send payment until NOVA confirms the final amount and official payment instructions.",
+    "Room availability": "Thank you for your inquiry. We have received your room availability request. NOVA will check your preferred dates and reply with the available room options and written rate quotation.",
+    "Cancellation / refund": "Thank you for contacting NOVA. We received your cancellation or refund inquiry. Our team will review your booking details and the applicable owner-approved policy, then get back to you. Please include your booking reference if you have one.",
+    "Date change": "Thank you for your message. We received your date-change request. Changes are subject to room availability and NOVA confirmation. Our team will review your requested dates and reply.",
+    "Spa / massage": "Thank you for your interest in NOVA spa services. We received your inquiry and will confirm current service availability, schedule and rates.",
+    "Other": "Thank you for contacting NOVA Boracay Resort. Your message has been received and our team will review it and get back to you."
+}
+
+@app.route("/request", methods=["POST"])
+def submit_guest_request():
+    csrf_protect()
+    try:
+        name = request.form.get("guest_name", "").strip()
+        phone = request.form.get("phone", "").strip()
+        email = request.form.get("email", "").strip()
+        category = request.form.get("category", "Other")
+        preferred_date = request.form.get("preferred_date", "").strip()
+        message = request.form.get("message", "").strip()
+        if (not name or len(name) > 100 or not re.fullmatch(r"[+0-9() .-]{7,25}", phone)
+            or (email and (len(email) > 254 or not re.fullmatch(r"[^\\s@]+@[^\\s@]+\\.[^\\s@]+", email)))
+            or category not in REQUEST_AUTO_REPLIES or len(preferred_date) > 40
+            or not message or len(message) > 2000):
+            raise ValueError()
+    except ValueError:
+        flash("Pakisuri ang iyong pangalan, contact number at mensahe.")
+        return redirect(url_for("section", slug="contact-booking"))
+    reference = "NVR-" + secrets.token_hex(4).upper()
+    auto_reply = REQUEST_AUTO_REPLIES[category]
+    with db() as c:
+        c.execute(
+            """INSERT INTO guest_requests(reference,guest_name,phone,email,category,preferred_date,message,auto_reply)
+               VALUES(%s,%s,%s,%s,%s,%s,%s,%s)""",
+            (reference, name, phone, email or None, category, preferred_date or None, message, auto_reply),
+        )
+    return render_template("request_received.html", reference=reference, guest_name=name, auto_reply=auto_reply)
+
+@app.get("/admin/requests")
+@admin_required
+def admin_requests():
+    status = request.args.get("status", "All")
+    if status not in ("All", "New", "In Progress", "Replied", "Resolved"):
+        status = "All"
+    with db() as c:
+        if status == "All":
+            requests_list = c.execute("SELECT * FROM guest_requests ORDER BY created_at DESC LIMIT 300").fetchall()
+        else:
+            requests_list = c.execute("SELECT * FROM guest_requests WHERE status=%s ORDER BY created_at DESC LIMIT 300", (status,)).fetchall()
+        counts = c.execute("SELECT status,COUNT(*) AS total FROM guest_requests GROUP BY status").fetchall()
+    return render_template("admin_requests.html", requests=requests_list, selected_status=status, counts={r["status"]:r["total"] for r in counts}, templates=REQUEST_AUTO_REPLIES)
+
+@app.post("/admin/request/<int:request_id>")
+@admin_required
+def update_guest_request(request_id):
+    csrf_protect()
+    status = request.form.get("status", "")
+    if status not in ("New", "In Progress", "Replied", "Resolved"):
+        abort(400)
+    with db() as c:
+        result = c.execute("UPDATE guest_requests SET status=%s WHERE id=%s", (status, request_id))
+        if result.rowcount == 0:
+            abort(404)
+    flash("Guest request status updated.")
+    return redirect(url_for("admin_requests", status=request.form.get("filter", "All")))
 
 @app.route("/admin/login", methods=["GET", "POST"])
 def login():
