@@ -160,3 +160,57 @@
 
 /* Tropical beachfront room photography */
 .room-art{height:250px;background:#d7e5df}.room-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}.room-card:hover .room-art img{transform:scale(1.07)}.room-art:before,.room-art:after{display:none}.room-art-label,.room-art-caption{padding:7px 10px;background:#0b302db8;backdrop-filter:blur(5px)}.room-art-label{top:16px;left:16px}.room-art-caption{bottom:16px;right:16px;letter-spacing:.16em}
+
+
+/* NOVA visual refinement: elevated layouts, responsive polish and focus states */
+:root{--cream:#f8f6f0;--line:#e6e2d8;--shadow:0 22px 60px rgba(16,63,59,.10)}
+::selection{background:#d9bd8e;color:#103f3b}
+:focus-visible{outline:3px solid #b18d57;outline-offset:3px}
+.site-header{backdrop-filter:blur(16px);background:rgba(255,255,255,.94);border-bottom:1px solid #e9e6de}
+.main-nav a{position:relative}
+.main-nav a:not(.nav-book):after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;background:var(--gold);transition:right .25s}
+.main-nav a:not(.nav-book):hover:after{right:0}
+.hero{min-height:min(800px,88vh);background-position:center 48%}
+.hero-shade{background:linear-gradient(90deg,rgba(5,31,30,.86),rgba(5,31,30,.38) 68%,rgba(5,31,30,.12)),linear-gradient(0deg,rgba(5,31,30,.48),transparent 48%)}
+.hero h1{max-width:800px;text-shadow:0 5px 32px #001b1b55}
+.hero-copy{font-size:1.04rem;max-width:520px}
+.trust-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#fff;padding:25px 9%;border-bottom:1px solid var(--line);gap:25px}
+.trust-strip>div{display:grid;grid-template-columns:34px 1fr;align-items:center;column-gap:12px}
+.trust-strip>div>span{grid-row:span 2;width:32px;height:32px;border:1px solid #d9bd8e;border-radius:50%;display:grid;place-items:center;color:#a47e48}
+.trust-strip b{font-size:.65rem;letter-spacing:.14em}
+.trust-strip small{font-size:.7rem;color:var(--muted);margin-top:4px}
+.intro-section{background:linear-gradient(120deg,#fff 0%,#fbfaf6 100%)}
+.stay-section{background:var(--cream)}
+.room-card{overflow:hidden;border:1px solid #e9e5dc;box-shadow:0 8px 28px #153c3908}
+.room-art{height:245px}
+.room-art img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.room-card:hover .room-art img{transform:scale(1.055)}
+.room-info{padding:28px}
+.room-info .eyebrow{margin-bottom:10px}
+.room-info h3{letter-spacing:-.02em}
+.gallery{grid-template-columns:1.25fr 1fr 1fr;gap:20px}
+.gallery-item{border-radius:5px;box-shadow:0 10px 30px #123c3510}
+.gallery-item:focus-visible{outline-offset:5px}
+.features-section{background:radial-gradient(ellipse at 12% 10%,#ffffff0d,transparent 35%),linear-gradient(125deg,#0b302d,#164c45)}
+.booking-section{background:linear-gradient(135deg,#f4f0e7,#fbfaf6)}
+.booking-panel{border:1px solid #e8e3d9;box-shadow:var(--shadow);border-radius:4px}
+.booking-panel input,.booking-panel select{border-radius:3px;min-height:48px}
+.button{border-radius:2px;min-height:48px}
+.button-dark:hover{background:#1d5a52}
+.payment-explainer{margin-top:32px;padding:25px;background:#fff;border-left:3px solid var(--gold);box-shadow:0 10px 30px #153c3908}
+.payment-explainer h3{font-size:1.8rem;margin:0 0 18px}
+.payment-steps{padding-left:22px;display:grid;gap:15px}
+.payment-steps li::marker{color:#a47e48;font-weight:700}
+.payment-steps b,.payment-steps span{display:block}
+.payment-steps b{font-size:.8rem}.payment-steps span{font-size:.75rem;color:var(--muted);line-height:1.65;margin-top:4px}
+.site-footer{position:relative;overflow:hidden}
+.site-footer:before{content:"";display:block;width:70px;height:1px;background:var(--gold);margin:0 auto 30px}
+.site-footer .footer-links a{transition:color .2s}.site-footer .footer-links a:hover{color:var(--gold)}
+.tab-page{min-height:70vh;padding:80px 9% 100px;background:linear-gradient(180deg,#fbfaf6,#f3efe6)}
+.tab-page>h1{font:500 clamp(3rem,7vw,5.5rem)/1.05 'Playfair Display',serif;letter-spacing:-.04em;margin:0 0 18px}
+.tab-lead{max-width:680px;color:var(--muted);line-height:1.8;margin-bottom:42px}
+.contact-highlights article,.tab-feature-grid article{border-radius:3px;box-shadow:0 10px 30px #153c390a}
+.tab-actions{margin-top:48px;display:flex;align-items:center;gap:25px;flex-wrap:wrap}
+img{color:transparent}
+@media(max-width:900px){.trust-strip{padding:22px 6%}.main-nav{gap:12px}}
+@media(max-width:700px){.hero{min-height:660px}.trust-strip{grid-template-columns:1fr;gap:16px;padding:22px 7%}.trust-strip>div{grid-template-columns:30px 1fr}.room-art{height:235px}.gallery{grid-template-columns:1fr}.gallery-item,.gallery-item img{min-height:260px}.tab-page{padding:60px 6% 75px}.tab-actions{gap:16px}.payment-explainer{padding:20px 17px}}
