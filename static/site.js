@@ -10,15 +10,20 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.querySelectorAll('input[type=date]').forEach(input=>{input.min=new Date().toISOString().slice(0,10)});const ci=document.querySelector('input[name=checkin]'),co=document.querySelector('input[name=checkout]');ci?.addEventListener('change',()=>{if(ci.value){co.min=ci.value;if(co.value&&co.value<=ci.value)co.value=''}});
  const video=document.querySelector('.spa-video'),videoStatus=document.querySelector('.video-status');
  if(video){
-  const showVideoError=()=>{if(videoStatus)videoStatus.hidden=false;};
-  const clearVideoError=()=>{if(videoStatus)videoStatus.hidden=true;};
+  video.muted=true;video.defaultMuted=true;video.autoplay=true;video.loop=true;video.playsInline=true;
+  const showVideoError=()=>{if(videoStatus){videoStatus.textContent='Hindi ma-load ang video. Tingnan ang internet connection at subukang i-play muli.';videoStatus.hidden=false;}};
+  const showTapHint=()=>{if(videoStatus){videoStatus.textContent='Naka-ready ang spa video. Kung hindi ito kusang nag-play, pindutin ang play dahil maaaring naka-block ang autoplay ng browser.';videoStatus.hidden=false;}};
+  const clearVideoMessage=()=>{if(videoStatus)videoStatus.hidden=true;};
   video.addEventListener('error',showVideoError);
-  video.addEventListener('playing',clearVideoError);
-  video.addEventListener('canplay',clearVideoError);
-  video.addEventListener('click',()=>{if(video.error){video.load();video.play().catch(()=>showVideoError());}});
-  const startPreview=()=>{if(video.muted){const p=video.play();if(p&&typeof p.catch==='function')p.catch(()=>{});}};
+  video.addEventListener('playing',clearVideoMessage);
+  video.addEventListener('canplay',clearVideoMessage);
+  const startPreview=()=>{if(document.visibilityState!=='visible'||!video.paused||video.error)return;video.muted=true;const attempt=video.play();if(attempt&&typeof attempt.then==='function')attempt.then(clearVideoMessage).catch(showTapHint);};
+  video.addEventListener('loadedmetadata',startPreview,{once:true});
+  video.addEventListener('canplay',startPreview);
   if(document.visibilityState==='visible')startPreview();
+  if('IntersectionObserver'in window){const videoObserver=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){startPreview();videoObserver.disconnect();}},{threshold:.15});videoObserver.observe(video);}
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&video.paused&&!video.ended)startPreview();});
+  video.addEventListener('click',()=>{if(video.paused&&!video.error){video.muted=true;video.play().then(clearVideoMessage).catch(showTapHint);}});
  }
  const form=document.querySelector('#book form');form?.addEventListener('submit',e=>{const a=form.querySelector('[name=checkin]'),b=form.querySelector('[name=checkout]');if(a?.value&&b?.value&&b.value<=a.value){e.preventDefault();b.setCustomValidity('Check-out must be after check-in.');b.reportValidity();b.addEventListener('change',()=>b.setCustomValidity(''),{once:true})}});
 });
