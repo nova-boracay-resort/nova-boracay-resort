@@ -124,26 +124,16 @@
 </section>
 <section class="booking-section" id="book">
  <div class="booking-intro reveal"><p class="eyebrow">YOUR BORACAY STORY STARTS HERE</p><h2>Make it a stay<br><em>to remember.</em></h2><p>Send your preferred dates and guest details. Our team can confirm the actual availability, room assignment, and final rate.</p><div class="booking-contact">NOVA BORACAY RESORT <span>A 50% deposit of the confirmed total is required to secure your reservation.</span></div>
- <div class="payment-explainer reveal" aria-label="Payment steps">
-  <p class="eyebrow">CLEAR & SECURE PAYMENT PROCESS</p><h3>Know what you pay—and when.</h3>
-  <ol class="payment-steps">
-   <li><b>1. Send a booking request</b><span>No payment is collected when you submit this form.</span></li>
-   <li><b>2. Wait for NOVA's confirmation</b><span>We check availability and send your final room rate and total.</span></li>
-   <li><b>3. Receive official payment instructions</b><span>NOVA will tell you the approved payment channel and exact deposit amount. Do not pay using details from an unofficial message.</span></li>
-   <li><b>4. Pay the 50% deposit</b><span>Your booking is secured only after NOVA receives and verifies the deposit.</span></li>
-  </ol>
-  <div class="payment-example"><span>Deposit guide</span><strong>50% of confirmed total</strong><small>Example: ₱10,000 confirmed total = ₱5,000 deposit. The remaining balance and due date will be stated in NOVA's confirmation.</small></div>
-  <p class="payment-safety">🔒 No card details or online payment are collected on this website. Never send money before receiving confirmation and official payment instructions from NOVA.</p>
- </div></div>
- <div class="booking-panel reveal"><p class="eyebrow">BOOK YOUR STAY</p><h3>Reservation request</h3><form method="post" action="/book">
+</div>
+ <div class="booking-panel reveal"><p class="eyebrow">BOOK YOUR STAY</p><h3>Plan your NOVA stay</h3><form method="post" action="/book">
   <input type="hidden" name="_csrf_token" value="{{ session.get('_csrf_token','') }}">
   <label>Full name<input name="guest" autocomplete="name" placeholder="Your full name" required></label>
   <div class="formgrid"><label>Email address<input type="email" name="email" autocomplete="email" placeholder="Email Address" required></label><label>Phone number<input name="phone" autocomplete="tel" placeholder="+63"></label></div>
   <div class="formgrid"><label>Check-in<input type="date" name="checkin" required></label><label>Check-out<input type="date" name="checkout" required></label></div>
   <div class="formgrid"><label>Guests<input type="number" name="guests" min="1" value="2" required></label><label>Rooms<input type="number" name="rooms" min="1" value="1" required></label></div>
   <label>Room type<select name="room_id" required>{% for r in rooms %}<option value="{{r.id}}">{{r.name}} · Max {{r.capacity}} guests per room</option>{% endfor %}</select></label>
-  <div class="form-disclaimer payment-form-note"><b>Payment summary:</b> This form is free to submit. NOVA first confirms room availability and your final total. You will then receive official payment instructions for a 50% deposit. No payment is taken on this website, and your booking is secured only after NOVA verifies the deposit.</div>
-  <button class="button button-dark" type="submit">Send reservation request <span>↗</span></button>
+  
+  <button class="button button-dark" type="submit">Submit reservation request <span>↗</span></button>
  </form></div>
 </section>
 </main>
