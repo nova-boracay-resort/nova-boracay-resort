@@ -1,1 +1,33 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reservation request received | NOVA</title><link rel="stylesheet" href="{{url_for('static',filename='style.css')}}"></head><body><main class="narrow"><p class="eyebrow">REQUEST RECEIVED</p><h1>Thank you for choosing NOVA.</h1><p>Your reservation request reference is <strong>{{reference}}</strong>.</p><p>Estimated total based on the current room rate: <strong>₱{{'%.2f'|format(total)}}</strong>.</p><p>Your request is not yet a secured reservation. A 50% deposit of the confirmed total is required to reserve your stay. NOVA will confirm availability and the final rate, then provide payment instructions. Your reservation is secured only after the 50% payment is received and verified by NOVA.</p><a class="button" href="/">Return home</a></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Your NOVA Boracay Resort reservation request has been received.">
+<title>Reservation request received | NOVA Boracay Resort</title>
+<link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head>
+<body>
+<main class="narrow">
+<p class="eyebrow">REQUEST RECEIVED</p>
+<h1>Thank you for choosing NOVA.</h1>
+<p>Your reservation request has been saved. Keep this reference number for your records:</p>
+<p><strong>{{reference}}</strong></p>
+{% if total > 0 %}
+<p>Estimated stay total: <strong>₱{{'%.2f'|format(total)}}</strong></p>
+<p>Estimated 50% deposit: <strong>₱{{'%.2f'|format(deposit_estimate)}}</strong></p>
+{% else %}
+<p><strong>Your room rate has not yet been set.</strong> NOVA must confirm the final room rate before the total and 50% deposit can be calculated.</p>
+{% endif %}
+<h2>What happens next?</h2>
+<ol>
+<li>NOVA reviews your requested dates, room type, guest count, and room availability.</li>
+<li>NOVA contacts you using the details you provided to confirm availability and the final price.</li>
+<li>NOVA provides payment instructions for the 50% deposit.</li>
+<li>Your reservation becomes confirmed only after the 50% deposit is received and verified by NOVA.</li>
+</ol>
+<p><strong>Important:</strong> Sending this form does not charge you, collect payment, or automatically confirm your stay. Do not send payment until NOVA has confirmed the final amount and provided official payment instructions.</p>
+<a class="button" href="/">Return to NOVA website</a>
+</main>
+</body>
+</html>
