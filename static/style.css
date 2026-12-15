@@ -419,3 +419,50 @@ button[aria-busy="true"]{opacity:.75;cursor:wait}
 .terms-grid p{font-size:.8rem;line-height:1.75;color:#66736d;margin:0}
 .guide-freebies{margin:0 0 65px}
 @media(max-width:700px){.reservation-policy-card,.welcome-freebies{padding:18px}.terms-grid{grid-template-columns:1fr}.reservation-terms{margin:48px 0;padding:28px 20px}}
+
+
+/* Final responsive safeguards and clearer guest-information states */
+html{scroll-padding-top:84px}
+img,video,iframe{max-width:100%}
+button,a,input,select{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b9945d;outline-offset:3px}
+.small-note,.rate-disclaimer,.form-disclaimer{overflow-wrap:anywhere}
+.comparison-table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.comparison-table{min-width:620px}
+.availability-form input,.availability-form select{width:100%;min-width:0;min-height:48px}
+.availability-form button[type=submit],.button{min-height:48px}
+.gallery-item{min-width:0}
+.lightbox img{max-width:100%;max-height:78vh;object-fit:contain}
+@media(max-width:700px){
+ html{scroll-padding-top:72px}
+ .hero{background-attachment:scroll;min-height:620px}
+ .site-header{padding-left:5%;padding-right:5%}
+ .brand{font-size:1rem}
+ .main-nav{max-height:calc(100dvh - 72px);overflow-y:auto}
+ .main-nav a{min-height:44px;display:flex;align-items:center}
+ .gallery-viewport{overflow:hidden}
+ .gallery-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+ .gallery-track::-webkit-scrollbar{display:none}
+ .gallery-item{flex:0 0 min(84vw,390px);scroll-snap-align:center}
+ .gallery-caption{display:grid;gap:6px}
+ .gallery-caption i{font-size:.72rem}
+ .contact-booking-page,.booking-panel,.direct-contact-panel,.reservation-terms{min-width:0}
+ .luxury-contact-link strong{overflow-wrap:anywhere}
+ .rate-tier-grid{grid-template-columns:1fr}
+ .rate-tier-desc{min-height:0}
+ .comparison-table-wrap{margin-left:0;margin-right:0}
+}
+@media(max-width:380px){
+ .hero h1{font-size:3rem}
+ .hero-actions{align-items:flex-start;flex-direction:column;gap:18px}
+ .contact-booking-page{padding:22px 14px}
+ .contact-booking-page .booking-panel{padding:22px 15px}
+ .availability-form{gap:16px}
+ .reservation-policy-card,.welcome-freebies{padding:16px}
+ .button{width:100%;white-space:normal;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .hero{background-attachment:scroll}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
