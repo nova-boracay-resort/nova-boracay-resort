@@ -81,7 +81,7 @@
  </div>
 </section>
 <section class="booking-section" id="book">
- <div class="booking-intro reveal"><p class="eyebrow">YOUR BORACAY STORY STARTS HERE</p><h2>Make it a stay<br><em>to remember.</em></h2><p>Send your preferred dates and guest details. Our team can confirm the actual availability, room assignment, and final rate.</p><div class="booking-contact">NOVA BORACAY RESORT</div></div>
+ <div class="booking-intro reveal"><p class="eyebrow">YOUR BORACAY STORY STARTS HERE</p><h2>Make it a stay<br><em>to remember.</em></h2><p>Send your preferred dates and guest details. Our team can confirm the actual availability, room assignment, and final rate.</p><div class="booking-contact">NOVA BORACAY RESORT <span>A 50% deposit of the confirmed total is required to secure your reservation.</span></div></div>
  <div class="booking-panel reveal"><p class="eyebrow">BOOK YOUR STAY</p><h3>Reservation request</h3><form method="post" action="/book">
   <input type="hidden" name="_csrf_token" value="{{ session.get('_csrf_token','') }}">
   <label>Full name<input name="guest" autocomplete="name" placeholder="Your full name" required></label>
@@ -89,6 +89,7 @@
   <div class="formgrid"><label>Check-in<input type="date" name="checkin" required></label><label>Check-out<input type="date" name="checkout" required></label></div>
   <div class="formgrid"><label>Guests<input type="number" name="guests" min="1" value="2" required></label><label>Rooms<input type="number" name="rooms" min="1" value="1" required></label></div>
   <label>Room type<select name="room_id" required>{% for r in rooms %}<option value="{{r.id}}">{{r.name}} · Max {{r.capacity}} guests per room</option>{% endfor %}</select></label>
+  <p class="form-disclaimer">A 50% deposit of the confirmed total is required to secure your reservation. NOVA will first confirm availability and the final rate, then provide payment instructions. Your reservation is secured only after the 50% payment is received and verified by NOVA.</p>
   <button class="button button-dark" type="submit">Send reservation request <span>↗</span></button>
  </form></div>
 </section>
