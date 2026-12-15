@@ -213,11 +213,17 @@ def admin():
 def update_booking(booking_id):
     csrf_protect()
     status = request.form.get("status")
-    if status not in ("Pending", "Confirmed", "Cancelled"):
+    payment_status = request.form.get("payment_status", "Unpaid")
+    if status not in ("Pending", "Confirmed", "Cancelled") or payment_status not in ("Unpaid", "Deposit Verified"):
         abort(400)
+    if status == "Confirmed" and payment_status != "Deposit Verified":
+        flash("Hindi puwedeng i-confirm ang booking hangga't hindi nave-verify ang 50% deposit.")
+        return redirect(url_for("admin"))
     with db() as c:
-        c.execute("UPDATE bookings SET status=%s WHERE id=%s", (status, booking_id))
-    flash("Booking updated.")
+        result = c.execute("UPDATE bookings SET status=%s, payment_status=%s WHERE id=%s", (status, payment_status, booking_id))
+        if result.rowcount == 0:
+            abort(404)
+    flash("Booking and deposit status updated.")
     return redirect(url_for("admin"))
 
 @app.post("/admin/room")
