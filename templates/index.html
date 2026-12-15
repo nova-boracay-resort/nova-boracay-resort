@@ -39,12 +39,12 @@
  <div class="room-grid">
  {% for r in rooms %}
  <article class="room-card reveal">
-  <div class="room-art"><div class="room-art-label">NOVA · BORACAY</div><span class="room-art-icon">⌂</span><span class="room-art-caption">ROOM DETAILS</span></div>
+  {% if loop.index0 % 3 == 0 %}<div class="room-art"><img src="https://images.pexels.com/photos/14025909/pexels-photo-14025909.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Resort tropical beach resort room inspiration" loading="lazy"><span class="room-art-label">NOVA · BORACAY</span><span class="room-art-caption">ROOM INSPIRATION</span></div>{% elif loop.index0 % 3 == 1 %}<div class="room-art"><img src="https://images.unsplash.com/photo-1793891703633-0623d02dde98?auto=format&fit=crop&w=1200&q=80" alt="Ocean-view tropical beach resort room inspiration" loading="lazy"><span class="room-art-label">NOVA · BORACAY</span><span class="room-art-caption">ROOM INSPIRATION</span></div>{% else %}<div class="room-art"><img src="https://images.unsplash.com/photo-1718942899965-4fc10607d805?auto=format&fit=crop&w=1200&q=80" alt="Tropical tropical beach resort room inspiration" loading="lazy"><span class="room-art-label">NOVA · BORACAY</span><span class="room-art-caption">ROOM INSPIRATION</span></div>{% endif %}
   <div class="room-info"><div><p class="eyebrow">ACCOMMODATION</p><h3>{{r.name}}</h3></div><p>{{r.description}}</p><div class="room-meta"><span>Up to {{r.capacity}} guests</span><span>{{r.quantity}} room(s)</span></div><div class="room-bottom"><strong>{% if r.rate %}₱{{'%.2f'|format(r.rate)}} <small>/ night</small>{% else %}Rate to be confirmed{% endif %}</strong><a href="#book" class="circle-link" aria-label="Check availability for {{r.name}}">↗</a></div></div>
  </article>
  {% endfor %}
  </div>
- <p class="small-note">Room illustrations are placeholders, not photographs of the actual accommodation. Please confirm room photos, rates, and inclusions before publishing.</p>
+ <p class="small-note">Room photos are representative tropical-resort inspiration and are not verified photos of NOVA’s actual rooms. Please confirm actual room features, rates and inclusions before booking.</p>
 </section>
 <section id="discover" class="discover-section">
  <div class="section-heading reveal"><div><p class="eyebrow">THE ISLAND OF BORACAY</p><h2>Somewhere between<br><em>blue & beautiful.</em></h2></div><p>Explore some of the island’s best-known coastal scenery. Tap any photo to view it larger.</p></div>
