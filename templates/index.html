@@ -83,6 +83,7 @@
 <section class="booking-section" id="book">
  <div class="booking-intro reveal"><p class="eyebrow">YOUR BORACAY STORY STARTS HERE</p><h2>Make it a stay<br><em>to remember.</em></h2><p>Send your preferred dates and guest details. Our team can confirm the actual availability, room assignment, and final rate.</p><div class="booking-contact">NOVA BORACAY RESORT <span>Reservation request · No payment is collected on this page</span></div></div>
  <div class="booking-panel reveal"><p class="eyebrow">BOOK YOUR STAY</p><h3>Reservation request</h3><form method="post" action="/book">
+  <input type="hidden" name="_csrf_token" value="{{ session.get('_csrf_token','') }}">
   <label>Full name<input name="guest" autocomplete="name" placeholder="Your full name" required></label>
   <div class="formgrid"><label>Email address<input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label><label>Phone number<input name="phone" autocomplete="tel" placeholder="+63"></label></div>
   <div class="formgrid"><label>Check-in<input type="date" name="checkin" required></label><label>Check-out<input type="date" name="checkout" required></label></div>
