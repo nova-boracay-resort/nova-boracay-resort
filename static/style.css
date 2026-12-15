@@ -60,3 +60,26 @@
 .video-status{position:absolute;inset:auto 14px 58px 14px;padding:12px 14px;background:#092a27eF;color:#fff;font-size:.78rem;line-height:1.5;border-left:2px solid var(--gold)}
 .spa-video:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 @media(max-width:700px){.spa-section:before{inset:10px}.spa-video{aspect-ratio:16/10}.video-caption{left:12px;bottom:12px;font-size:.52rem}}
+
+/* Christmas campaign pre-launch and recommended offers */
+.promo-hub{padding:105px 9%;background:linear-gradient(135deg,#092d2a,#174d43 55%,#0d3934);color:#fff;position:relative;overflow:hidden}
+.promo-heading{max-width:760px;margin-bottom:45px}.promo-heading h2{font-size:clamp(2.8rem,5vw,4.6rem);line-height:1.05}.promo-heading h2 em,.christmas-raffle h3 em{color:var(--gold);font-family:'Playfair Display',serif;font-weight:500}.promo-heading>p:last-child{color:#d0ddd6;line-height:1.8;max-width:560px}
+.christmas-raffle{max-width:850px;margin:0 auto;padding:clamp(28px,5vw,58px);text-align:center;background:radial-gradient(ellipse at 50% 0%,#d9bd8e24,transparent 55%),#0b302d;border:1px solid #d9bd8e80;box-shadow:0 25px 70px #041b1980;position:relative}
+.raffle-sparkle{color:var(--gold);letter-spacing:.9em;font-size:1.2rem;margin-bottom:22px}
+.christmas-raffle>.eyebrow{color:var(--gold)}
+.christmas-raffle h3{font-size:clamp(3rem,7vw,5.4rem);line-height:.98;margin:16px 0 20px}
+.raffle-lead{font-family:'Playfair Display',serif;font-size:1.2rem;line-height:1.6;max-width:570px;margin:0 auto 28px;color:#e5ece7}
+.raffle-prize{padding:22px 18px;margin:0 auto 22px;max-width:580px;border-top:1px solid #d9bd8e70;border-bottom:1px solid #d9bd8e70;display:grid;gap:9px}
+.raffle-prize span,.promo-card>span{font-size:.62rem;letter-spacing:.18em;color:var(--gold)}
+.raffle-prize strong{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:500}
+.raffle-prize small{font-size:.72rem;line-height:1.7;color:#c5d3cc}
+.raffle-notice{text-align:left;background:#fff7e8;color:#51452f;padding:17px 19px;margin:20px auto 25px;max-width:650px;border-left:3px solid #c99d59}
+.raffle-notice strong{font-size:.82rem}.raffle-notice p{font-size:.75rem;line-height:1.7;margin:7px 0 0}
+.share-site{border:0;cursor:pointer;font-weight:700}.share-feedback{font-size:.7rem;line-height:1.6;color:#d5e0d9;margin:14px auto 0;max-width:600px}
+.recommended-promos{margin-top:100px}.recommended-promos .section-heading{align-items:end}.recommended-promos .section-heading>p{color:#d0ddd6}.recommended-promos .section-heading h3{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:500;line-height:1.05;margin:0}.recommended-promos .section-heading h3 em{color:var(--gold)}
+.promo-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.promo-card{padding:28px;background:#fff;color:var(--ink);min-height:230px;border-top:2px solid var(--gold);display:flex;flex-direction:column;align-items:flex-start}
+.promo-card h4{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:500;margin:19px 0 9px}
+.promo-card p{font-size:.8rem;line-height:1.75;color:var(--muted);margin:0 0 20px}
+.promo-card a{margin-top:auto;font-size:.72rem;font-weight:700;color:var(--sea);border-bottom:1px solid var(--gold);padding-bottom:5px}
+@media(max-width:700px){.promo-hub{padding:75px 6%}.christmas-raffle{padding:28px 20px}.recommended-promos{margin-top:70px}.promo-cards{grid-template-columns:1fr}.promo-card{min-height:0}.raffle-sparkle{letter-spacing:.5em}}
