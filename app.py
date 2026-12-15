@@ -136,7 +136,14 @@ def book():
 
     with db() as c:
         room = c.execute("SELECT * FROM rooms WHERE id=%s FOR UPDATE", (room_id,)).fetchone()
-        if not room or guests > room["capacity"] * qty or qty > room["quantity"]:
+        if (
+            not room
+            or room["rate"] <= 0
+            or (room["description"] or "").startswith("Sample listing")
+        ):
+            flash("This room is not yet available for online booking. Please contact NOVA for a confirmed room and written quotation.")
+            return redirect(url_for("home"))
+        if guests > room["capacity"] * qty or qty > room["quantity"]:
             flash("Guest count or room quantity exceeds this room's capacity.")
             return redirect(url_for("home"))
         overlap = c.execute(
