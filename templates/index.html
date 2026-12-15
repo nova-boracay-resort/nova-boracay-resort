@@ -81,7 +81,7 @@
  </div>
 </section>
 <section class="booking-section" id="book">
- <div class="booking-intro reveal"><p class="eyebrow">YOUR BORACAY STORY STARTS HERE</p><h2>Make it a stay<br><em>to remember.</em></h2><p>Send your preferred dates and guest details. Our team can confirm the actual availability, room assignment, and final rate.</p><div class="booking-contact">NOVA BORACAY RESORT <span>Reservation request · No payment is collected on this page</span></div></div>
+ <div class="booking-intro reveal"><p class="eyebrow">YOUR BORACAY STORY STARTS HERE</p><h2>Make it a stay<br><em>to remember.</em></h2><p>Send your preferred dates and guest details. Our team can confirm the actual availability, room assignment, and final rate.</p><div class="booking-contact">NOVA BORACAY RESORT <span>50% reservation fee · GCash or Maya · Booking confirmed after payment verification</span></div></div>
  <div class="booking-panel reveal"><p class="eyebrow">BOOK YOUR STAY</p><h3>Reservation request</h3><form method="post" action="/book">
   <input type="hidden" name="_csrf_token" value="{{ session.get('_csrf_token','') }}">
   <label>Full name<input name="guest" autocomplete="name" placeholder="Your full name" required></label>
@@ -89,8 +89,10 @@
   <div class="formgrid"><label>Check-in<input type="date" name="checkin" required></label><label>Check-out<input type="date" name="checkout" required></label></div>
   <div class="formgrid"><label>Guests<input type="number" name="guests" min="1" value="2" required></label><label>Rooms<input type="number" name="rooms" min="1" value="1" required></label></div>
   <label>Room type<select name="room_id" required>{% for r in rooms %}<option value="{{r.id}}">{{r.name}} · Max {{r.capacity}} guests per room</option>{% endfor %}</select></label>
+  <label>Preferred payment method<select name="payment_method" required><option value="GCash">GCash</option><option value="Maya">Maya</option></select></label>
+  <div class="payment-policy"><strong>50% reservation fee</strong><span>Pay half of the confirmed total using GCash or Maya. The remaining 50% is due under the resort's confirmed payment terms. Official payment details will be provided by NOVA after availability and rates are confirmed.</span></div>
   <button class="button button-dark" type="submit">Send reservation request <span>↗</span></button>
-  <p class="form-disclaimer">This is a request only. Your reservation is not confirmed until NOVA contacts you.</p>
+  <p class="form-disclaimer">Submitting this form does not charge you or confirm a booking. NOVA must confirm availability, send official payment instructions, and verify your reservation fee.</p>
  </form></div>
 </section>
 </main>
