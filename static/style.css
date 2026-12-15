@@ -157,3 +157,6 @@
 .contact-booking-page .payment-explainer{margin-top:32px}
 .contact-booking-page .payment-steps li{padding-bottom:15px}
 @media(max-width:700px){.contact-highlights{grid-template-columns:1fr;gap:10px}.contact-highlights article{padding:18px 20px}.contact-booking-page{margin:24px 0 0;padding:25px 18px;gap:28px}.contact-booking-page .booking-intro{padding:0}.contact-booking-page .payment-explainer{padding:20px 17px}}
+
+/* Tropical beachfront room photography */
+.room-art{height:250px;background:#d7e5df}.room-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}.room-card:hover .room-art img{transform:scale(1.07)}.room-art:before,.room-art:after{display:none}.room-art-label,.room-art-caption{padding:7px 10px;background:#0b302db8;backdrop-filter:blur(5px)}.room-art-label{top:16px;left:16px}.room-art-caption{bottom:16px;right:16px;letter-spacing:.16em}
