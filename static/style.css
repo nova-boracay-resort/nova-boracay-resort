@@ -296,3 +296,11 @@ button[aria-busy="true"]{opacity:.75;cursor:wait}
 .booking-panel,.rate-guide,.christmas-raffle{box-shadow:0 22px 60px #102f2b12;}
 .main-nav a[aria-current="page"]{color:#a47e48;}
 @media(max-width:700px){.section-heading{margin-bottom:28px}.booking-panel{padding:24px 18px}.availability-form input{font-size:16px}.hero-actions{flex-wrap:wrap;gap:18px}}
+
+/* Room rate guide refinements for Couple VIP and Family categories */
+.rate-tier .rate-price{align-items:flex-start;flex-direction:column;gap:3px}
+.rate-tier .rate-price strong{font-size:clamp(1.65rem,3vw,2.35rem);letter-spacing:-.035em;white-space:nowrap}
+.rate-tier-link{display:inline-flex;margin-top:22px;padding:12px 0;border-bottom:1px solid #b18d57;color:#8a6b3e;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-decoration:none}
+.rate-tier-premium .rate-tier-link{color:#f0d39a;border-color:#d9bd8e}
+.rate-tier-link:hover{opacity:.75}
+@media(max-width:420px){.rate-tier .rate-price strong{font-size:1.55rem}.rate-tier{overflow:hidden}}
