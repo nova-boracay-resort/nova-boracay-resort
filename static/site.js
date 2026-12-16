@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     'Welcome freebies: Please confirm whether the welcome drink, bottled water and small local welcome treat are included for my dates.',
     'Please send the remaining balance due date, official payment instructions, check-in/check-out details, and written cancellation/refund terms before I make any payment. Thank you.'
    ].join(String.fromCharCode(10));
-   window.open('https://wa.me/639918070017?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
+   window.open('https://wa.me/639512707913?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
   });
  });
 
