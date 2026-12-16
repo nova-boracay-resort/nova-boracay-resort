@@ -1,6 +1,7 @@
 import os
 import re
 import secrets
+import time
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
 from functools import wraps
@@ -236,7 +237,7 @@ def health():
 def admin_required(fn):
     @wraps(fn)
     def wrapped(*a, **kw):
-        if session.get("admin") != "owner":
+        if session.get("admin") != "owner" or not session.get("admin_pin_verified"):
             abort(404)
         return fn(*a, **kw)
     return wrapped
@@ -320,9 +321,49 @@ def owner_access(token):
         abort(404)
     session.clear()
     session["admin"] = "owner"
+    session["admin_pin_verified"] = False
+    session["pin_attempts"] = 0
     session.permanent = True
     session["_csrf_token"] = secrets.token_urlsafe(32)
-    return redirect(url_for("admin"), code=303)
+    return redirect(url_for("admin_pin"), code=303)
+
+@app.route("/admin/pin", methods=["GET", "POST"])
+def admin_pin():
+    if session.get("admin") != "owner":
+        abort(404)
+    if session.get("admin_pin_verified"):
+        return redirect(url_for("admin"), code=303)
+    pin_hash = os.environ.get("NOVA_ADMIN_PIN_HASH", "")
+    if not pin_hash:
+        app.logger.error("NOVA_ADMIN_PIN_HASH is not configured")
+        abort(503)
+    now = int(time.time())
+    locked_until = int(session.get("pin_locked_until", 0))
+    error = None
+    if request.method == "POST":
+        csrf_protect()
+        if now < locked_until:
+            error = "Too many attempts. Please wait 15 minutes before trying again."
+        else:
+            entered = request.form.get("pin", "")
+            if len(entered) == 6 and entered.isdigit() and check_password_hash(pin_hash, entered):
+                session["admin_pin_verified"] = True
+                session["pin_attempts"] = 0
+                session.pop("pin_locked_until", None)
+                return redirect(url_for("admin"), code=303)
+            attempts = int(session.get("pin_attempts", 0)) + 1
+            session["pin_attempts"] = attempts
+            if attempts >= 5:
+                session["pin_locked_until"] = now + 900
+                session["pin_attempts"] = 0
+                error = "Too many incorrect attempts. Access is locked for 15 minutes."
+            else:
+                error = f"Incorrect PIN. {5 - attempts} attempt(s) remaining."
+    elif now < locked_until:
+        error = "Too many attempts. Please wait 15 minutes before trying again."
+    response = app.make_response(render_template("admin_pin.html", error=error, csrf_token=session.get("_csrf_token", "")))
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 @app.route("/admin/login", methods=["GET", "POST"])
 def login():
