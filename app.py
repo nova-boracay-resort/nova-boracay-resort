@@ -339,11 +339,11 @@ def logout():
 @admin_required
 def admin_manifest():
     manifest = {
-        "id": "/admin",
+        "id": "/admin/",
         "name": "NOVA Boracay Admin",
         "short_name": "NOVA Admin",
         "description": "Private NOVA reservations and guest request dashboard.",
-        "start_url": "/admin",
+        "start_url": "/admin/",
         "scope": "/admin/",
         "display": "standalone",
         "background_color": "#f5f2ec",
@@ -369,7 +369,7 @@ self.addEventListener('activate', event => event.waitUntil(self.clients.claim())
     response.headers["Cache-Control"] = "no-store"
     return response
 
-@app.get("/admin")
+@app.get("/admin/")
 @admin_required
 def admin():
     with db() as c:
