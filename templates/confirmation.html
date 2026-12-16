@@ -16,7 +16,7 @@
 <p class="confirmation-lead">Your reservation request has been recorded.</p>
 <div class="confirmation-reference"><span>YOUR REFERENCE NUMBER</span><strong>{{reference}}</strong></div>
 {% if total > 0 %}
-<div class="nova-confirm-price"><p>Room charges <strong>₱{{'%.2f'|format(room_subtotal)}}</strong></p><p>Service fee <strong>₱{{'%.2f'|format(service_fee_total)}}</strong></p><p class="nova-confirm-grand">Estimated total <strong>₱{{'%.2f'|format(total)}}</strong></p><p>Estimated 50% deposit <strong>₱{{'%.2f'|format(deposit_estimate)}}</strong></p></div>
+<div class="nova-confirm-price"><p>Room charges <strong>₱{{'%.2f'|format(room_subtotal)}}</strong></p><p>Service fee <strong>₱{{'%.2f'|format(service_fee_total)}}</strong></p><p class="nova-confirm-grand">Estimated total <strong>₱{{'%.2f'|format(total)}}</strong></p><p>Reservation payment terms <strong>To be confirmed by NOVA</strong></p></div>
 {% else %}
 <p class="confirmation-total">Your room rate will be confirmed by NOVA.</p>
 {% endif %}
