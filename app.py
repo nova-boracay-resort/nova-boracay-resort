@@ -153,6 +153,39 @@ def section(slug):
             rooms = c.execute("SELECT * FROM rooms ORDER BY id").fetchall()
     return render_template("section.html", page=page, slug=slug, rooms=rooms)
 
+
+@app.get("/search")
+def search_rooms():
+    try:
+        ci = date.fromisoformat(request.args.get("checkin", ""))
+        co = date.fromisoformat(request.args.get("checkout", ""))
+        guests = int(request.args.get("guests", "2"))
+        qty = int(request.args.get("rooms", "1"))
+        if ci < datetime.now(ZoneInfo("Asia/Manila")).date() or co <= ci or not 1 <= guests <= 30 or not 1 <= qty <= 10:
+            raise ValueError()
+    except (TypeError, ValueError):
+        flash("Please choose valid stay dates and guest numbers.")
+        return redirect(url_for("home") + "#search-stay")
+
+    with db() as c:
+        candidates = c.execute("""
+            SELECT r.*,
+              GREATEST(r.quantity - COALESCE((
+                SELECT SUM(b.rooms) FROM bookings b
+                WHERE b.room_id=r.id AND b.status <> 'Cancelled'
+                  AND b.checkin < %s AND b.checkout > %s
+              ),0),0) AS available_rooms
+            FROM rooms r
+            WHERE r.rate > 0
+              AND COALESCE(r.description,'') NOT LIKE 'Sample listing%%'
+              AND r.capacity >= 1
+            ORDER BY r.rate ASC
+        """, (co, ci)).fetchall()
+    matches = [r for r in candidates if int(r["available_rooms"]) >= qty and int(r["capacity"]) * qty >= guests]
+    return render_template("search_results.html", rooms=matches, checkin=ci.isoformat(),
+                           checkout=co.isoformat(), guests=guests, qty=qty,
+                           nights=(co-ci).days, requested=qty)
+
 @app.post("/book")
 def book():
     csrf_protect()
