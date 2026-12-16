@@ -536,3 +536,25 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .mobile-booking-cta{display:none}
 @media(max-width:900px){.booking-steps{grid-template-columns:1fr;gap:28px}}
 @media(max-width:700px){.booking-steps{padding:65px 6%}.booking-steps-grid{grid-template-columns:1fr}.booking-steps-grid article{padding:20px}.mobile-booking-cta{position:fixed;z-index:29;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 18px;background:#103f3b;color:#fff;border:1px solid #d9bd8e;box-shadow:0 8px 28px #102f2b35;font-size:.72rem;font-weight:700;letter-spacing:.12em}.site-footer{padding-bottom:88px}}
+
+
+/* NOVA short-form island reels */
+.nova-reels{padding:clamp(62px,8vw,100px) 8%;background:#f7f5ef;color:#173d38}
+.reels-heading{max-width:1240px;margin:0 auto 34px;display:grid;grid-template-columns:1fr .7fr;gap:7%;align-items:end}
+.reels-heading h2{font:500 clamp(2.5rem,5vw,4.4rem)/1.04 'Playfair Display',serif;margin:10px 0 0;letter-spacing:-.035em}
+.reels-heading h2 em{color:#a98755}
+.reels-heading>p{max-width:470px;margin:0 0 5px;color:#6c7972;font-size:.86rem;line-height:1.8}
+.reels-grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.reel-card{min-width:0;background:#fff;border:1px solid #e8e1d4;box-shadow:0 14px 38px #153c390b}
+.reel-video-wrap{position:relative;aspect-ratio:9/16;max-height:540px;overflow:hidden;background:#102f2b}
+.reel-video-wrap video{display:block;width:100%;height:100%;object-fit:cover;background:#102f2b}
+.reel-duration{position:absolute;top:13px;right:13px;padding:6px 9px;background:#102f3bd9;color:#fff;font-size:.65rem;letter-spacing:.1em;pointer-events:none}
+.reel-info{padding:21px 22px 23px}
+.reel-info>span{font-size:.62rem;letter-spacing:.16em;color:#a17e4c;font-weight:700}
+.reel-info h3{font:500 1.5rem 'Playfair Display',serif;color:#153c38;margin:9px 0 7px}
+.reel-info p{font-size:.78rem;line-height:1.7;color:#718079;min-height:42px;margin:0 0 15px}
+.reel-info a{font-size:.62rem;letter-spacing:.12em;font-weight:700;color:#28645a;text-decoration:none}
+.reel-info a:hover{text-decoration:underline}
+.reels-note{max-width:1240px;margin:22px auto 0;color:#7a847d;font-size:.72rem;line-height:1.7}
+@media(max-width:800px){.nova-reels{padding:58px 6%}.reels-heading{grid-template-columns:1fr;gap:15px}.reels-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.reel-info{padding:17px}.reel-info p{min-height:0}}
+@media(max-width:520px){.reels-grid{grid-template-columns:1fr;max-width:390px}.reel-video-wrap{max-height:none}.reel-info{padding:19px}.reel-info p{min-height:0}}
