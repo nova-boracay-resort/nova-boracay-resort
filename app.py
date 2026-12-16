@@ -7,7 +7,7 @@ from functools import wraps
 
 import psycopg
 from psycopg.rows import dict_row
-from flask import Flask, render_template, request, redirect, url_for, session, flash, abort
+from flask import Flask, render_template, request, redirect, url_for, session, flash, abort, Response
 from werkzeug.security import generate_password_hash, check_password_hash
 
 DATABASE_URL = os.environ.get("DATABASE_URL")
@@ -179,6 +179,27 @@ def book():
         )
     return render_template("confirmation.html", reference=ref, total=total, deposit_estimate=total / 2)
 
+@app.get("/robots.txt")
+def robots_txt():
+    body = "User-agent: *\\nAllow: /\\nDisallow: /admin\\nDisallow: /owner-access/\\nSitemap: https://nova-boracay-resort.onrender.com/sitemap.xml\\n"
+    return Response(body, mimetype="text/plain")
+
+@app.get("/sitemap.xml")
+def sitemap_xml():
+    urls = [
+        "https://nova-boracay-resort.onrender.com/",
+        "https://nova-boracay-resort.onrender.com/section/stay",
+        "https://nova-boracay-resort.onrender.com/section/explore",
+        "https://nova-boracay-resort.onrender.com/section/experience",
+        "https://nova-boracay-resort.onrender.com/section/spa",
+        "https://nova-boracay-resort.onrender.com/section/promos",
+        "https://nova-boracay-resort.onrender.com/section/guest-guide",
+        "https://nova-boracay-resort.onrender.com/section/contact-booking",
+    ]
+    entries = "".join(f"<url><loc>{u}</loc></url>" for u in urls)
+    xml = '<?xml version="1.0" encoding="UTF-8"?>' + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + entries + '</urlset>'
+    return Response(xml, mimetype="application/xml")
+
 @app.get("/health")
 def health():
     try:
@@ -290,6 +311,40 @@ def logout():
     csrf_protect()
     session.clear()
     return redirect(url_for("home"))
+
+@app.get("/admin/manifest.webmanifest")
+@admin_required
+def admin_manifest():
+    manifest = {
+        "id": "/admin",
+        "name": "NOVA Boracay Admin",
+        "short_name": "NOVA Admin",
+        "description": "Private NOVA reservations and guest request dashboard.",
+        "start_url": "/admin",
+        "scope": "/admin/",
+        "display": "standalone",
+        "background_color": "#f5f2ec",
+        "theme_color": "#103f3b",
+        "orientation": "any",
+        "icons": [
+            {"src": "/static/nova-admin-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+        ]
+    }
+    import json
+    return Response(json.dumps(manifest), mimetype="application/manifest+json")
+
+@app.get("/admin/sw.js")
+@admin_required
+def admin_service_worker():
+    script = """
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
+// Admin pages contain private guest and booking information. Never cache them offline.
+"""
+    response = Response(script, mimetype="application/javascript")
+    response.headers["Service-Worker-Allowed"] = "/admin/"
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 @app.get("/admin")
 @admin_required
