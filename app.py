@@ -104,10 +104,12 @@ def init_db():
                 "INSERT INTO site_content(content_key,content_value) VALUES(%s,%s) ON CONFLICT(content_key) DO NOTHING",
                 (key, value),
             )
-        username, password = os.environ.get("ADMIN_USERNAME"), os.environ.get("ADMIN_PASSWORD")
+        username = os.environ.get("ADMIN_USERNAME", "novaowner").strip()
+        password = os.environ.get("ADMIN_PASSWORD", "")
         if username and password:
             c.execute(
-                "INSERT INTO admins(username,password_hash) VALUES(%s,%s) ON CONFLICT(username) DO NOTHING",
+                """INSERT INTO admins(username,password_hash) VALUES(%s,%s)
+                   ON CONFLICT(username) DO UPDATE SET password_hash=EXCLUDED.password_hash""",
                 (username, generate_password_hash(password)),
             )
 
@@ -121,7 +123,7 @@ def security_headers(response):
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
-    response.headers["Cache-Control"] = "no-store" if (request.path.startswith("/admin") or request.path.startswith("/owner-access")) else "public, max-age=0, must-revalidate"
+    response.headers["Cache-Control"] = "no-store" if request.path.startswith("/admin") else "public, max-age=0, must-revalidate"
     return response
 
 def csrf_protect():
@@ -306,8 +308,8 @@ def health():
 def admin_required(fn):
     @wraps(fn)
     def wrapped(*a, **kw):
-        if session.get("admin") != "owner" or not session.get("admin_pin_verified"):
-            abort(404)
+        if not session.get("admin_id"):
+            return redirect(url_for("login"), code=303)
         return fn(*a, **kw)
     return wrapped
 
@@ -383,60 +385,46 @@ def update_guest_request(request_id):
     flash("Guest request status updated.")
     return redirect(url_for("admin_requests", status=request.form.get("filter", "All")))
 
-@app.get("/owner-access/<token>")
-def owner_access(token):
-    configured_token = os.environ.get("OWNER_ACCESS_TOKEN", "")
-    if not configured_token or not secrets.compare_digest(token, configured_token):
-        abort(404)
-    session.clear()
-    session["admin"] = "owner"
-    session["admin_pin_verified"] = False
-    session["pin_attempts"] = 0
-    session.permanent = True
-    session["_csrf_token"] = secrets.token_urlsafe(32)
-    return redirect(url_for("admin_pin"), code=303)
-
-@app.route("/admin/pin", methods=["GET", "POST"])
-def admin_pin():
-    if session.get("admin") != "owner":
-        abort(404)
-    if session.get("admin_pin_verified"):
+@app.route("/admin/login", methods=["GET", "POST"])
+def login():
+    if session.get("admin_id"):
         return redirect(url_for("admin"), code=303)
-    pin_hash = os.environ.get("NOVA_ADMIN_PIN_HASH", "")
-    if not pin_hash:
-        app.logger.error("NOVA_ADMIN_PIN_HASH is not configured")
-        abort(503)
     now = int(time.time())
-    locked_until = int(session.get("pin_locked_until", 0))
+    locked_until = int(session.get("login_locked_until", 0))
     error = None
     if request.method == "POST":
         csrf_protect()
         if now < locked_until:
             error = "Too many attempts. Please wait 15 minutes before trying again."
         else:
-            entered = request.form.get("pin", "")
-            if len(entered) == 6 and entered.isdigit() and check_password_hash(pin_hash, entered):
-                session["admin_pin_verified"] = True
-                session["pin_attempts"] = 0
-                session.pop("pin_locked_until", None)
+            username = request.form.get("username", "").strip()[:120]
+            password = request.form.get("password", "")
+            with db() as c:
+                admin_user = c.execute(
+                    "SELECT id,username,password_hash FROM admins WHERE username=%s",
+                    (username,),
+                ).fetchone()
+            valid = bool(admin_user and password and check_password_hash(admin_user["password_hash"], password))
+            if valid:
+                session.clear()
+                session["admin_id"] = admin_user["id"]
+                session["admin_username"] = admin_user["username"]
+                session.permanent = True
+                session["_csrf_token"] = secrets.token_urlsafe(32)
                 return redirect(url_for("admin"), code=303)
-            attempts = int(session.get("pin_attempts", 0)) + 1
-            session["pin_attempts"] = attempts
+            attempts = int(session.get("login_attempts", 0)) + 1
+            session["login_attempts"] = attempts
             if attempts >= 5:
-                session["pin_locked_until"] = now + 900
-                session["pin_attempts"] = 0
-                error = "Too many incorrect attempts. Access is locked for 15 minutes."
+                session["login_locked_until"] = now + 900
+                session["login_attempts"] = 0
+                error = "Too many incorrect attempts. Login is locked for 15 minutes."
             else:
-                error = f"Incorrect PIN. {5 - attempts} attempt(s) remaining."
+                error = "Incorrect username or password."
     elif now < locked_until:
         error = "Too many attempts. Please wait 15 minutes before trying again."
     response = app.make_response(render_template("admin_pin.html", error=error, csrf_token=session.get("_csrf_token", "")))
     response.headers["Cache-Control"] = "no-store"
     return response
-
-@app.route("/admin/login", methods=["GET", "POST"])
-def login():
-    abort(404)
 
 @app.post("/admin/logout")
 @admin_required
