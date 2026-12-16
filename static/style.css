@@ -520,3 +520,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .request-received-reply p{font-size:.83rem;line-height:1.75;color:#53645d}
 @media(max-width:700px){.admin-header{align-items:flex-start;flex-direction:column}.admin-nav{gap:12px}.admin-page-heading{align-items:flex-start;flex-direction:column}.request-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.request-stats a:first-child{grid-column:span 2}.request-status-form{align-items:stretch;flex-direction:column}.request-status-form select,.request-status-form button{width:100%}}
 @media(prefers-reduced-motion:reduce){.request-card,.request-stats a{transition:none}}
+
+
+/* NOVA homepage clarity upgrades: booking steps and thumb-friendly mobile CTA */
+.booking-steps{padding:82px 9%;background:#103f3b;color:#fff;display:grid;grid-template-columns:.9fr 1.4fr;gap:8%;align-items:center}
+.booking-steps-heading h2{font:500 clamp(2.2rem,4.2vw,3.8rem)/1.08 'Playfair Display',serif;margin:0 0 15px}
+.booking-steps-heading h2 em{color:#e2c493}
+.booking-steps-heading>p:last-child{max-width:430px;color:#d1ded8;font-size:.86rem;line-height:1.8}
+.booking-steps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.booking-steps-grid article{min-width:0;padding:22px 18px;border:1px solid #ffffff38;background:#ffffff08}
+.booking-steps-grid article>span{font-size:.68rem;letter-spacing:.15em;color:#e2c493}
+.booking-steps-grid h3{font-size:1.35rem;margin:18px 0 9px}
+.booking-steps-grid p{font-size:.75rem;line-height:1.75;color:#d1ded8;margin:0}
+.home-rate-guide{margin-top:48px}
+.mobile-booking-cta{display:none}
+@media(max-width:900px){.booking-steps{grid-template-columns:1fr;gap:28px}}
+@media(max-width:700px){.booking-steps{padding:65px 6%}.booking-steps-grid{grid-template-columns:1fr}.booking-steps-grid article{padding:20px}.mobile-booking-cta{position:fixed;z-index:29;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 18px;background:#103f3b;color:#fff;border:1px solid #d9bd8e;box-shadow:0 8px 28px #102f2b35;font-size:.72rem;font-weight:700;letter-spacing:.12em}.site-footer{padding-bottom:88px}}
