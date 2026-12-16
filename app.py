@@ -69,12 +69,33 @@ def init_db():
             created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
         );
         CREATE INDEX IF NOT EXISTS guest_requests_created_idx ON guest_requests(created_at DESC);
+        CREATE TABLE IF NOT EXISTS site_content(
+            content_key TEXT PRIMARY KEY,
+            content_value TEXT NOT NULL,
+            updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+        );
 
         """)
         if c.execute("SELECT COUNT(*) AS n FROM rooms").fetchone()["n"] == 0:
             c.execute(
                 "INSERT INTO rooms(name,description,capacity,quantity,rate) VALUES(%s,%s,%s,%s,%s)",
                 ("Family Room", "Sample listing — replace with your actual room details.", 5, 1, 0),
+            )
+        default_content = {
+            "hero_eyebrow": "YOUR ISLAND ESCAPE · BORACAY, AKLAN",
+            "hero_title": "Find your island state of mind.",
+            "hero_copy": "A tropical escape begins with the right stay. Discover Boracay’s beaches, blue waters, and unforgettable island moments.",
+            "intro_title": "Slow down. Sea more.",
+            "intro_copy": "Let the island set the pace. From powder-soft shores to calm coves and ocean adventures, Boracay is a destination worth exploring.",
+            "promo_title": "Christmas & New Year by the sea.",
+            "promo_copy": "Make the holidays memorable with a Boracay island escape. Send your preferred stay dates and guest count to request NOVA's seasonal room options and a written quotation.",
+            "announcement": "",
+            "footer_tagline": "Find your island state of mind."
+        }
+        for key, value in default_content.items():
+            c.execute(
+                "INSERT INTO site_content(content_key,content_value) VALUES(%s,%s) ON CONFLICT(content_key) DO NOTHING",
+                (key, value),
             )
         username, password = os.environ.get("ADMIN_USERNAME"), os.environ.get("ADMIN_PASSWORD")
         if username and password:
@@ -105,7 +126,9 @@ def csrf_protect():
 def home():
     with db() as c:
         rooms = c.execute("SELECT * FROM rooms ORDER BY id").fetchall()
-    return render_template("index.html", rooms=rooms)
+        content_rows = c.execute("SELECT content_key,content_value FROM site_content").fetchall()
+    content = {row["content_key"]: row["content_value"] for row in content_rows}
+    return render_template("index.html", rooms=rooms, content=content)
 
 
 SECTION_PAGES = {
@@ -397,6 +420,34 @@ def add_room():
         )
     flash("Room added.")
     return redirect(url_for("admin"))
+
+@app.post("/admin/content")
+@admin_required
+def update_site_content():
+    csrf_protect()
+    allowed = {
+        "hero_eyebrow": 100, "hero_title": 120, "hero_copy": 500,
+        "intro_title": 120, "intro_copy": 500, "promo_title": 120,
+        "promo_copy": 700, "announcement": 240, "footer_tagline": 160,
+    }
+    values = {}
+    for key, limit in allowed.items():
+        value = request.form.get(key, "").strip()
+        if len(value) > limit:
+            flash("May field na lampas sa character limit. Pakisuri at subukan muli.")
+            return redirect(url_for("admin") + "#site-content")
+        values[key] = value
+    with db() as c:
+        for key, value in values.items():
+            c.execute(
+                """INSERT INTO site_content(content_key,content_value,updated_at)
+                   VALUES(%s,%s,CURRENT_TIMESTAMP)
+                   ON CONFLICT(content_key) DO UPDATE
+                   SET content_value=EXCLUDED.content_value,updated_at=CURRENT_TIMESTAMP""",
+                (key, value),
+            )
+    flash("Website content saved. Live na ang mga pagbabago sa public homepage.")
+    return redirect(url_for("admin") + "#site-content")
 
 init_db()
 
