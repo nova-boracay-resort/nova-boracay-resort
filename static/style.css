@@ -707,3 +707,41 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .reels-note{padding:12px 14px;border-left:3px solid #d9bd8e;background:#fff;border-radius:0 8px 8px 0}
 @media(max-width:700px){.hero-actions{align-items:stretch;flex-direction:column}.hero-actions .button{width:100%;max-width:340px}.gallery-controls button{width:42px;height:42px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.hero-tag{animation:none}.room-card,.reel-card,.guide-card,.promo-card,.gallery-item,.gallery-item img,.button{transition:none}}
+
+
+/* NOVA motion suite: cinematic reels and restrained site-wide transitions */
+.nova-motion-item{opacity:0;transform:translate3d(0,22px,0);transition:opacity .72s ease,transform .72s cubic-bezier(.2,.7,.2,1)}
+.nova-motion-item.nova-in-view{opacity:1;transform:translate3d(0,0,0)}
+.reel-card{position:relative;isolation:isolate;overflow:hidden;border-radius:14px}
+.reel-card:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(120deg,rgba(217,189,142,.0),rgba(217,189,142,.55),rgba(217,189,142,0));opacity:0;transition:opacity .45s ease}
+.reel-card.nova-in-view{animation:novaCardEnter .8s both}
+.reel-card:hover:before,.reel-card.is-playing:before{opacity:1}
+.reel-video-wrap{position:relative;overflow:hidden;background:#0b2522}
+.reel-video-wrap video{display:block;width:100%;transform:scale(1.015);transition:transform 1.1s cubic-bezier(.2,.7,.2,1),filter .6s ease}
+.reel-card:hover .reel-video-wrap video{transform:scale(1.065);filter:saturate(1.12)}
+.reel-video-wrap:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(135deg,rgba(8,34,31,.12),transparent 45%,rgba(8,34,31,.2));opacity:.7;transition:opacity .5s}
+.reel-video-wrap.is-playing:before{opacity:.18}
+.reel-video-wrap:after{box-shadow:0 0 0 0 rgba(217,189,142,.45);animation:novaPlayPulse 2.2s ease-out infinite}
+.reel-video-wrap.is-playing:after{animation:none}
+.reel-progress{position:absolute;z-index:4;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.28);pointer-events:none}
+.reel-progress span{display:block;width:100%;height:100%;background:#d9bd8e;transform:scaleX(0);transform-origin:left center;will-change:transform}
+.reel-duration{backdrop-filter:blur(8px);background:rgba(8,34,31,.65);animation:novaBadgeFloat 4s ease-in-out infinite}
+.reel-info{position:relative}
+.reel-info>span{display:inline-block;letter-spacing:.12em;transition:letter-spacing .3s ease,color .3s ease}
+.reel-card:hover .reel-info>span,.reel-card.is-playing .reel-info>span{letter-spacing:.18em;color:#a7834f}
+.reels-heading h2 em{display:inline-block;animation:novaTextFloat 5s ease-in-out infinite}
+.nova-reels .eyebrow,.section-heading .eyebrow{animation:novaEyebrowIn .8s both}
+.room-card img,.gallery-item img{will-change:transform}
+.room-card:hover img{transform:scale(1.055)}
+.gallery-item:focus-visible{outline-offset:5px}
+.button:focus-visible,.reel-info a:focus-visible{animation:novaFocusGlow 1.2s ease-in-out infinite}
+@keyframes novaCardEnter{from{opacity:.35;transform:translateY(26px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes novaPlayPulse{0%{box-shadow:0 0 0 0 rgba(217,189,142,.42)}70%{box-shadow:0 0 0 16px rgba(217,189,142,0)}100%{box-shadow:0 0 0 0 rgba(217,189,142,0)}}
+@keyframes novaBadgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes novaTextFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes novaEyebrowIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes novaFocusGlow{0%,100%{box-shadow:0 0 0 0 rgba(217,189,142,0)}50%{box-shadow:0 0 0 5px rgba(217,189,142,.3)}}
+@media(max-width:700px){.nova-motion-item{transform:translate3d(0,14px,0)}.reel-card:hover .reel-video-wrap video{transform:scale(1.025)}}
+@media(prefers-reduced-motion:reduce){
+ .nova-motion-item,.reel-card,.reel-video-wrap video,.reel-video-wrap:after,.reel-duration,.reels-heading h2 em,.nova-reels .eyebrow,.section-heading .eyebrow,.button:focus-visible,.reel-info a:focus-visible{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}
+}
