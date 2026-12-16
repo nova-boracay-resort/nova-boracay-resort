@@ -264,7 +264,12 @@ def booking_status():
                 """, (reference, email)).fetchone()
             if not booking:
                 error = "We couldn't find a booking with those details. Please check the reference and email."
-    return render_template("booking_status.html", booking=booking, error=error)
+    payment_instructions = ""
+    if booking and booking["status"] == "Confirmed" and booking["payment_status"] != "Deposit Verified":
+        with db() as c:
+            row = c.execute("SELECT content_value FROM site_content WHERE content_key='payment_instructions'").fetchone()
+            payment_instructions = row["content_value"] if row else ""
+    return render_template("booking_status.html", booking=booking, error=error, payment_instructions=payment_instructions)
 
 @app.get("/robots.txt")
 def robots_txt():
@@ -514,15 +519,18 @@ def add_room():
         qty = int(request.form["quantity"])
         rate = float(request.form["rate"])
         desc = request.form.get("description", "").strip()
-        if not name or len(name) > 100 or cap < 1 or qty < 1 or qty > 500 or rate < 0 or rate > 10000000:
+        beds = request.form.get("bed_details", "").strip()
+        amenities = request.form.get("amenities", "").strip()
+        image_url = request.form.get("image_url", "").strip()
+        if not name or len(name) > 100 or len(desc) > 500 or len(beds) > 160 or len(amenities) > 500 or len(image_url) > 1000 or (image_url and not image_url.startswith("https://")) or cap < 1 or qty < 1 or qty > 500 or rate < 0 or rate > 10000000:
             raise ValueError()
     except (KeyError, ValueError):
         flash("Invalid room details.")
         return redirect(url_for("admin"))
     with db() as c:
         c.execute(
-            "INSERT INTO rooms(name,description,capacity,quantity,rate) VALUES(%s,%s,%s,%s,%s)",
-            (name, desc, cap, qty, rate),
+            "INSERT INTO rooms(name,description,capacity,quantity,rate,bed_details,amenities,image_url) VALUES(%s,%s,%s,%s,%s,%s,%s,%s)",
+            (name, desc, cap, qty, rate, beds, amenities, image_url),
         )
     flash("Room added.")
     return redirect(url_for("admin"))
