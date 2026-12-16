@@ -74,9 +74,8 @@ document.addEventListener('DOMContentLoaded',()=>{
     'Departure: '+data.get('departure'),
     'Guests: '+data.get('guests'),
     'Preferred room: '+data.get('room'),
-    'Reservation fee: I understand that the requested reservation fee is 50% of the confirmed accommodation total, payable only after NOVA confirms availability and sends the final amount.',
-    'Welcome freebies: Please confirm whether the welcome drink, bottled water and small local welcome treat are included for my dates.',
-    'Please send the remaining balance due date, official payment instructions, check-in/check-out details, and written cancellation/refund terms before I make any payment. Thank you.'
+    'Please confirm any complimentary inclusions, if available for my dates.',
+    'Please send the confirmed total, reservation amount and payment schedule, official payment instructions, check-in/check-out details, and written cancellation/refund terms before I make any payment. Thank you.'
    ].join(String.fromCharCode(10));
    window.open('https://wa.me/639512707913?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
   });
