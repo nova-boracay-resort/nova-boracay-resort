@@ -535,6 +535,36 @@ def add_room():
     flash("Room added.")
     return redirect(url_for("admin"))
 
+@app.post("/admin/room/<int:room_id>")
+@admin_required
+def update_room(room_id):
+    csrf_protect()
+    try:
+        name = request.form["name"].strip()
+        description = request.form.get("description", "").strip()
+        beds = request.form.get("bed_details", "").strip()
+        amenities = request.form.get("amenities", "").strip()
+        image_url = request.form.get("image_url", "").strip()
+        capacity = int(request.form["capacity"])
+        quantity = int(request.form["quantity"])
+        rate = float(request.form["rate"])
+        if (not name or len(name) > 100 or len(description) > 500 or len(beds) > 160
+            or len(amenities) > 500 or len(image_url) > 1000
+            or (image_url and not image_url.startswith("https://"))
+            or capacity < 1 or quantity < 1 or quantity > 500 or rate < 0 or rate > 10000000):
+            raise ValueError()
+    except (KeyError, ValueError):
+        flash("Invalid room details. Please check each field.")
+        return redirect(url_for("admin") + "#room-inventory")
+    with db() as c:
+        result = c.execute("""UPDATE rooms SET name=%s,description=%s,bed_details=%s,amenities=%s,
+                              image_url=%s,capacity=%s,quantity=%s,rate=%s WHERE id=%s""",
+                           (name, description, beds, amenities, image_url, capacity, quantity, rate, room_id))
+        if result.rowcount == 0:
+            abort(404)
+    flash("Room details updated. Check existing reservations before reducing room quantity.")
+    return redirect(url_for("admin") + "#room-inventory")
+
 @app.post("/admin/content")
 @admin_required
 def update_site_content():
