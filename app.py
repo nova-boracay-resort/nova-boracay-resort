@@ -259,7 +259,7 @@ def book():
         room_subtotal = nights * qty * room["rate"]
         service_fee_total = qty * room["service_fee"]
         total = room_subtotal + service_fee_total
-        deposit_estimate = total / 2
+        deposit_estimate = 0
         ref = "NOVA-" + secrets.token_hex(4).upper()
         c.execute(
             """INSERT INTO bookings(reference,guest,email,phone,checkin,checkout,guests,rooms,room_id,total,reservation_fee,service_fee)
@@ -284,7 +284,7 @@ def booking_status():
                 booking = c.execute("""
                     SELECT b.reference,b.guest,b.email,b.checkin,b.checkout,b.guests,b.rooms,
                            b.total,b.service_fee,b.status,b.payment_status,b.created_at,r.name AS room_name,
-                           CASE WHEN b.reservation_fee > 0 THEN b.reservation_fee ELSE b.total/2 END AS deposit_due
+                           b.reservation_fee AS deposit_due
                     FROM bookings b JOIN rooms r ON r.id=b.room_id
                     WHERE UPPER(b.reference)= %s AND LOWER(b.email)= %s
                 """, (reference, email)).fetchone()
