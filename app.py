@@ -182,7 +182,8 @@ def section(slug):
     if slug in ("stay", "contact-booking"):
         with db() as c:
             rooms = c.execute("SELECT * FROM rooms ORDER BY id").fetchall()
-    return render_template("section.html", page=page, slug=slug, rooms=rooms)
+    return render_template("section.html", page=page, slug=slug, rooms=rooms,
+                           now_date=datetime.now(ZoneInfo("Asia/Manila")).date().isoformat())
 
 
 @app.get("/search")
