@@ -13,8 +13,8 @@
 <label>Mobile Number<input type="tel" name="phone" maxlength="25" autocomplete="tel" placeholder="+63 9XX XXX XXXX" required></label>
 <label>Email Address <small>(optional)</small><input type="email" name="email" maxlength="254" autocomplete="email"></label>
 <label>What can we help you with?<select name="category" required><option>Reservation</option><option>Room availability</option><option>Cancellation / refund</option><option>Date change</option><option>Spa / massage</option><option>Other</option></select></label>
-<label>Preferred stay date / booking reference <small>(optional)</small><input type="text" name="preferred_date" maxlength="40" placeholder="e.g. 20–22 January 2027 or NOVA-1234"></label>
-<label>Your message<textarea name="message" rows="5" maxlength="2000" placeholder="Please share the details of your request." required></textarea></label>
+<label>Preferred stay date / booking reference <small>(optional)</small><input type="text" name="preferred_date" maxlength="80" value="{{ request.args.get('preferred_date','')|e }}" placeholder="e.g. 20–22 January 2027 or NOVA-1234"></label>
+<label>Your message<textarea name="message" rows="5" maxlength="2000" placeholder="Please share the details of your request." required>{{ request.args.get('message','')|e }}</textarea></label>
 <button class="button button-dark" type="submit">SUBMIT REQUEST <span>↗</span></button>
 <p class="form-disclaimer">Your request will be saved in NOVA's guest request inbox. An automatic acknowledgement will appear after submission. This is not a booking confirmation or payment request.</p>
 </form>
