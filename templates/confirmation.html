@@ -16,12 +16,12 @@
 <p class="confirmation-lead">Your reservation request has been recorded.</p>
 <div class="confirmation-reference"><span>YOUR REFERENCE NUMBER</span><strong>{{reference}}</strong></div>
 {% if total > 0 %}
-<p class="confirmation-total">Estimated stay total <strong>₱{{'%.2f'|format(total)}}</strong></p>
+<div class="nova-confirm-price"><p>Room charges <strong>₱{{'%.2f'|format(room_subtotal)}}</strong></p><p>Service fee <strong>₱{{'%.2f'|format(service_fee_total)}}</strong></p><p class="nova-confirm-grand">Estimated total <strong>₱{{'%.2f'|format(total)}}</strong></p><p>Estimated 50% deposit <strong>₱{{'%.2f'|format(deposit_estimate)}}</strong></p></div>
 {% else %}
 <p class="confirmation-total">Your room rate will be confirmed by NOVA.</p>
 {% endif %}
 <p class="confirmation-note">Keep your reference number. Use the email you provided to check updates and payment instructions after NOVA reviews your request.</p><a class="button button-dark" href="/booking-status">CHECK BOOKING STATUS ↗</a>
 <a class="button button-dark confirmation-home" href="/">Return to NOVA website <span>↗</span></a>
-</main>
+<style>.nova-confirm-price{margin:22px 0;padding:18px;border:1px solid #e4e8df;border-radius:14px;background:#f8faf6;text-align:left}.nova-confirm-price p{display:flex;justify-content:space-between;gap:16px;color:#52615b}.nova-confirm-price strong{color:#173f39;white-space:nowrap}.nova-confirm-grand{padding-top:12px;border-top:1px solid #dce3d9;font-weight:700}</style></main>
 </body>
 </html>
