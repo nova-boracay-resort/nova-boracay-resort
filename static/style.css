@@ -655,3 +655,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .guide-grid{gap:12px;margin:22px 0 34px}.guide-card{padding:20px}.site-footer{padding:34px 6%}.promo-cards{gap:12px}
 }
 @media(prefers-reduced-motion:reduce){.hero-content{animation:none}}
+
+/* Owner-only website content editor */
+.admin-content-panel{margin:26px 0 38px;padding:clamp(18px,3vw,28px);background:#fff;border:1px solid #e2ddd3;border-radius:16px}
+.admin-content-panel>p{color:#68736e;line-height:1.6}
+.content-editor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.content-editor label{display:grid;gap:7px;margin:0!important;color:#38534c;font-size:.88rem}
+.content-editor input,.content-editor textarea{width:100%;min-width:0;padding:12px;border:1px solid #d9ddd7;border-radius:9px;background:#fff;font:inherit;color:#183b38}
+.content-editor textarea{resize:vertical;line-height:1.55}
+.content-editor button{grid-column:1/-1;min-height:48px;padding:12px 18px;border:0;border-radius:9px;background:#103f3b;color:#fff;font-weight:700}
+.site-announcement{max-width:1180px;margin:12px auto;padding:12px 18px;text-align:center}
+@media(max-width:700px){.content-editor{grid-template-columns:1fr}.content-editor button{grid-column:auto}}
