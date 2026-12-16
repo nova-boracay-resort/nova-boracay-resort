@@ -218,11 +218,11 @@ def submit_guest_request():
         preferred_date = request.form.get("preferred_date", "").strip()
         message = request.form.get("message", "").strip()
         if (not name or len(name) > 100 or not re.fullmatch(r"[+0-9() .-]{7,25}", phone)
-            or (email and (len(email) > 254 or not re.fullmatch(r"[^\\s@]+@[^\\s@]+\\.[^\\s@]+", email)))
+            or (email and (len(email) > 254 or not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email)))
             or category not in REQUEST_AUTO_REPLIES or len(preferred_date) > 40
             or not message or len(message) > 2000):
             raise ValueError()
-        phone_digits = re.sub(r"\\D", "", phone)
+        phone_digits = re.sub(r"\D", "", phone)
         if phone_digits.startswith("0") and len(phone_digits) == 11:
             phone_digits = "63" + phone_digits[1:]
         if not 8 <= len(phone_digits) <= 15:
