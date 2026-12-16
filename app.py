@@ -93,7 +93,7 @@ def security_headers(response):
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
-    response.headers["Cache-Control"] = "no-store" if request.path.startswith("/admin") else "public, max-age=0, must-revalidate"
+    response.headers["Cache-Control"] = "no-store" if (request.path.startswith("/admin") or request.path.startswith("/owner-access")) else "public, max-age=0, must-revalidate"
     return response
 
 def csrf_protect():
@@ -192,8 +192,8 @@ def health():
 def admin_required(fn):
     @wraps(fn)
     def wrapped(*a, **kw):
-        if not session.get("admin"):
-            return redirect(url_for("login"))
+        if session.get("admin") != "owner":
+            abort(404)
         return fn(*a, **kw)
     return wrapped
 
@@ -218,16 +218,16 @@ def submit_guest_request():
         preferred_date = request.form.get("preferred_date", "").strip()
         message = request.form.get("message", "").strip()
         if (not name or len(name) > 100 or not re.fullmatch(r"[+0-9() .-]{7,25}", phone)
-            or (email and (len(email) > 254 or not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email)))
+            or (email and (len(email) > 254 or not re.fullmatch(r"[^\\s@]+@[^\\s@]+\\.[^\\s@]+", email)))
             or category not in REQUEST_AUTO_REPLIES or len(preferred_date) > 40
             or not message or len(message) > 2000):
-        phone_digits = re.sub(r"\D", "", phone)
+            raise ValueError()
+        phone_digits = re.sub(r"\\D", "", phone)
         if phone_digits.startswith("0") and len(phone_digits) == 11:
             phone_digits = "63" + phone_digits[1:]
         if not 8 <= len(phone_digits) <= 15:
             raise ValueError()
         phone = phone_digits
-            raise ValueError()
     except ValueError:
         flash("Pakisuri ang iyong pangalan, contact number at mensahe.")
         return redirect(url_for("section", slug="contact-booking"))
@@ -269,20 +269,20 @@ def update_guest_request(request_id):
     flash("Guest request status updated.")
     return redirect(url_for("admin_requests", status=request.form.get("filter", "All")))
 
+@app.get("/owner-access/<token>")
+def owner_access(token):
+    configured_token = os.environ.get("OWNER_ACCESS_TOKEN", "")
+    if not configured_token or not secrets.compare_digest(token, configured_token):
+        abort(404)
+    session.clear()
+    session["admin"] = "owner"
+    session.permanent = True
+    session["_csrf_token"] = secrets.token_urlsafe(32)
+    return redirect(url_for("admin"), code=303)
+
 @app.route("/admin/login", methods=["GET", "POST"])
 def login():
-    if request.method == "POST":
-        csrf_protect()
-        with db() as c:
-            user = c.execute("SELECT * FROM admins WHERE username=%s", (request.form.get("username", ""),)).fetchone()
-        if user and check_password_hash(user["password_hash"], request.form.get("password", "")):
-            session.clear()
-            session["admin"] = user["username"]
-            session.permanent = True
-            session["_csrf_token"] = secrets.token_urlsafe(32)
-            return redirect(url_for("admin"))
-        flash("Invalid login.")
-    return render_template("login.html")
+    abort(404)
 
 @app.post("/admin/logout")
 @admin_required
