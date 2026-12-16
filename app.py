@@ -109,6 +109,20 @@ def init_db():
                 "INSERT INTO site_content(content_key,content_value) VALUES(%s,%s) ON CONFLICT(content_key) DO NOTHING",
                 (key, value),
             )
+        # Owner-authorized Maya payment details: populate only blank fields so
+        # existing owner-configured payment settings are never overwritten.
+        owner_maya_defaults = {
+            "payment_method": "Maya Wallet",
+            "payment_account_number": "09922860183",
+            "payment_instructions": "Send only the confirmed deposit amount shown above. After payment, keep your Maya transaction receipt and contact NOVA with your booking reference. NOVA will manually verify the payment before updating your payment status. Never share your Maya PIN or OTP.",
+        }
+        for key, value in owner_maya_defaults.items():
+            c.execute(
+                """UPDATE site_content
+                   SET content_value=%s, updated_at=CURRENT_TIMESTAMP
+                   WHERE content_key=%s AND BTRIM(content_value)=''""",
+                (value, key),
+            )
         username = os.environ.get("ADMIN_USERNAME", "novaowner").strip()
         password = os.environ.get("ADMIN_PASSWORD", "")
         if username and password:
