@@ -378,7 +378,9 @@ def admin():
                JOIN rooms r ON r.id=b.room_id ORDER BY b.created_at DESC"""
         ).fetchall()
         rooms = c.execute("SELECT * FROM rooms ORDER BY id").fetchall()
-    return render_template("admin.html", bookings=bookings, rooms=rooms, content=load_site_content())
+        content_rows = c.execute("SELECT content_key,content_value FROM site_content").fetchall()
+    content = {row["content_key"]: row["content_value"] for row in content_rows}
+    return render_template("admin.html", bookings=bookings, rooms=rooms, content=content)
 
 @app.post("/admin/booking/<int:booking_id>")
 @admin_required
