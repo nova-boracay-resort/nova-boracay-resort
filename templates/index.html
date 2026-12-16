@@ -62,10 +62,10 @@
  <div class="room-grid">
  {% for r in rooms if r.description and not r.description.startswith('Sample listing') %}
  <article class="room-card reveal">
-  {% if loop.index0 % 3 == 0 %}<div class="room-art"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=85" alt="Tropical resort accommodation" loading="lazy"></div>{% elif loop.index0 % 3 == 1 %}<div class="room-art"><img src="https://images.unsplash.com/photo-1793891703633-0623d02dde98?auto=format&fit=crop&w=1200&q=80" alt="Ocean-view tropical beach resort room inspiration" loading="lazy"><span class="room-art-label">NOVA · BORACAY</span><span class="room-art-caption"></span></div>{% else %}<div class="room-art"><img src="https://images.unsplash.com/photo-1718942899965-4fc10607d805?auto=format&fit=crop&w=1200&q=80" alt="Tropical resort room inspiration" loading="lazy"><span class="room-art-label">NOVA · BORACAY</span><span class="room-art-caption"></span></div>{% endif %}
+  <div class="room-art"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=85" alt="Tropical resort accommodation" loading="lazy"></div>
   <div class="room-info"><div><p class="eyebrow">ACCOMMODATION</p><h3>{{r.name}}</h3></div><p>{{r.description}}</p><div class="room-meta"><span>Up to {{r.capacity}} guests</span><span>{{r.quantity}} room(s)</span></div><div class="room-bottom"><strong>{% if r.rate %}₱{{'%.2f'|format(r.rate)}} <small>/ night</small>{% else %}Rate to be confirmed{% endif %}</strong><a href="#book" class="circle-link" aria-label="Check availability for {{r.name}}">↗</a></div></div>
  </article>
- {% else %}<p class="small-note">Verified room listings are being prepared. Contact NOVA to ask about available room categories and confirmed details.</p>{% endfor %}
+ {% else %}<p class="small-note">Room details are being updated. Contact NOVA for current room options and rates.</p>{% endfor %}
  </div>
  <div class="rate-guide home-rate-guide"><div class="rate-guide-heading"><p class="eyebrow">RATES & AVAILABILITY</p><h3>Ask for a <em>current quote.</em></h3><p>Room rates, occupancy, bed setup and amenities will be confirmed directly by NOVA for your selected dates. No sample prices are presented as confirmed rates.</p><a class="rate-tier-link" href="/section/contact-booking">REQUEST A ROOM QUOTE ↗</a></div></div>
  <p class="small-note">Room details, rates and availability are confirmed directly by NOVA.</p>
