@@ -244,12 +244,12 @@ def admin_required(fn):
 
 
 REQUEST_AUTO_REPLIES = {
-    "Reservation": "Thank you for contacting NOVA Boracay Resort. We received your reservation inquiry. Our team will review your preferred dates and room request, then confirm availability and send a written quotation. Please do not send payment until NOVA confirms the final amount and official payment instructions.",
-    "Room availability": "Thank you for your inquiry. We have received your room availability request. NOVA will check your preferred dates and reply with the available room options and written rate quotation.",
-    "Cancellation / refund": "Thank you for contacting NOVA. We received your cancellation or refund inquiry. Our team will review your booking details and the applicable owner-approved policy, then get back to you. Please include your booking reference if you have one.",
-    "Date change": "Thank you for your message. We received your date-change request. Changes are subject to room availability and NOVA confirmation. Our team will review your requested dates and reply.",
-    "Spa / massage": "Thank you for your interest in NOVA spa services. We received your inquiry and will confirm current service availability, schedule and rates.",
-    "Other": "Thank you for contacting NOVA Boracay Resort. Your message has been received and our team will review it and get back to you."
+    "Reservation": "Hello! Thank you for choosing NOVA Boracay Resort. We received your reservation inquiry. To help us check your request, please provide: (1) check-in and check-out dates, (2) number of adults and children, (3) preferred room type and number of rooms, and (4) a contact number or email. Our team will check availability and send a written quotation. Your request is not yet a confirmed booking. Please wait for NOVA's confirmation of the final amount and official payment instructions before sending any payment.",
+    "Room availability": "Hello! Thank you for your interest in NOVA Boracay Resort. Please send your preferred check-in/check-out dates, number of guests, and preferred room type. We will review availability and reply with the room options and written quotation. Availability and rates are confirmed by our team only.",
+    "Cancellation / refund": "Hello! We received your cancellation/refund inquiry. Please reply with your NOVA booking reference, guest name, and the specific request. Our team will review the reservation and the applicable owner-approved cancellation/refund terms, then respond. Any refund or cancellation is subject to review and written confirmation; this message is not an approval.",
+    "Date change": "Hello! We received your date-change request. Please provide your booking reference and your requested new check-in/check-out dates. Our team will check availability and any applicable approved terms. A date change is not final until NOVA confirms it in writing.",
+    "Spa / massage": "Hello! Thank you for asking about NOVA spa/massage services. Please share your preferred date, time and number of guests. Our team will confirm whether the service is currently available and provide the verified schedule and rates. Please wait for confirmation before making arrangements or payment.",
+    "Other": "Hello! Thank you for contacting NOVA Boracay Resort. We received your message. Please share your booking reference (if applicable), preferred dates, number of guests, and the details of your question. Our team will review your request and reply with the correct information. We will not assume availability, rates or policy details until verified."
 }
 
 @app.route("/request", methods=["POST"])
