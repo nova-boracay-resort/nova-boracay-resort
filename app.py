@@ -513,10 +513,20 @@ def update_booking(booking_id):
     status = request.form.get("status")
     payment_status = request.form.get("payment_status", "Unpaid")
     payment_reference = request.form.get("payment_reference", "").strip()
+    try:
+        reservation_fee = float(request.form.get("reservation_fee", "0") or 0)
+        if reservation_fee < 0 or reservation_fee > 10000000:
+            raise ValueError()
+    except ValueError:
+        flash("Invalid owner-approved reservation amount.")
+        return redirect(url_for("admin") + "#booking-list")
     if status not in ("Pending", "Confirmed", "Cancelled") or payment_status not in ("Unpaid", "Deposit Verified") or len(payment_reference) > 100:
         abort(400)
     if payment_status == "Deposit Verified" and status != "Confirmed":
         flash("I-confirm muna ang reservation bago markahang verified ang deposit.")
+        return redirect(url_for("admin") + "#booking-list")
+    if payment_status == "Deposit Verified" and reservation_fee <= 0:
+        flash("Ilagay muna ang owner-approved reservation amount bago markahang verified ang payment.")
         return redirect(url_for("admin") + "#booking-list")
     if payment_status == "Deposit Verified" and not payment_reference:
         flash("Ilagay ang Maya transaction reference bago markahang Deposit Verified.")
@@ -525,8 +535,8 @@ def update_booking(booking_id):
         payment_reference = ""
     with db() as c:
         result = c.execute(
-            "UPDATE bookings SET status=%s, payment_status=%s, payment_reference=%s WHERE id=%s",
-            (status, payment_status, payment_reference, booking_id),
+            "UPDATE bookings SET status=%s, payment_status=%s, payment_reference=%s, reservation_fee=%s WHERE id=%s",
+            (status, payment_status, payment_reference, reservation_fee, booking_id),
         )
         if result.rowcount == 0:
             abort(404)
