@@ -577,15 +577,25 @@ def update_booking(booking_id):
     if payment_status == "Deposit Verified" and not payment_reference:
         flash("Ilagay ang Maya transaction reference bago markahang Deposit Verified.")
         return redirect(url_for("admin") + "#booking-list")
-    if payment_status == "Unpaid":
-        payment_reference = ""
     with db() as c:
-        result = c.execute(
+        current = c.execute(
+            "SELECT total FROM bookings WHERE id=%s FOR UPDATE",
+            (booking_id,),
+        ).fetchone()
+        if not current:
+            abort(404)
+        if reservation_fee > float(current["total"]):
+            flash("The owner-approved reservation amount cannot exceed the booking total.")
+            return redirect(url_for("admin") + "#booking-list")
+        if payment_status == "Deposit Verified" and reservation_fee <= 0:
+            flash("A verified deposit must have a positive owner-approved amount.")
+            return redirect(url_for("admin") + "#booking-list")
+        if payment_status == "Unpaid":
+            payment_reference = ""
+        c.execute(
             "UPDATE bookings SET status=%s, payment_status=%s, payment_reference=%s, reservation_fee=%s WHERE id=%s",
             (status, payment_status, payment_reference, reservation_fee, booking_id),
         )
-        if result.rowcount == 0:
-            abort(404)
     flash("Booking and payment record updated.")
     return redirect(url_for("admin"))
 
