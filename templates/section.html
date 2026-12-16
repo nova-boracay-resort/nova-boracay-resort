@@ -13,10 +13,16 @@
 <label>Mobile Number<input type="tel" name="phone" maxlength="25" autocomplete="tel" placeholder="+63 9XX XXX XXXX" required></label>
 <label>Email Address <small>(optional)</small><input type="email" name="email" maxlength="254" autocomplete="email"></label>
 <label>What can we help you with?<select name="category" required><option>Reservation</option><option>Room availability</option><option>Cancellation / refund</option><option>Date change</option><option>Spa / massage</option><option>Other</option></select></label>
-<label>Preferred stay date / booking reference <small>(optional)</small><input type="text" name="preferred_date" maxlength="80" value="{{ request.args.get('preferred_date','')|e }}" placeholder="e.g. 20–22 January 2027 or NOVA-1234"></label>
-<label>Your message<textarea name="message" rows="5" maxlength="2000" placeholder="Please share the details of your request." required>{{ request.args.get('message','')|e }}</textarea></label>
-<button class="button button-dark" type="submit">SUBMIT REQUEST <span>↗</span></button>
-<p class="form-disclaimer">Your request will be saved in NOVA's guest request inbox. An automatic acknowledgement will appear after submission. This is not a booking confirmation or payment request.</p>
+<div class="reservation-date-grid">
+<label>Check-in date<input type="date" name="checkin" min="{{ now_date if now_date is defined else '' }}" autocomplete="off"></label>
+<label>Check-out date<input type="date" name="checkout" autocomplete="off"></label>
+</div>
+<label>Number of guests<select name="guest_count"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option><option value="7">7 guests</option><option value="8">8 guests</option><option value="9">9 guests</option><option value="10">10 guests</option></select></label>
+<label>Preferred room style<select name="room_preference"><option>Any suitable room</option><option>Couple room</option><option>Family room</option><option>Suite</option><option>Multiple rooms</option></select></label>
+<label>Additional date details / booking reference <small>(optional)</small><input type="text" name="preferred_date" maxlength="180" value="{{ request.args.get('preferred_date','')|e }}" placeholder="e.g. flexible dates, arrival time or NOVA reference"></label>
+<label>Your message<textarea name="message" rows="5" maxlength="1800" placeholder="Tell us what matters for your stay, such as children, special requests or questions." required>{{ request.args.get('message','')|e }}</textarea></label>
+<button class="button button-dark" type="submit">SEND RESERVATION REQUEST <span>↗</span></button>
+<p class="form-disclaimer">Your request goes to NOVA's private guest inbox. NOVA will reply to confirm availability and provide a written quotation. Sending this form does not reserve a room and does not request payment.</p>
 </form>
 <div class="reservation-policy-card"><p class="eyebrow">RESERVATION PAYMENT</p><strong>Clear payment terms before you pay</strong><p>NOVA will confirm the required reservation amount, payment schedule, remaining balance and accepted payment method in writing after reviewing your request. Please wait for those official details before sending any payment.</p></div>
 <p class="small-note">Any complimentary inclusions must be confirmed by NOVA in writing before booking.</p>
