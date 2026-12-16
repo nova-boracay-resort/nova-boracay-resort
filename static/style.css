@@ -925,3 +925,12 @@ body{background:#fff;color:var(--nova-ink);-webkit-font-smoothing:antialiased}
 .inspiration-rate{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 12px!important;min-height:0!important}
 .inspiration-rate strong{font-size:1.18rem;color:var(--deep);font-weight:700}
 .inspiration-rate span{font-size:.64rem;color:var(--muted)}
+
+
+/* Reservation inquiry conversion: clear, accessible date and guest fields */
+.reservation-date-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.request-form input[type="date"],.request-form select,.request-form textarea{width:100%;min-width:0}
+.request-form input[type="date"],.request-form select{min-height:48px;padding:11px 12px;border:1px solid #d8d9d2;border-radius:8px;background:#fff;color:#183b38;font:500 .92rem "DM Sans",sans-serif}
+.request-form input:focus,.request-form select:focus,.request-form textarea:focus{outline:0;border-color:#c4a477;box-shadow:0 0 0 3px rgba(196,164,119,.16)}
+.request-form button{width:100%;min-height:52px}
+@media(max-width:520px){.reservation-date-grid{grid-template-columns:1fr}}
