@@ -46,7 +46,7 @@
 </section>
 
 <section class="nova-search-wrap" id="search-stay" aria-labelledby="nova-search-title">
- <div class="nova-search-heading"><p class="eyebrow">DIRECT ROOM SEARCH</p><h2 id="nova-search-title">Find your <em>island stay.</em></h2><p>Choose your dates and guests to see room options currently listed in NOVA's reservation system.</p></div>
+ <div class="nova-search-heading"><p class="eyebrow">DIRECT ROOM SEARCH</p><h2 id="nova-search-title">Find your <em>island stay.</em></h2><p>Select dates and guests.</p></div>
  <form class="nova-search-form" action="/search" method="get">
   <label>Destination <input value="Boracay, Aklan" readonly aria-label="Destination"></label>
   <label>Check-in <input type="date" name="checkin" required></label>
@@ -55,10 +55,10 @@
   <label>Rooms <select name="rooms"><option value="1" selected>1 room</option><option value="2">2 rooms</option><option value="3">3 rooms</option></select></label>
   <button class="button button-dark" type="submit">SEARCH ROOMS <span>↗</span></button>
  </form>
- <p class="nova-search-note">Availability is based on room inventory and existing NOVA reservations. Final confirmation and payment instructions are provided by NOVA.</p>
+ <p class="nova-search-note">Availability is subject to NOVA confirmation.</p>
 </section>
 <section id="rooms" class="stay-section">
- <div class="section-heading reveal"><div><p class="eyebrow">YOUR PLACE IN PARADISE</p><h2>Find your <em>stay.</em></h2></div><p>Thoughtfully selected stays for your next island escape.</p></div>
+ <div class="section-heading reveal"><div><p class="eyebrow">YOUR PLACE IN PARADISE</p><h2>Find your <em>stay.</em></h2></div><p>Choose your stay.</p></div>
  <div class="room-grid">
  {% for r in rooms if r.description and not r.description.startswith('Sample listing') %}
  <article class="room-card reveal">
@@ -67,11 +67,11 @@
  </article>
  {% else %}<p class="small-note">Room details are being updated. Contact NOVA for current room options and rates.</p>{% endfor %}
  </div>
- <div class="rate-guide home-rate-guide"><div class="rate-guide-heading"><p class="eyebrow">RATES & AVAILABILITY</p><h3>Ask for a <em>current quote.</em></h3><p>Room rates, occupancy, bed setup and amenities will be confirmed directly by NOVA for your selected dates. No sample prices are presented as confirmed rates.</p><a class="rate-tier-link" href="/section/contact-booking">REQUEST A ROOM QUOTE ↗</a></div></div>
- <p class="small-note">Room details, rates and availability are confirmed directly by NOVA.</p>
+ <div class="rate-guide home-rate-guide"><div class="rate-guide-heading"><p class="eyebrow">RATES & AVAILABILITY</p><h3>Ask for a <em>current quote.</em></h3><p>Ask NOVA for rates and room details.</p><a class="rate-tier-link" href="/section/contact-booking">REQUEST A ROOM QUOTE ↗</a></div></div>
+ <p class="small-note">Rates and availability by request.</p>
 </section>
 <section id="discover" class="discover-section">
- <div class="section-heading reveal"><div><p class="eyebrow">THE ISLAND OF BORACAY</p><h2>Somewhere between<br><em>blue & beautiful.</em></h2></div><p>A curated collection of island views, coastal escapes and resort-inspired moments.</p></div>
+ <div class="section-heading reveal"><div><p class="eyebrow">THE ISLAND OF BORACAY</p><h2>Somewhere between<br><em>blue & beautiful.</em></h2></div><p>Explore Boracay.</p></div>
  <div class="gallery-shell reveal">
   <div class="gallery-toolbar"><span class="gallery-count">16 PHOTO MOMENTS</span><div class="gallery-controls"><button type="button" data-gallery-prev aria-label="Previous gallery photo">←</button><button type="button" data-gallery-next aria-label="Next gallery photo">→</button></div></div>
   <div class="gallery-viewport"><div class="gallery gallery-track">
@@ -92,7 +92,7 @@
   <button class="gallery-item" type="button" data-full="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=1400&q=85" data-caption="Sandy Shore" aria-label="View Sandy Shore photo"><img loading="lazy" src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=1400&q=85" alt="Sandy Shore"><span class="gallery-caption"><b>15 / Sandy Shore</b><i>Enjoy a peaceful walk along a beautiful island beach.</i></span></button>
   <button class="gallery-item" type="button" data-full="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=85" data-caption="Golden Beach" aria-label="View Golden Beach photo"><img loading="lazy" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=85" alt="Golden Beach"><span class="gallery-caption"><b>16 / Golden Beach</b><i>End the day with the timeless beauty of the sea.</i></span></button>
   </div></div>
-  <p class="gallery-hint">A collection of island moments · Select a photo to view</p>
+  <p class="gallery-hint">Select a photo to enlarge</p>
  </div>
  
 </section>
@@ -100,14 +100,14 @@
 <section class="nova-reels" id="reels">
  <div class="reels-heading">
   <div><p class="eyebrow">NOVA · ISLAND MOMENTS</p><h2>Watch the island<br><em>in motion.</em></h2></div>
-  <p>A little island inspiration, captured in motion.</p>
+  <p>Boracay, in motion.</p>
  </div>
  <div class="reels-grid">
-  <article class="reel-card"><div class="reel-video-wrap"><video controls muted playsinline preload="metadata" poster="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=80" aria-label="15-second tropical beach inspiration video"><source src="https://www.pexels.com/download/video/34594012/" type="video/mp4">Your browser does not support video playback.</video><span class="reel-duration">00:15</span></div><div class="reel-info"><span>01 · BEACH ESCAPE</span><h3>Gentle waves</h3><p>Slow waves. Soft light. Island calm.</p><a href="https://www.pexels.com/video/relaxing-day-at-a-tropical-beach-34594012/" target="_blank" rel="noopener noreferrer">VIDEO CREDIT · PEXELS ↗</a></div></article>
-  <article class="reel-card"><div class="reel-video-wrap"><video controls muted playsinline preload="metadata" poster="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=700&q=80" aria-label="15-second tropical beach inspiration video"><source src="https://www.pexels.com/download/video/35846810/" type="video/mp4">Your browser does not support video playback.</video><span class="reel-duration">00:15</span></div><div class="reel-info"><span>02 · TROPICAL DAYS</span><h3>Sunny beach moments</h3><p>Sunlit shores and easy island days.</p><a href="https://www.pexels.com/video/tropical-beach-scene-with-relaxed-atmosphere-35846810/" target="_blank" rel="noopener noreferrer">VIDEO SOURCE · PEXELS ↗</a></div></article>
-  <article class="reel-card"><div class="reel-video-wrap"><video controls muted playsinline preload="metadata" poster="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=700&q=80" aria-label="15-second turquoise tropical beach inspiration video"><source src="https://www.pexels.com/download/video/37472230/" type="video/mp4">Your browser does not support video playback.</video><span class="reel-duration">00:15</span></div><div class="reel-info"><span>03 · BLUE HORIZON</span><h3>Turquoise waters</h3><p>Endless blue and a moment to unwind.</p><a href="https://www.pexels.com/video/tranquil-tropical-beach-with-turquoise-waters-37472230/" target="_blank" rel="noopener noreferrer">VIDEO SOURCE · PEXELS ↗</a></div></article>
+  <article class="reel-card"><div class="reel-video-wrap"><span class="reel-watermark" aria-hidden="true">NOVA</span><video controls muted playsinline preload="metadata" poster="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=80" aria-label="15-second tropical beach inspiration video"><source src="https://www.pexels.com/download/video/34594012/" type="video/mp4">Your browser does not support video playback.</video><span class="reel-duration">00:15</span></div><div class="reel-info"><span>01 · BEACH ESCAPE</span><h3>Gentle waves</h3><p>Soft waves. Island calm.</p><a href="https://www.pexels.com/video/relaxing-day-at-a-tropical-beach-34594012/" target="_blank" rel="noopener noreferrer">VIDEO CREDIT · PEXELS ↗</a></div></article>
+  <article class="reel-card"><div class="reel-video-wrap"><span class="reel-watermark" aria-hidden="true">NOVA</span><video controls muted playsinline preload="metadata" poster="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=700&q=80" aria-label="15-second tropical beach inspiration video"><source src="https://www.pexels.com/download/video/35846810/" type="video/mp4">Your browser does not support video playback.</video><span class="reel-duration">00:15</span></div><div class="reel-info"><span>02 · TROPICAL DAYS</span><h3>Sunny beach moments</h3><p>Sunlit island days.</p><a href="https://www.pexels.com/video/tropical-beach-scene-with-relaxed-atmosphere-35846810/" target="_blank" rel="noopener noreferrer">VIDEO SOURCE · PEXELS ↗</a></div></article>
+  <article class="reel-card"><div class="reel-video-wrap"><span class="reel-watermark" aria-hidden="true">NOVA</span><video controls muted playsinline preload="metadata" poster="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=700&q=80" aria-label="15-second turquoise tropical beach inspiration video"><source src="https://www.pexels.com/download/video/37472230/" type="video/mp4">Your browser does not support video playback.</video><span class="reel-duration">00:15</span></div><div class="reel-info"><span>03 · BLUE HORIZON</span><h3>Turquoise waters</h3><p>Blue horizons. Slow moments.</p><a href="https://www.pexels.com/video/tranquil-tropical-beach-with-turquoise-waters-37472230/" target="_blank" rel="noopener noreferrer">VIDEO SOURCE · PEXELS ↗</a></div></article>
  </div>
- <p class="reels-note">Island video inspiration · 15-second reels · Tap to play</p>
+ <p class="reels-note">Tap to play</p>
 </section>
 
 <section class="promo-hub nova-christmas" id="promos" aria-labelledby="holiday-title">
