@@ -53,6 +53,11 @@ def init_db():
         CREATE INDEX IF NOT EXISTS bookings_room_dates_idx ON bookings(room_id, checkin, checkout);
         ALTER TABLE bookings ADD COLUMN IF NOT EXISTS reservation_fee NUMERIC(12,2) NOT NULL DEFAULT 0;
         ALTER TABLE bookings ADD COLUMN IF NOT EXISTS payment_method TEXT NOT NULL DEFAULT 'GCash';
+        ALTER TABLE rooms ADD COLUMN IF NOT EXISTS bed_details TEXT NOT NULL DEFAULT '';
+        ALTER TABLE rooms ADD COLUMN IF NOT EXISTS amenities TEXT NOT NULL DEFAULT '';
+        ALTER TABLE rooms ADD COLUMN IF NOT EXISTS image_url TEXT NOT NULL DEFAULT '';
+        ALTER TABLE bookings ADD COLUMN IF NOT EXISTS payment_reference TEXT NOT NULL DEFAULT '';
+
         CREATE TABLE IF NOT EXISTS admins(
             id BIGSERIAL PRIMARY KEY, username TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL
         );
@@ -91,7 +96,7 @@ def init_db():
             "promo_title": "Christmas & New Year by the sea.",
             "promo_copy": "Make the holidays memorable with a Boracay island escape. Send your preferred stay dates and guest count to request NOVA's seasonal room options and a written quotation.",
             "announcement": "",
-            "footer_tagline": "Find your island state of mind."
+            "footer_tagline": "Find your island state of mind.",\n            "payment_instructions": ""
         }
         for key, value in default_content.items():
             c.execute(
@@ -235,6 +240,30 @@ def book():
             (ref, guest, email, phone, ci, co, guests, qty, room_id, total),
         )
     return render_template("confirmation.html", reference=ref, total=total, deposit_estimate=total / 2)
+
+
+@app.route("/booking-status", methods=["GET", "POST"])
+def booking_status():
+    booking = None
+    error = None
+    if request.method == "POST":
+        csrf_protect()
+        reference = request.form.get("reference", "").strip().upper()
+        email = request.form.get("email", "").strip().lower()
+        if not re.fullmatch(r"NOVA-[A-F0-9]{8}", reference) or not re.fullmatch(r"[^\\s@]+@[^\\s@]+\\.[^\\s@]+", email):
+            error = "Please enter the booking reference and the email used for the reservation."
+        else:
+            with db() as c:
+                booking = c.execute("""
+                    SELECT b.reference,b.guest,b.email,b.checkin,b.checkout,b.guests,b.rooms,
+                           b.total,b.status,b.payment_status,b.created_at,r.name AS room_name,
+                           COALESCE(b.reservation_fee,b.total/2) AS deposit_due
+                    FROM bookings b JOIN rooms r ON r.id=b.room_id
+                    WHERE UPPER(b.reference)= %s AND LOWER(b.email)= %s
+                """, (reference, email)).fetchone()
+            if not booking:
+                error = "We couldn't find a booking with those details. Please check the reference and email."
+    return render_template("booking_status.html", booking=booking, error=error)
 
 @app.get("/robots.txt")
 def robots_txt():
@@ -504,7 +533,7 @@ def update_site_content():
     allowed = {
         "hero_eyebrow": 100, "hero_title": 120, "hero_copy": 500,
         "intro_title": 120, "intro_copy": 500, "promo_title": 120,
-        "promo_copy": 700, "announcement": 240, "footer_tagline": 160,
+        "promo_copy": 700, "announcement": 240, "footer_tagline": 160, "payment_instructions": 1200,
     }
     values = {}
     for key, limit in allowed.items():
