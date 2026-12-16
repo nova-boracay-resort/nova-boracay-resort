@@ -82,19 +82,37 @@ document.addEventListener('DOMContentLoaded',()=>{
   });
  });
 
-  // NOVA reels: keep playback to 15 seconds and pause other clips.
-  document.querySelectorAll('.nova-reels video').forEach(video=>{
-    video.addEventListener('play',()=>{
-      document.querySelectorAll('.nova-reels video').forEach(other=>{
-        if(other!==video)other.pause();
-      });
-    });
+  // NOVA promo reels: muted autoplay only while a clip is visible; one clip at a time.
+  const promoVideos=[...document.querySelectorAll('.nova-reels video')];
+  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stopOtherVideos=current=>promoVideos.forEach(other=>{if(other!==current){other.pause();}});
+  promoVideos.forEach(video=>{
+    video.muted=true;
+    video.playsInline=true;
+    video.addEventListener('play',()=>stopOtherVideos(video));
     video.addEventListener('timeupdate',()=>{
       if(video.currentTime>=15){
-        video.pause();
         video.currentTime=0;
+        if(!video.paused)video.play().catch(()=>{});
       }
     });
+    video.addEventListener('error',()=>{
+      const card=video.closest('.reel-card');
+      if(card){const note=card.querySelector('.reel-info p');if(note)note.textContent='Hindi ma-load ang video ngayon. Pindutin ang video source link para makita ang clip.';}
+    });
   });
+  if('IntersectionObserver'in window&&!reducedMotion){
+    const reelObserver=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        const video=entry.target;
+        if(entry.isIntersecting&&entry.intersectionRatio>=.55){
+          stopOtherVideos(video);
+          video.muted=true;
+          video.play().catch(()=>{});
+        }else video.pause();
+      });
+    },{threshold:[0,.55,.8]});
+    promoVideos.forEach(video=>reelObserver.observe(video));
+  }
 
 });
