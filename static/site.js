@@ -82,4 +82,19 @@ document.addEventListener('DOMContentLoaded',()=>{
   });
  });
 
+  // NOVA reels: keep playback to 15 seconds and pause other clips.
+  document.querySelectorAll('.nova-reels video').forEach(video=>{
+    video.addEventListener('play',()=>{
+      document.querySelectorAll('.nova-reels video').forEach(other=>{
+        if(other!==video)other.pause();
+      });
+    });
+    video.addEventListener('timeupdate',()=>{
+      if(video.currentTime>=15){
+        video.pause();
+        video.currentTime=0;
+      }
+    });
+  });
+
 });
