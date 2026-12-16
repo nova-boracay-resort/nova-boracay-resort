@@ -116,4 +116,31 @@ document.addEventListener('DOMContentLoaded',()=>{
     promoVideos.forEach(video=>reelObserver.observe(video));
   }
 
+  // NOVA cinematic motion: reveal cards gently and show reel playback progress.
+  const motionTargets=[...document.querySelectorAll('.section-heading,.intro-copy,.room-card,.gallery-item,.feature-row,.promo-card,.guide-card,.faq-list details,.reel-card,.booking-panel')];
+  if('IntersectionObserver' in window && !reducedMotion){
+    const motionObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add('nova-in-view');motionObserver.unobserve(entry.target);}
+    }),{threshold:.12,rootMargin:'0px 0px -28px 0px'});
+    motionTargets.forEach((element,index)=>{
+      element.classList.add('nova-motion-item');
+      element.style.transitionDelay=(Math.min(index%5,4)*65)+'ms';
+      motionObserver.observe(element);
+    });
+  }else motionTargets.forEach(element=>element.classList.add('nova-in-view'));
+  promoVideos.forEach(video=>{
+    const wrap=video.closest('.reel-video-wrap');
+    if(!wrap)return;
+    const progress=document.createElement('div');
+    progress.className='reel-progress';progress.setAttribute('aria-hidden','true');
+    const fill=document.createElement('span');progress.appendChild(fill);wrap.appendChild(progress);
+    video.addEventListener('timeupdate',()=>{
+      const duration=Math.min(video.duration||15,15);
+      fill.style.transform='scaleX('+Math.max(0,Math.min(1,video.currentTime/duration))+')';
+    });
+    video.addEventListener('ended',()=>{fill.style.transform='scaleX(0)';});
+    video.addEventListener('play',()=>video.closest('.reel-card')?.classList.add('is-playing'));
+    video.addEventListener('pause',()=>video.closest('.reel-card')?.classList.remove('is-playing'));
+  });
+
 });
