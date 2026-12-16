@@ -113,6 +113,7 @@ def init_db():
         # existing owner-configured payment settings are never overwritten.
         owner_maya_defaults = {
             "payment_method": "Maya Wallet",
+            "payment_account_name": "NOVA Boracay Resort",
             "payment_account_number": "09922860183",
             "payment_instructions": "Send only the confirmed deposit amount shown above. After payment, keep your Maya transaction receipt and contact NOVA with your booking reference. NOVA will manually verify the payment before updating your payment status. Never share your Maya PIN or OTP.",
         }
