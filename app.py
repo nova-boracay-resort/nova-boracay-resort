@@ -96,7 +96,8 @@ def init_db():
             "promo_title": "Christmas & New Year by the sea.",
             "promo_copy": "Make the holidays memorable with a Boracay island escape. Send your preferred stay dates and guest count to request NOVA's seasonal room options and a written quotation.",
             "announcement": "",
-            "footer_tagline": "Find your island state of mind.",\n            "payment_instructions": ""
+            "footer_tagline": "Find your island state of mind.",
+            "payment_instructions": ""
         }
         for key, value in default_content.items():
             c.execute(
@@ -250,7 +251,7 @@ def booking_status():
         csrf_protect()
         reference = request.form.get("reference", "").strip().upper()
         email = request.form.get("email", "").strip().lower()
-        if not re.fullmatch(r"NOVA-[A-F0-9]{8}", reference) or not re.fullmatch(r"[^\\s@]+@[^\\s@]+\\.[^\\s@]+", email):
+        if not re.fullmatch(r"NOVA-[A-F0-9]{8}", reference) or not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email):
             error = "Please enter the booking reference and the email used for the reservation."
         else:
             with db() as c:
