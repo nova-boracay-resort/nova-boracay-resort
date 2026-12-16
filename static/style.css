@@ -771,3 +771,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @keyframes spaRipple{0%,100%{transform:translateY(0) scaleX(.92);opacity:.35}50%{transform:translateY(3px) scaleX(1.04);opacity:.9}}
 @media(max-width:760px){.spa-showcase{grid-template-columns:1fr;gap:22px;padding:14px;margin:22px 0}.spa-film,.spa-film video{min-height:210px}.spa-showcase-copy{padding:4px 4px 12px}.spa-showcase-copy .button{width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.spa-water-glow,.spa-waterline span{animation:none!important;transform:none!important}}
+
+/* NOVA direct room search and original booking experience */
+.nova-search-wrap{position:relative;z-index:2;max-width:1240px;margin:42px auto 18px;padding:clamp(22px,4vw,42px);border:1px solid #e6dfd2;border-radius:20px;background:linear-gradient(135deg,#fffefa,#f3f0e8);box-shadow:0 18px 48px rgba(16,47,43,.09)}
+.nova-search-heading{margin-bottom:22px}.nova-search-heading h2{font:500 clamp(2rem,4vw,3rem)/1.1 "Playfair Display",serif;color:#183b38;margin:10px 0}.nova-search-heading h2 em{color:#a98a5d}.nova-search-heading p:last-child{color:#6d7771;max-width:650px}
+.nova-search-form{display:grid;grid-template-columns:1.2fr 1fr 1fr .8fr .7fr auto;gap:10px;align-items:end}
+.nova-search-form label{display:grid;gap:7px;margin:0;color:#38534c;font-size:.78rem;font-weight:700;letter-spacing:.04em}
+.nova-search-form input,.nova-search-form select{width:100%;min-width:0;min-height:48px;padding:11px 10px;border:1px solid #d8d7cf;border-radius:8px;background:#fff;color:#183b38;font:500 .9rem "DM Sans",sans-serif}
+.nova-search-form button{min-height:48px;white-space:nowrap;padding-inline:17px}.nova-search-note{font-size:.76rem;color:#7b817b;margin:15px 0 0}
+@media(max-width:900px){.nova-search-form{grid-template-columns:repeat(3,minmax(0,1fr))}.nova-search-form button{grid-column:1/-1}}
+@media(max-width:600px){.nova-search-wrap{margin:22px 5% 10px;padding:20px 15px;border-radius:14px}.nova-search-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.nova-search-form label:first-child{grid-column:1/-1}.nova-search-form button{grid-column:1/-1;width:100%}}
