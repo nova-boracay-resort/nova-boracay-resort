@@ -56,6 +56,8 @@ def init_db():
         ALTER TABLE rooms ADD COLUMN IF NOT EXISTS bed_details TEXT NOT NULL DEFAULT '';
         ALTER TABLE rooms ADD COLUMN IF NOT EXISTS amenities TEXT NOT NULL DEFAULT '';
         ALTER TABLE rooms ADD COLUMN IF NOT EXISTS image_url TEXT NOT NULL DEFAULT '';
+        ALTER TABLE rooms ADD COLUMN IF NOT EXISTS service_fee NUMERIC(12,2) NOT NULL DEFAULT 0 CHECK(service_fee >= 0);
+        ALTER TABLE bookings ADD COLUMN IF NOT EXISTS service_fee NUMERIC(12,2) NOT NULL DEFAULT 0;
         ALTER TABLE bookings ADD COLUMN IF NOT EXISTS payment_reference TEXT NOT NULL DEFAULT '';
 
         CREATE TABLE IF NOT EXISTS admins(
@@ -97,7 +99,10 @@ def init_db():
             "promo_copy": "Make the holidays memorable with a Boracay island escape. Send your preferred stay dates and guest count to request NOVA's seasonal room options and a written quotation.",
             "announcement": "",
             "footer_tagline": "Find your island state of mind.",
-            "payment_instructions": ""
+            "payment_instructions": "",
+            "payment_method": "",
+            "payment_account_name": "",
+            "payment_account_number": ""
         }
         for key, value in default_content.items():
             c.execute(
@@ -236,14 +241,17 @@ def book():
             flash("Sorry, this room is not available for those dates.")
             return redirect(url_for("home"))
         nights = (co - ci).days
-        total = nights * qty * room["rate"]
+        room_subtotal = nights * qty * room["rate"]
+        service_fee_total = qty * room["service_fee"]
+        total = room_subtotal + service_fee_total
+        deposit_estimate = total / 2
         ref = "NOVA-" + secrets.token_hex(4).upper()
         c.execute(
-            """INSERT INTO bookings(reference,guest,email,phone,checkin,checkout,guests,rooms,room_id,total)
-               VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
-            (ref, guest, email, phone, ci, co, guests, qty, room_id, total),
+            """INSERT INTO bookings(reference,guest,email,phone,checkin,checkout,guests,rooms,room_id,total,reservation_fee,service_fee)
+               VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
+            (ref, guest, email, phone, ci, co, guests, qty, room_id, total, deposit_estimate, service_fee_total),
         )
-    return render_template("confirmation.html", reference=ref, total=total, deposit_estimate=total / 2)
+    return render_template("confirmation.html", reference=ref, total=total, deposit_estimate=deposit_estimate, room_subtotal=room_subtotal, service_fee_total=service_fee_total, nights=nights, qty=qty)
 
 
 @app.route("/booking-status", methods=["GET", "POST"])
@@ -260,19 +268,19 @@ def booking_status():
             with db() as c:
                 booking = c.execute("""
                     SELECT b.reference,b.guest,b.email,b.checkin,b.checkout,b.guests,b.rooms,
-                           b.total,b.status,b.payment_status,b.created_at,r.name AS room_name,
+                           b.total,b.service_fee,b.status,b.payment_status,b.created_at,r.name AS room_name,
                            CASE WHEN b.reservation_fee > 0 THEN b.reservation_fee ELSE b.total/2 END AS deposit_due
                     FROM bookings b JOIN rooms r ON r.id=b.room_id
                     WHERE UPPER(b.reference)= %s AND LOWER(b.email)= %s
                 """, (reference, email)).fetchone()
             if not booking:
                 error = "We couldn't find a booking with those details. Please check the reference and email."
-    payment_instructions = ""
+    payment_details = {}
     if booking and booking["status"] == "Confirmed" and booking["payment_status"] != "Deposit Verified":
         with db() as c:
-            row = c.execute("SELECT content_value FROM site_content WHERE content_key='payment_instructions'").fetchone()
-            payment_instructions = row["content_value"] if row else ""
-    return render_template("booking_status.html", booking=booking, error=error, payment_instructions=payment_instructions)
+            rows = c.execute("SELECT content_key,content_value FROM site_content WHERE content_key IN ('payment_instructions','payment_method','payment_account_name','payment_account_number')").fetchall()
+            payment_details = {row["content_key"]: row["content_value"] for row in rows}
+    return render_template("booking_status.html", booking=booking, error=error, payment_details=payment_details)
 
 @app.get("/robots.txt")
 def robots_txt():
@@ -511,15 +519,16 @@ def add_room():
         beds = request.form.get("bed_details", "").strip()
         amenities = request.form.get("amenities", "").strip()
         image_url = request.form.get("image_url", "").strip()
-        if not name or len(name) > 100 or len(desc) > 500 or len(beds) > 160 or len(amenities) > 500 or len(image_url) > 1000 or (image_url and not image_url.startswith("https://")) or cap < 1 or qty < 1 or qty > 500 or rate < 0 or rate > 10000000:
+        service_fee = float(request.form.get("service_fee", "0"))
+        if not name or len(name) > 100 or len(desc) > 500 or len(beds) > 160 or len(amenities) > 500 or len(image_url) > 1000 or (image_url and not image_url.startswith("https://")) or cap < 1 or qty < 1 or qty > 500 or rate < 0 or rate > 10000000 or service_fee < 0 or service_fee > 10000000:
             raise ValueError()
     except (KeyError, ValueError):
         flash("Invalid room details.")
         return redirect(url_for("admin"))
     with db() as c:
         c.execute(
-            "INSERT INTO rooms(name,description,capacity,quantity,rate,bed_details,amenities,image_url) VALUES(%s,%s,%s,%s,%s,%s,%s,%s)",
-            (name, desc, cap, qty, rate, beds, amenities, image_url),
+            "INSERT INTO rooms(name,description,capacity,quantity,rate,bed_details,amenities,image_url,service_fee) VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+            (name, desc, cap, qty, rate, beds, amenities, image_url, service_fee),
         )
     flash("Room added.")
     return redirect(url_for("admin"))
@@ -537,18 +546,19 @@ def update_room(room_id):
         capacity = int(request.form["capacity"])
         quantity = int(request.form["quantity"])
         rate = float(request.form["rate"])
+        service_fee = float(request.form.get("service_fee", "0"))
         if (not name or len(name) > 100 or len(description) > 500 or len(beds) > 160
             or len(amenities) > 500 or len(image_url) > 1000
             or (image_url and not image_url.startswith("https://"))
-            or capacity < 1 or quantity < 1 or quantity > 500 or rate < 0 or rate > 10000000):
+            or capacity < 1 or quantity < 1 or quantity > 500 or rate < 0 or rate > 10000000 or service_fee < 0 or service_fee > 10000000):
             raise ValueError()
     except (KeyError, ValueError):
         flash("Invalid room details. Please check each field.")
         return redirect(url_for("admin") + "#room-inventory")
     with db() as c:
         result = c.execute("""UPDATE rooms SET name=%s,description=%s,bed_details=%s,amenities=%s,
-                              image_url=%s,capacity=%s,quantity=%s,rate=%s WHERE id=%s""",
-                           (name, description, beds, amenities, image_url, capacity, quantity, rate, room_id))
+                              image_url=%s,capacity=%s,quantity=%s,rate=%s,service_fee=%s WHERE id=%s""",
+                           (name, description, beds, amenities, image_url, capacity, quantity, rate, service_fee, room_id))
         if result.rowcount == 0:
             abort(404)
     flash("Room details updated. Check existing reservations before reducing room quantity.")
@@ -562,6 +572,7 @@ def update_site_content():
         "hero_eyebrow": 100, "hero_title": 120, "hero_copy": 500,
         "intro_title": 120, "intro_copy": 500, "promo_title": 120,
         "promo_copy": 700, "announcement": 240, "footer_tagline": 160, "payment_instructions": 1200,
+        "payment_method": 80, "payment_account_name": 120, "payment_account_number": 120,
     }
     values = {}
     for key, limit in allowed.items():
