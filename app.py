@@ -374,7 +374,7 @@ def submit_guest_request():
         guest_count = int(guest_count_text)
         if not 1 <= guest_count <= 30 or not room_preference or len(room_preference) > 100:
             raise ValueError()
-        message = f"Guests: {guest_count}\\nRoom preference: {room_preference}\\n\\n{message}".strip()
+        message = f"Guests: {guest_count}\nRoom preference: {room_preference}\n\n{message}".strip()
         if (not name or len(name) > 100 or not re.fullmatch(r"[+0-9() .-]{7,25}", phone)
             or (email and (len(email) > 254 or not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email)))
             or category not in REQUEST_AUTO_REPLIES or len(preferred_date) > 180
