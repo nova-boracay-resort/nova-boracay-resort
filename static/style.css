@@ -628,3 +628,30 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .faq-list details[open] summary:after{content:"−"}
 .faq-list details p{max-width:720px;margin:12px 28px 2px 0;color:#65716b;line-height:1.7}
 @media(max-width:760px){.nova-faq{grid-template-columns:1fr;gap:22px;padding:58px 22px}.faq-list details{padding:16px 0}}
+
+
+/* Compact layout refinement */
+.site-header{height:72px;padding-inline:5%}html{scroll-padding-top:76px}
+.hero{min-height:min(610px,74vh);padding:76px 8%}.hero h1{font-size:clamp(3.1rem,7vw,6rem);margin-bottom:16px}.hero-copy{line-height:1.65}.hero-actions{margin-top:24px}
+.intro-section{padding:76px 9%;gap:30px}
+.stay-section,.discover-section,.features-section,.spa-section,.guest-guide,.promo-hub{padding-block:72px}
+.section-heading{margin-bottom:30px;gap:28px}.section-heading>p{line-height:1.65}
+.room-grid{gap:16px}.room-art{height:185px}.room-info{padding:20px}.room-info h3{font-size:1.55rem}.room-info>p{line-height:1.55}.room-meta{gap:14px;padding:12px 0}
+.gallery{gap:12px}.gallery-item,.gallery-item img{min-height:245px}.gallery-caption{left:15px;right:15px;bottom:15px}
+.features-section{gap:6%}.feature-row{padding:18px 0}
+.booking-section{padding:76px 8%;gap:7%}.booking-contact{margin-top:30px}.booking-panel{padding:28px}form{gap:12px}input,select{padding:11px}
+.site-footer{padding:40px 7%}.guide-grid{gap:14px;margin:26px 0 42px}.guide-card{padding:23px;min-height:175px}.faq-wrap details{padding:15px 2px}
+.promo-heading{margin-bottom:30px}.recommended-promos{margin-top:65px}.promo-card{padding:22px;min-height:195px}.spa-section{gap:5%}
+@media(max-width:900px){.intro-section{padding:62px 7%}.stay-section,.discover-section,.features-section,.spa-section,.guest-guide,.promo-hub{padding-block:60px}.booking-section{padding:60px 7%}}
+@media(max-width:700px){
+.site-header{height:64px}.main-nav{top:64px}html{scroll-padding-top:68px}
+.hero{min-height:570px;padding:72px 6%}.hero h1{font-size:clamp(3rem,13vw,4.6rem)}
+.intro-section{padding:54px 6%;gap:18px}.intro-copy h2{font-size:clamp(2.6rem,11vw,3.3rem)}
+.stay-section,.discover-section,.features-section,.spa-section,.guest-guide,.promo-hub{padding:54px 5%}
+.section-heading{margin-bottom:24px}.room-grid{gap:14px}.room-art{height:200px}.room-info{padding:18px}
+.gallery{gap:10px}.gallery-item,.gallery-item img{min-height:225px}
+.features-section{gap:25px}.feature-row{padding:15px 0}
+.booking-section{padding:54px 5%;gap:25px}.booking-panel{padding:22px 17px}
+.guide-grid{gap:12px;margin:22px 0 34px}.guide-card{padding:20px}.site-footer{padding:34px 6%}.promo-cards{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){.hero-content{animation:none}}
