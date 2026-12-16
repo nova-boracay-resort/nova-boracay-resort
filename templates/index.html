@@ -28,19 +28,20 @@
 <main>
 <section class="hero">
  <div class="hero-shade"></div><div class="hero-content reveal">
-  <p class="eyebrow light">YOUR ISLAND ESCAPE · BORACAY, AKLAN</p>
-  <h1>Find your island<br><em>state of mind.</em></h1>
-  <p class="hero-copy">A tropical escape begins with the right stay. Discover Boracay’s beaches, blue waters, and unforgettable island moments.</p>
+  <p class="eyebrow light">{{ content.get('hero_eyebrow', 'YOUR ISLAND ESCAPE · BORACAY, AKLAN') }}</p>
+  <h1>{{ content.get('hero_title', 'Find your island state of mind.') }}</h1>
+  <p class="hero-copy">{{ content.get('hero_copy', '') }}</p>
   <div class="hero-actions"><a class="button button-gold" href="#book">Plan your stay <span>↗</span></a><a class="text-link" href="#discover">Explore Boracay <span>↓</span></a></div>
  </div>
  <a class="scroll-cue" href="#intro">SCROLL TO DISCOVER <span>↓</span></a>
  <div class="hero-tag"><span>PHILIPPINES</span><b>BORACAY ISLAND</b></div>
 </section>
+{% if content.get('announcement') %}<div class="notice site-announcement" role="status">{{ content.get('announcement') }}</div>{% endif %}
 <section class="trust-strip" aria-label="NOVA booking highlights"><div><span>✦</span><b>BORACAY · AKLAN</b><small>A beautiful island escape</small></div><div><span>✓</span><b>RESERVATION INQUIRIES</b><small>Ask about dates and current rates</small></div><div><span>◇</span><b>PAYMENT CLARITY</b><small>Deposit only after confirmation</small></div></section>
 {% with messages=get_flashed_messages() %}{% if messages %}<div class="notice">{% for m in messages %}<p>{{m}}</p>{% endfor %}</div>{% endif %}{% endwith %}
 <section class="intro-section" id="intro">
  <div class="intro-mark reveal"><span class="eyebrow">WELCOME TO NOVA</span><span class="mark-line"></span></div>
- <div class="intro-copy reveal"><h2>Slow down.<br><em>Sea more.</em></h2><p>Let the island set the pace. From powder-soft shores to calm coves and ocean adventures, Boracay is a destination worth exploring.</p><a class="under-link" href="#discover">Discover the island <span>↗</span></a></div>
+ <div class="intro-copy reveal"><h2>{{ content.get('intro_title', 'Slow down. Sea more.') }}</h2><p>{{ content.get('intro_copy', '') }}</p><a class="under-link" href="#discover">Discover the island <span>↗</span></a></div>
  <div class="intro-number">01 <span>/ THE ISLAND</span></div>
 </section>
 <section id="rooms" class="stay-section">
@@ -100,8 +101,8 @@
  <div class="christmas-inner">
   <div class="christmas-copy reveal">
    <p class="eyebrow light">HOLIDAY STAY OFFER · NOVA BORACAY</p>
-   <h2 id="holiday-title">Christmas &<br><em>New Year by the sea.</em></h2>
-   <p>Make the holidays memorable with a Boracay island escape. Send your preferred stay dates and guest count to request NOVA's seasonal room options and a written quotation.</p>
+   <h2 id="holiday-title">{{ content.get('promo_title', 'Christmas & New Year by the sea.') }}</h2>
+   <p>{{ content.get('promo_copy', '') }}</p>
    <a class="button button-gold" href="/section/contact-booking">ENQUIRE ABOUT A HOLIDAY STAY <span>↗</span></a>
    <p class="form-disclaimer holiday-disclaimer">Holiday dates: December 2026 – January 2027. Rates, inclusions, availability and any special offer are subject to written confirmation by NOVA.</p>
   </div>
@@ -140,7 +141,7 @@
 </section>
 <a class="mobile-booking-cta" href="/section/contact-booking">CONTACT & BOOKING <span>↗</span></a>
 </main>
-<footer class="site-footer"><a class="brand footer-brand" href="#top">NOVA <span>BORACAY RESORT</span></a><p>Find your island state of mind.</p><div class="footer-links"><a href="#rooms">Stay</a><a href="#discover">Explore</a><a href="#promos">Christmas</a><a href="#book">Reservations</a><a href="/section/contact-booking">Contact & Booking</a></div><small>© NOVA Boracay Resort · Boracay, Aklan, Philippines<br>Property and room photos are illustrative until replaced with owner-approved photos.</small></footer>
+<footer class="site-footer"><a class="brand footer-brand" href="#top">NOVA <span>BORACAY RESORT</span></a><p>{{ content.get('footer_tagline', 'Find your island state of mind.') }}</p><div class="footer-links"><a href="#rooms">Stay</a><a href="#discover">Explore</a><a href="#promos">Christmas</a><a href="#book">Reservations</a><a href="/section/contact-booking">Contact & Booking</a></div><small>© NOVA Boracay Resort · Boracay, Aklan, Philippines<br>Property and room photos are illustrative until replaced with owner-approved photos.</small></footer>
 <div class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true"><button class="lightbox-close" type="button" aria-label="Close photo">×</button><button class="lightbox-prev" type="button" aria-label="Previous photo">‹</button><img src="" alt=""><button class="lightbox-next" type="button" aria-label="Next photo">›</button><p></p></div>
 <script src="{{ url_for('static',filename='site.js') }}" defer></script>
 </body></html>
