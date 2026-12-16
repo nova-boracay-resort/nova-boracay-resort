@@ -44,6 +44,19 @@
  <div class="intro-copy reveal"><h2>{{ content.get('intro_title', 'Slow down. Sea more.') }}</h2><p>{{ content.get('intro_copy', '') }}</p><a class="under-link" href="#discover">Discover the island <span>↗</span></a></div>
  <div class="intro-number">01 <span>/ THE ISLAND</span></div>
 </section>
+
+<section class="nova-search-wrap" id="search-stay" aria-labelledby="nova-search-title">
+ <div class="nova-search-heading"><p class="eyebrow">DIRECT ROOM SEARCH</p><h2 id="nova-search-title">Find your <em>island stay.</em></h2><p>Choose your dates and guests to see room options currently listed in NOVA's reservation system.</p></div>
+ <form class="nova-search-form" action="/search" method="get">
+  <label>Destination <input value="Boracay, Aklan" readonly aria-label="Destination"></label>
+  <label>Check-in <input type="date" name="checkin" required></label>
+  <label>Check-out <input type="date" name="checkout" required></label>
+  <label>Guests <select name="guests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option></select></label>
+  <label>Rooms <select name="rooms"><option value="1" selected>1 room</option><option value="2">2 rooms</option><option value="3">3 rooms</option></select></label>
+  <button class="button button-dark" type="submit">SEARCH ROOMS <span>↗</span></button>
+ </form>
+ <p class="nova-search-note">Availability is based on room inventory and existing NOVA reservations. Final confirmation and payment instructions are provided by NOVA.</p>
+</section>
 <section id="rooms" class="stay-section">
  <div class="section-heading reveal"><div><p class="eyebrow">YOUR PLACE IN PARADISE</p><h2>Find your <em>stay.</em></h2></div><p>Thoughtfully selected stays for your next island escape.</p></div>
  <div class="room-grid">
