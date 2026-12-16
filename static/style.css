@@ -666,3 +666,44 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .content-editor button{grid-column:1/-1;min-height:48px;padding:12px 18px;border:0;border-radius:9px;background:#103f3b;color:#fff;font-weight:700}
 .site-announcement{max-width:1180px;margin:12px auto;padding:12px 18px;text-align:center}
 @media(max-width:700px){.content-editor{grid-template-columns:1fr}.content-editor button{grid-column:auto}}
+
+
+/* NOVA 2027 visual polish: boxed typography, clear clickable controls and gentle motion */
+:root{scroll-behavior:smooth}
+.eyebrow{display:inline-flex;align-items:center;width:fit-content;padding:6px 10px;border:1px solid rgba(169,135,85,.32);border-radius:5px;background:rgba(217,189,142,.10);letter-spacing:.16em;font-size:.68rem;font-weight:700}
+.hero .eyebrow{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.35)}
+.button,.circle-link,.under-link,.text-link,.rate-tier-link,.main-nav a,.gallery-controls button,.request-reply-button,.admin-page button,.admin-nav button,.admin-nav [data-install-nova],.request-filters a,.request-stats a,.reel-info a{
+ transition:transform .22s ease,box-shadow .22s ease,background-color .22s ease,color .22s ease,border-color .22s ease;
+}
+.button,.rate-tier-link,.request-reply-button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:12px 20px;border-radius:999px;font-weight:700;letter-spacing:.045em;text-decoration:none;cursor:pointer}
+.button:hover,.rate-tier-link:hover,.request-reply-button:hover,.admin-page button:hover,.admin-nav button:hover,.admin-nav [data-install-nova]:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(16,63,59,.2)}
+.button:active,.rate-tier-link:active,.request-reply-button:active{transform:translateY(0) scale(.98)}
+.button-outline-light{border:1px solid rgba(255,255,255,.78);background:rgba(16,63,59,.22);color:#fff}
+.button-outline-light:hover{background:#fff;color:#103f3b}
+button,a,input,select,textarea,summary{ -webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #d9bd8e;outline-offset:3px}
+.main-nav a{position:relative;padding:9px 10px;border-radius:999px}
+.main-nav a:hover,.main-nav a[aria-current=page]{background:rgba(217,189,142,.16);color:#d9bd8e}
+.gallery-item{cursor:zoom-in;transition:transform .35s ease,box-shadow .35s ease}
+.gallery-item:hover{transform:translateY(-5px);box-shadow:0 16px 35px rgba(16,47,43,.2)}
+.gallery-item img{transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .35s ease}
+.gallery-item:hover img{transform:scale(1.045);filter:saturate(1.08)}
+.room-card,.reel-card,.guide-card,.promo-card{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.room-card:hover,.reel-card:hover,.guide-card:hover,.promo-card:hover{transform:translateY(-5px);box-shadow:0 18px 42px rgba(16,47,43,.13)}
+.gallery-controls button{width:46px;height:46px;border:1px solid #c8b38f;border-radius:50%;background:#103f3b;color:#fff;font-size:1.2rem;cursor:pointer}
+.gallery-controls button:hover{background:#d9bd8e;color:#103f3b;transform:scale(1.07)}
+.reel-video-wrap{border-radius:12px 12px 0 0}
+.reel-video-wrap video{cursor:pointer}
+.reel-video-wrap:after{content:"▶";position:absolute;left:50%;top:50%;display:grid;place-items:center;width:54px;height:54px;border:1px solid rgba(255,255,255,.8);border-radius:50%;background:rgba(16,63,59,.68);color:#fff;font-size:1.15rem;transform:translate(-50%,-50%);pointer-events:none;opacity:.9;transition:opacity .2s,transform .2s}
+.reel-video-wrap:has(video:not([paused])):after{opacity:0}
+.reel-card:hover .reel-video-wrap:after{transform:translate(-50%,-50%) scale(1.08)}
+.reel-info a{display:inline-flex;padding:9px 12px;border:1px solid #d9bd8e;border-radius:999px}
+.reel-info a:hover{background:#103f3b;color:#fff;text-decoration:none}
+.site-footer a,.booking-contact a,.faq-list summary{transition:color .2s ease}
+.site-footer a:hover,.booking-contact a:hover{color:#b38e5a}
+@keyframes novaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.hero-tag{animation:novaFloat 5s ease-in-out infinite}
+.reel-duration{z-index:2;border:1px solid rgba(255,255,255,.25);border-radius:6px}
+.reels-note{padding:12px 14px;border-left:3px solid #d9bd8e;background:#fff;border-radius:0 8px 8px 0}
+@media(max-width:700px){.hero-actions{align-items:stretch;flex-direction:column}.hero-actions .button{width:100%;max-width:340px}.gallery-controls button{width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.hero-tag{animation:none}.room-card,.reel-card,.guide-card,.promo-card,.gallery-item,.gallery-item img,.button{transition:none}}
