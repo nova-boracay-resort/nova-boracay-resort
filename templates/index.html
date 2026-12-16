@@ -35,7 +35,7 @@
  <a class="scroll-cue" href="#intro">SCROLL TO DISCOVER <span>↓</span></a>
  <div class="hero-tag"><span>PHILIPPINES</span><b>BORACAY ISLAND</b></div>
 </section>
-<section class="trust-strip" aria-label="NOVA booking highlights"><div><span>✦</span><b>BO R A C A Y · AKLAN</b><small>A beautiful island escape</small></div><div><span>✓</span><b>RESERVATION INQUIRIES</b><small>Ask about dates and current rates</small></div><div><span>◇</span><b>PAYMENT CLARITY</b><small>Deposit only after confirmation</small></div></section>
+<section class="trust-strip" aria-label="NOVA booking highlights"><div><span>✦</span><b>BORACAY · AKLAN</b><small>A beautiful island escape</small></div><div><span>✓</span><b>RESERVATION INQUIRIES</b><small>Ask about dates and current rates</small></div><div><span>◇</span><b>PAYMENT CLARITY</b><small>Deposit only after confirmation</small></div></section>
 {% with messages=get_flashed_messages() %}{% if messages %}<div class="notice">{% for m in messages %}<p>{{m}}</p>{% endfor %}</div>{% endif %}{% endwith %}
 <section class="intro-section" id="intro">
  <div class="intro-mark reveal"><span class="eyebrow">WELCOME TO NOVA</span><span class="mark-line"></span></div>
@@ -51,6 +51,14 @@
   <div class="room-info"><div><p class="eyebrow">ACCOMMODATION</p><h3>{{r.name}}</h3></div><p>{{r.description}}</p><div class="room-meta"><span>Up to {{r.capacity}} guests</span><span>{{r.quantity}} room(s)</span></div><div class="room-bottom"><strong>{% if r.rate %}₱{{'%.2f'|format(r.rate)}} <small>/ night</small>{% else %}Rate to be confirmed{% endif %}</strong><a href="#book" class="circle-link" aria-label="Check availability for {{r.name}}">↗</a></div></div>
  </article>
  {% else %}<p class="small-note">Verified room listings are being prepared. Contact NOVA to ask about available room categories and confirmed details.</p>{% endfor %}
+ </div>
+ <div class="rate-guide home-rate-guide">
+  <div class="rate-guide-heading"><p class="eyebrow">ROOM RATE GUIDE</p><h3>Choose your <em>island stay.</em></h3><p>Indicative rates only. NOVA must confirm your dates, room availability and final written quotation before any payment.</p></div>
+  <div class="rate-tier-grid">
+   <article class="rate-tier"><span class="rate-tier-label">FOR TWO · SIGNATURE ESCAPE</span><h4>Couple VIP Room</h4><p class="rate-tier-desc">A proposed room setup for a relaxed couples getaway.</p><div class="rate-price"><strong>₱10,000–₱13,000</strong><span>/ room / night · indicative</span></div><ul><li>1 king-size bed</li><li>Maximum 2 adults</li><li>Private bathroom and air-conditioning</li><li>Smart TV and Wi-Fi</li></ul><a class="rate-tier-link" href="/section/contact-booking">ASK ABOUT AVAILABILITY ↗</a></article>
+   <article class="rate-tier rate-tier-premium"><span class="rate-tier-label">FOR FAMILY · EXTRA SPACE</span><h4>Family Room</h4><p class="rate-tier-desc">A proposed shared room setup for family island time.</p><div class="rate-price"><strong>₱13,000–₱20,000</strong><span>/ room / night · indicative</span></div><ul><li>2 queen-size beds</li><li>Maximum 4 adults</li><li>Private bathroom and air-conditioning</li><li>Smart TV and Wi-Fi</li></ul><a class="rate-tier-link" href="/section/contact-booking">ASK ABOUT AVAILABILITY ↗</a></article>
+  </div>
+  <p class="rate-disclaimer">These are indicative display rates, not a live price or availability quote. Final rates and room details must be confirmed by NOVA in writing.</p>
  </div>
 <p class="small-note">All gallery and room images are temporary illustrative resort photography, not actual NOVA property photos. The room configurations and amenities shown are owner-approved recommendations. Confirm dates and final rates with NOVA before booking.</p>
 </section>
@@ -99,10 +107,19 @@
  </div>
  <p class="christmas-signoff">Merry Christmas <span>from NOVA Boracay</span></p>
 </section>
+<section class="booking-steps" aria-labelledby="booking-steps-title">
+ <div class="booking-steps-heading"><p class="eyebrow">A CLEARER WAY TO PLAN</p><h2 id="booking-steps-title">Your stay, <em>made simple.</em></h2><p>No instant booking or payment is taken on this website. Every reservation is confirmed directly by NOVA.</p></div>
+ <div class="booking-steps-grid">
+  <article><span>01</span><h3>Send your inquiry</h3><p>Share your preferred dates, guest count and room choice through Contact & Booking.</p></article>
+  <article><span>02</span><h3>Receive confirmation</h3><p>NOVA checks availability and sends your final room details, inclusions and total price in writing.</p></article>
+  <article><span>03</span><h3>Confirm securely</h3><p>Pay only after receiving NOVA’s written confirmation and official payment instructions.</p></article>
+ </div>
+</section>
 <section class="booking-section" id="book">
  <div class="booking-intro reveal"><p class="eyebrow">YOUR BORACAY STORY STARTS HERE</p><h2>Make it a stay<br><em>to remember.</em></h2><p>Explore our room options, ask about current rates, and check your travel dates through NOVA’s dedicated Contact & Booking page.</p><div class="booking-contact">NOVA BORACAY RESORT <span>One dedicated place for date inquiries, room options and reservation details.</span></div></div>
  <div class="booking-panel reveal availability-panel"><p class="eyebrow">NOVA RESERVATIONS</p><h3>Ready to plan your stay?</h3><p>Send your preferred dates and room details to NOVA for confirmation.</p><a class="button button-dark" href="/section/contact-booking">CONTACT & BOOKING <span>↗</span></a><p class="form-disclaimer">Your reservation is not confirmed until availability and final rates are verified.</p></div>
 </section>
+<a class="mobile-booking-cta" href="/section/contact-booking">CONTACT & BOOKING <span>↗</span></a>
 </main>
 <footer class="site-footer"><a class="brand footer-brand" href="#top">NOVA <span>BORACAY RESORT</span></a><p>Find your island state of mind.</p><div class="footer-links"><a href="#rooms">Stay</a><a href="#discover">Explore</a><a href="#promos">Christmas</a><a href="#book">Reservations</a><a href="/section/contact-booking">Contact & Booking</a></div><small>© NOVA Boracay Resort · Boracay, Aklan, Philippines<br>Property and room photos are illustrative until replaced with owner-approved photos.</small></footer>
 <div class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true"><button class="lightbox-close" type="button" aria-label="Close photo">×</button><button class="lightbox-prev" type="button" aria-label="Previous photo">‹</button><img src="" alt=""><button class="lightbox-next" type="button" aria-label="Next photo">›</button><p></p></div>
