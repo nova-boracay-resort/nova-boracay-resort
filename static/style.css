@@ -921,3 +921,7 @@ body{background:#fff;color:var(--nova-ink);-webkit-font-smoothing:antialiased}
 .inspiration-copy a{display:inline-block;margin-top:8px;padding-bottom:7px;border-bottom:1px solid var(--gold);font-size:.68rem;font-weight:700;letter-spacing:.08em}
 .inspiration-disclaimer{font-size:.72rem;line-height:1.7;color:var(--muted);margin:22px 0 0}
 @media(max-width:640px){.room-inspiration{padding-top:54px;margin-top:48px}.inspiration-grid{grid-template-columns:1fr 1fr;gap:12px}.inspiration-card>img{height:145px}.inspiration-copy{padding:14px}.inspiration-copy h3{font-size:1.12rem}.inspiration-copy p{font-size:.74rem;min-height:62px}.inspiration-copy>span{font-size:.5rem}.inspiration-copy a{font-size:.58rem}}
+
+.inspiration-rate{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 12px!important;min-height:0!important}
+.inspiration-rate strong{font-size:1.18rem;color:var(--deep);font-weight:700}
+.inspiration-rate span{font-size:.64rem;color:var(--muted)}
