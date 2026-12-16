@@ -226,7 +226,7 @@ def book():
             return redirect(url_for("home"))
         overlap = c.execute(
             """SELECT COALESCE(SUM(rooms),0) AS n FROM bookings
-               WHERE room_id=%s AND status <> 'Cancelled' AND checkin < %s AND checkout > %s""",
+               WHERE room_id=%s AND (status='Confirmed' OR (status='Pending' AND created_at > CURRENT_TIMESTAMP - INTERVAL '24 hours')) AND checkin < %s AND checkout > %s""",
             (room_id, co, ci),
         ).fetchone()["n"]
         if overlap + qty > room["quantity"]:
@@ -258,7 +258,7 @@ def booking_status():
                 booking = c.execute("""
                     SELECT b.reference,b.guest,b.email,b.checkin,b.checkout,b.guests,b.rooms,
                            b.total,b.status,b.payment_status,b.created_at,r.name AS room_name,
-                           COALESCE(b.reservation_fee,b.total/2) AS deposit_due
+                           CASE WHEN b.reservation_fee > 0 THEN b.reservation_fee ELSE b.total/2 END AS deposit_due
                     FROM bookings b JOIN rooms r ON r.id=b.room_id
                     WHERE UPPER(b.reference)= %s AND LOWER(b.email)= %s
                 """, (reference, email)).fetchone()
