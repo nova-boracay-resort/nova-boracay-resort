@@ -695,7 +695,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .reel-video-wrap{border-radius:12px 12px 0 0}
 .reel-video-wrap video{cursor:pointer}
 .reel-video-wrap:after{content:"▶";position:absolute;left:50%;top:50%;display:grid;place-items:center;width:54px;height:54px;border:1px solid rgba(255,255,255,.8);border-radius:50%;background:rgba(16,63,59,.68);color:#fff;font-size:1.15rem;transform:translate(-50%,-50%);pointer-events:none;opacity:.9;transition:opacity .2s,transform .2s}
-.reel-video-wrap:has(video:not([paused])):after{opacity:0}
+.reel-video-wrap.is-playing:after{opacity:0}
 .reel-card:hover .reel-video-wrap:after{transform:translate(-50%,-50%) scale(1.08)}
 .reel-info a{display:inline-flex;padding:9px 12px;border:1px solid #d9bd8e;border-radius:999px}
 .reel-info a:hover{background:#103f3b;color:#fff;text-decoration:none}
