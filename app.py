@@ -178,7 +178,8 @@ def search_rooms():
             SELECT r.*,
               GREATEST(r.quantity - COALESCE((
                 SELECT SUM(b.rooms) FROM bookings b
-                WHERE b.room_id=r.id AND b.status <> 'Cancelled'
+                WHERE b.room_id=r.id
+                  AND (b.status='Confirmed' OR (b.status='Pending' AND b.created_at > CURRENT_TIMESTAMP - INTERVAL '24 hours'))
                   AND b.checkin < %s AND b.checkout > %s
               ),0),0) AS available_rooms
             FROM rooms r
@@ -206,7 +207,7 @@ def book():
         room_id = int(request.form["room_id"])
         if not guest or len(guest) > 120 or not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email) or len(email) > 254 or len(phone) > 40:
             raise ValueError()
-        if ci < datetime.now(ZoneInfo("Asia/Manila")).date() or co <= ci or guests < 1 or qty < 1 or qty > 20:
+        if ci < datetime.now(ZoneInfo("Asia/Manila")).date() or co <= ci or guests < 1 or guests > 30 or qty < 1 or qty > 10:
             raise ValueError()
     except (KeyError, ValueError):
         flash("Please check your booking details and dates.")
@@ -499,6 +500,9 @@ def update_booking(booking_id):
     payment_status = request.form.get("payment_status", "Unpaid")
     if status not in ("Pending", "Confirmed", "Cancelled") or payment_status not in ("Unpaid", "Deposit Verified"):
         abort(400)
+    if status == "Pending" and payment_status == "Deposit Verified":
+        flash("I-confirm muna ang availability bago markahang verified ang deposit.")
+        return redirect(url_for("admin") + "#booking-list")
     with db() as c:
         result = c.execute("UPDATE bookings SET status=%s, payment_status=%s WHERE id=%s", (status, payment_status, booking_id))
         if result.rowcount == 0:
