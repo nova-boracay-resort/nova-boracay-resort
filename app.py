@@ -2,6 +2,9 @@ import os
 import re
 import secrets
 import time
+import csv
+import io
+import zipfile
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
 from functools import wraps
@@ -505,6 +508,49 @@ def admin():
     content = {row["content_key"]: row["content_value"] for row in content_rows}
     return render_template("admin.html", bookings=bookings, rooms=rooms, content=content,
                            new_request_count=new_request_count, total_request_count=total_request_count)
+
+@app.get("/admin/export")
+@admin_required
+def admin_export():
+    """Download an owner-only CSV archive of operational data; never export admin password hashes."""
+    export_queries = {
+        "rooms.csv": "SELECT id,name,description,capacity,quantity,rate,bed_details,amenities,image_url,service_fee FROM rooms ORDER BY id",
+        "bookings.csv": "SELECT id,reference,guest,email,phone,checkin,checkout,guests,rooms,room_id,total,status,payment_status,created_at,reservation_fee,payment_method,service_fee,payment_reference FROM bookings ORDER BY created_at",
+        "guest_requests.csv": "SELECT id,reference,guest_name,phone,email,category,preferred_date,message,status,auto_reply,created_at FROM guest_requests ORDER BY created_at",
+        "site_content.csv": "SELECT content_key,content_value,updated_at FROM site_content ORDER BY content_key",
+    }
+    archive_buffer = io.BytesIO()
+    with db() as c:
+        with zipfile.ZipFile(archive_buffer, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+            for filename, query in export_queries.items():
+                rows = c.execute(query).fetchall()
+                output = io.StringIO(newline="")
+                if rows:
+                    fieldnames = list(rows[0].keys())
+                else:
+                    fieldnames = []
+                writer = csv.DictWriter(output, fieldnames=fieldnames)
+                if fieldnames:
+                    writer.writeheader()
+                    for row in rows:
+                        safe_row = {}
+                        for key, value in row.items():
+                            if value is None:
+                                safe_row[key] = ""
+                            elif isinstance(value, (date, datetime)):
+                                safe_row[key] = value.isoformat()
+                            elif isinstance(value, str) and value[:1] in ("=", "+", "-", "@", "\t", "\r"):
+                                safe_row[key] = "'" + value
+                            else:
+                                safe_row[key] = str(value)
+                        writer.writerow(safe_row)
+                archive.writestr(filename, output.getvalue())
+    archive_buffer.seek(0)
+    filename = "nova-resort-backup-" + datetime.now(ZoneInfo("Asia/Manila")).strftime("%Y%m%d-%H%M%S") + ".zip"
+    response = Response(archive_buffer.getvalue(), mimetype="application/zip")
+    response.headers["Content-Disposition"] = f'attachment; filename="{filename}"'
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 @app.post("/admin/booking/<int:booking_id>")
 @admin_required
