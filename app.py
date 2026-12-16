@@ -273,7 +273,7 @@ def booking_status():
 
 @app.get("/robots.txt")
 def robots_txt():
-    body = "User-agent: *\\nAllow: /\\nDisallow: /admin\\nDisallow: /owner-access/\\nSitemap: https://nova-boracay-resort.onrender.com/sitemap.xml\\n"
+    body = "User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /owner-access/\nSitemap: https://nova-boracay-resort.onrender.com/sitemap.xml\n"
     return Response(body, mimetype="text/plain")
 
 @app.get("/sitemap.xml")
@@ -499,9 +499,6 @@ def update_booking(booking_id):
     payment_status = request.form.get("payment_status", "Unpaid")
     if status not in ("Pending", "Confirmed", "Cancelled") or payment_status not in ("Unpaid", "Deposit Verified"):
         abort(400)
-    if status == "Confirmed" and payment_status != "Deposit Verified":
-        flash("Hindi puwedeng i-confirm ang booking hangga't hindi nave-verify ang 50% deposit.")
-        return redirect(url_for("admin"))
     with db() as c:
         result = c.execute("UPDATE bookings SET status=%s, payment_status=%s WHERE id=%s", (status, payment_status, booking_id))
         if result.rowcount == 0:
