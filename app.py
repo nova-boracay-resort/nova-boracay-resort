@@ -485,8 +485,11 @@ def admin():
         ).fetchall()
         rooms = c.execute("SELECT * FROM rooms ORDER BY id").fetchall()
         content_rows = c.execute("SELECT content_key,content_value FROM site_content").fetchall()
+        new_request_count = c.execute("SELECT COUNT(*) AS n FROM guest_requests WHERE status='New'").fetchone()["n"]
+        total_request_count = c.execute("SELECT COUNT(*) AS n FROM guest_requests").fetchone()["n"]
     content = {row["content_key"]: row["content_value"] for row in content_rows}
-    return render_template("admin.html", bookings=bookings, rooms=rooms, content=content)
+    return render_template("admin.html", bookings=bookings, rooms=rooms, content=content,
+                           new_request_count=new_request_count, total_request_count=total_request_count)
 
 @app.post("/admin/booking/<int:booking_id>")
 @admin_required
