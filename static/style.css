@@ -793,3 +793,29 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:520px){.nova-status-details p{display:grid;gap:4px}.nova-status-details span{text-align:left}}
 
 .admin-room-editor{margin:10px 0;padding:14px 16px;border:1px solid #e5e0d6;border-radius:12px;background:#fff}.admin-room-editor summary{cursor:pointer;color:#103f3b;font-weight:700}.admin-room-editor form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}.admin-room-editor label{display:grid;gap:5px;font-size:.82rem;font-weight:600}.admin-room-editor input,.admin-room-editor textarea{width:100%;min-width:0;padding:10px;border:1px solid #d8d9d2;border-radius:7px;font:inherit}.admin-room-editor button{grid-column:1/-1}@media(max-width:600px){.admin-room-editor form{grid-template-columns:1fr}}
+
+/* Editorial resort photography polish */
+.room-art{height:260px;background:#d8d1c2;overflow:hidden;position:relative}
+.room-art:before,.room-art:after{display:none}
+.room-art img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .7s}
+.room-card:hover .room-art img{transform:scale(1.055);filter:saturate(1.06)}
+.room-info{padding:30px}
+.gallery-shell{max-width:1320px;margin:0 auto}
+.gallery-viewport{overflow:hidden}
+.gallery-item{border-radius:3px;min-height:320px;isolation:isolate}
+.gallery-item img{filter:saturate(.92) contrast(1.02);transform:scale(1.005)}
+.gallery-item:hover img{filter:saturate(1.08) contrast(1.03)}
+.gallery-caption{align-items:flex-end;gap:12px}
+.gallery-caption b{font-family:'Playfair Display',serif;font-size:1.02rem;font-weight:500;letter-spacing:.015em}
+.gallery-caption i{max-width:48%;line-height:1.5;color:#f2eee6d9}
+.gallery-item:after{background:linear-gradient(transparent 30%,#071f1fc9)}
+.nova-search-wrap{background:#fff}
+.nova-search-form{box-shadow:0 18px 55px #173b3810;border:1px solid #e9e4d9}
+.room-card{overflow:hidden;border-radius:3px}
+.room-bottom .circle-link{flex:0 0 38px}
+@media(max-width:700px){
+ .room-art{height:245px}
+ .gallery-item,.gallery-item img{min-height:300px}
+ .gallery-caption{display:block}
+ .gallery-caption i{display:block;max-width:100%;margin-top:7px}
+}
