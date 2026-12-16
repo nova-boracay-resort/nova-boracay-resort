@@ -511,16 +511,25 @@ def update_booking(booking_id):
     csrf_protect()
     status = request.form.get("status")
     payment_status = request.form.get("payment_status", "Unpaid")
-    if status not in ("Pending", "Confirmed", "Cancelled") or payment_status not in ("Unpaid", "Deposit Verified"):
+    payment_reference = request.form.get("payment_reference", "").strip()
+    if status not in ("Pending", "Confirmed", "Cancelled") or payment_status not in ("Unpaid", "Deposit Verified") or len(payment_reference) > 100:
         abort(400)
-    if status == "Pending" and payment_status == "Deposit Verified":
-        flash("I-confirm muna ang availability bago markahang verified ang deposit.")
+    if payment_status == "Deposit Verified" and status != "Confirmed":
+        flash("I-confirm muna ang reservation bago markahang verified ang deposit.")
         return redirect(url_for("admin") + "#booking-list")
+    if payment_status == "Deposit Verified" and not payment_reference:
+        flash("Ilagay ang Maya transaction reference bago markahang Deposit Verified.")
+        return redirect(url_for("admin") + "#booking-list")
+    if payment_status == "Unpaid":
+        payment_reference = ""
     with db() as c:
-        result = c.execute("UPDATE bookings SET status=%s, payment_status=%s WHERE id=%s", (status, payment_status, booking_id))
+        result = c.execute(
+            "UPDATE bookings SET status=%s, payment_status=%s, payment_reference=%s WHERE id=%s",
+            (status, payment_status, payment_reference, booking_id),
+        )
         if result.rowcount == 0:
             abort(404)
-    flash("Booking and deposit status updated.")
+    flash("Booking and payment record updated.")
     return redirect(url_for("admin"))
 
 @app.post("/admin/room")
