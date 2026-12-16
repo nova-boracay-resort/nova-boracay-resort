@@ -358,10 +358,25 @@ def submit_guest_request():
         email = request.form.get("email", "").strip()
         category = request.form.get("category", "Other")
         preferred_date = request.form.get("preferred_date", "").strip()
+        checkin_text = request.form.get("checkin", "").strip()
+        checkout_text = request.form.get("checkout", "").strip()
+        guest_count_text = request.form.get("guest_count", "2").strip()
+        room_preference = request.form.get("room_preference", "Any suitable room").strip()
         message = request.form.get("message", "").strip()
+        if checkin_text or checkout_text:
+            checkin_date = date.fromisoformat(checkin_text)
+            checkout_date = date.fromisoformat(checkout_text)
+            if checkin_date < datetime.now(ZoneInfo("Asia/Manila")).date() or checkout_date <= checkin_date:
+                raise ValueError()
+            date_summary = f"{checkin_date.isoformat()} to {checkout_date.isoformat()}"
+            preferred_date = (date_summary + (" · " + preferred_date if preferred_date else ""))[:180]
+        guest_count = int(guest_count_text)
+        if not 1 <= guest_count <= 30 or not room_preference or len(room_preference) > 100:
+            raise ValueError()
+        message = f"Guests: {guest_count}\\nRoom preference: {room_preference}\\n\\n{message}".strip()
         if (not name or len(name) > 100 or not re.fullmatch(r"[+0-9() .-]{7,25}", phone)
             or (email and (len(email) > 254 or not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email)))
-            or category not in REQUEST_AUTO_REPLIES or len(preferred_date) > 40
+            or category not in REQUEST_AUTO_REPLIES or len(preferred_date) > 180
             or not message or len(message) > 2000):
             raise ValueError()
         phone_digits = re.sub(r"\D", "", phone)
