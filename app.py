@@ -661,12 +661,48 @@ def update_room(room_id):
         flash("Invalid room details. Please check each field.")
         return redirect(url_for("admin") + "#room-inventory")
     with db() as c:
-        result = c.execute("""UPDATE rooms SET name=%s,description=%s,bed_details=%s,amenities=%s,
-                              image_url=%s,capacity=%s,quantity=%s,rate=%s,service_fee=%s WHERE id=%s""",
-                           (name, description, beds, amenities, image_url, capacity, quantity, rate, service_fee, room_id))
-        if result.rowcount == 0:
+        room = c.execute("SELECT id FROM rooms WHERE id=%s FOR UPDATE", (room_id,)).fetchone()
+        if not room:
             abort(404)
-    flash("Room details updated. Check existing reservations before reducing room quantity.")
+
+        active_filter = """(status='Confirmed' OR
+            (status='Pending' AND created_at > CURRENT_TIMESTAMP - INTERVAL '24 hours'))"""
+        capacity_conflicts = c.execute(
+            f"""SELECT COUNT(*) AS n FROM bookings
+                WHERE room_id=%s AND {active_filter} AND guests > %s * rooms""",
+            (room_id, capacity),
+        ).fetchone()["n"]
+        if capacity_conflicts:
+            flash("Hindi puwedeng bawasan ang room capacity: may existing reservation na lalampas sa bagong kapasidad.")
+            return redirect(url_for("admin") + "#room-inventory")
+
+        peak_rooms = c.execute(
+            f"""SELECT COALESCE(MAX(daily.booked_rooms),0) AS peak
+                FROM (
+                    SELECT SUM(b.rooms) AS booked_rooms
+                    FROM bookings b
+                    CROSS JOIN LATERAL generate_series(
+                        b.checkin::timestamp,
+                        (b.checkout - 1)::timestamp,
+                        INTERVAL '1 day'
+                    ) AS stay_days(stay_day)
+                    WHERE b.room_id=%s AND
+                        (b.status='Confirmed' OR
+                         (b.status='Pending' AND b.created_at > CURRENT_TIMESTAMP - INTERVAL '24 hours'))
+                    GROUP BY stay_days.stay_day
+                ) AS daily""",
+            (room_id,),
+        ).fetchone()["peak"]
+        if quantity < peak_rooms:
+            flash(f"Hindi puwedeng gawing {quantity} ang quantity: may hanggang {peak_rooms} room(s) na nakalaan sa parehong petsa.")
+            return redirect(url_for("admin") + "#room-inventory")
+
+        c.execute(
+            """UPDATE rooms SET name=%s,description=%s,bed_details=%s,amenities=%s,
+               image_url=%s,capacity=%s,quantity=%s,rate=%s,service_fee=%s WHERE id=%s""",
+            (name, description, beds, amenities, image_url, capacity, quantity, rate, service_fee, room_id),
+        )
+    flash("Room details updated. Existing active reservations were checked before saving.")
     return redirect(url_for("admin") + "#room-inventory")
 
 @app.post("/admin/content")
