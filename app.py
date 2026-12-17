@@ -92,6 +92,35 @@ def init_db():
                 "INSERT INTO rooms(name,description,capacity,quantity,rate) VALUES(%s,%s,%s,%s,%s)",
                 ("Family Room", "Sample listing — replace with your actual room details.", 5, 1, 0),
             )
+        # Owner-confirmed inventory: replace only the untouched sample listing
+        # and only when no booking references it.
+        sample = c.execute(
+            """SELECT id FROM rooms
+               WHERE description LIKE 'Sample listing%'
+               ORDER BY id LIMIT 1"""
+        ).fetchone()
+        if sample and c.execute(
+            "SELECT COUNT(*) AS n FROM bookings WHERE room_id=%s", (sample["id"],)
+        ).fetchone()["n"] == 0:
+            c.execute(
+                """UPDATE rooms SET name=%s, description=%s, capacity=12,
+                   quantity=10, rate=0 WHERE id=%s""",
+                (
+                    "Family Room",
+                    "A welcoming choice for family holidays and group getaways, with room for up to 12 guests. Contact NOVA to confirm the exact bed setup, amenities and final quotation.",
+                    sample["id"],
+                ),
+            )
+            c.execute(
+                """INSERT INTO rooms(name,description,capacity,quantity,rate)
+                   SELECT %s,%s,2,6,0
+                   WHERE NOT EXISTS (SELECT 1 FROM rooms WHERE name=%s)""",
+                (
+                    "Couple Room",
+                    "A relaxing option for two, ideal for couples enjoying a peaceful Boracay escape. Contact NOVA to confirm the exact bed setup, amenities and final quotation.",
+                    "Couple Room",
+                ),
+            )
         default_content = {
             "hero_eyebrow": "YOUR ISLAND ESCAPE · BORACAY, AKLAN",
             "hero_title": "Find your island state of mind.",
