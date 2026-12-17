@@ -142,4 +142,12 @@ document.addEventListener('DOMContentLoaded',()=>{
     video.addEventListener('pause',()=>video.closest('.reel-card')?.classList.remove('is-playing'));
   });
 
+ const roomModal=document.querySelector('#nova-room-modal');
+ const roomDetails={comfort:{kicker:'ESSENTIAL STAY',title:'Comfort Room',price:'₱12,500 / room · night',description:'An inviting stay for guests who value comfort, simplicity and a relaxing island break.',image:'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1600&q=85',alt:'Illustrative comfort room interior'},premium:{kicker:'PREMIUM COLLECTION',title:'Premium Room',price:'₱15,500 / room · night',description:'An elevated room experience with a refined atmosphere and thoughtful comfort details.',image:'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1600&q=85',alt:'Illustrative premium suite interior'}};
+ let roomModalOpener=null;
+ const closeRoomModal=()=>{if(!roomModal)return;roomModal.classList.remove('is-open');roomModal.setAttribute('aria-hidden','true');document.body.style.overflow='';roomModalOpener?.focus();};
+ document.querySelectorAll('[data-room-open]').forEach(button=>button.addEventListener('click',()=>{const d=roomDetails[button.dataset.roomOpen];if(!d||!roomModal)return;roomModalOpener=button;document.querySelector('#nova-room-modal-kicker').textContent=d.kicker;document.querySelector('#nova-room-modal-title').textContent=d.title;document.querySelector('#nova-room-modal-price').textContent=d.price;document.querySelector('#nova-room-modal-description').textContent=d.description;const photo=document.querySelector('#nova-room-modal-image');photo.src=d.image;photo.alt=d.alt;document.querySelector('#nova-room-modal-request').href='/section/contact-booking?room='+encodeURIComponent(d.title);roomModal.classList.add('is-open');roomModal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';roomModal.querySelector('.nova-room-modal-close')?.focus();}));
+ roomModal?.querySelectorAll('[data-room-close]').forEach(button=>button.addEventListener('click',closeRoomModal));
+ document.addEventListener('keydown',event=>{if(roomModal?.classList.contains('is-open')&&event.key==='Escape')closeRoomModal();});
+
 });
