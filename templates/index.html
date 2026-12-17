@@ -72,7 +72,7 @@
  <div class="room-grid">
  {% for r in rooms if r.description and not r.description.startswith('Sample listing') %}
  <article class="room-card reveal">
-  <div class="room-art"><div class="room-photo-empty">Comfort Room</div></div>
+  <div class="room-art"><div class="room-photo-empty">{{r.name}}</div></div>
   <div class="room-info"><div><p class="eyebrow">ACCOMMODATION</p><h3>{{r.name}}</h3></div><p>{{r.description}}</p><div class="room-meta"><span>Up to {{r.capacity}} guests</span><span>{{r.quantity}} room(s)</span></div>{% if r.bed_details %}<p class="room-extra-detail"><strong>Bed:</strong> {{r.bed_details}}</p>{% endif %}{% if r.amenities %}<p class="room-extra-detail"><strong>Amenities:</strong> {{r.amenities}}</p>{% endif %}<div class="room-price-breakdown"><span>Nightly rate <b>{% if r.rate %}₱{{'%.2f'|format(r.rate)}}{% else %}Quote on request{% endif %}</b></span><span>Service fee / room <b>₱{{'%.2f'|format(r.service_fee or 0)}}</b></span></div><div class="room-bottom"><strong>{% if r.rate %}₱{{'%.2f'|format(r.rate + (r.service_fee or 0))}} <small>/ room, first night incl. fee</small>{% else %}Rate to be confirmed{% endif %}</strong><a href="/section/contact-booking" class="circle-link" aria-label="Ask about {{r.name}}">↗</a></div><a class="room-inquire-link" href="/section/contact-booking">INQUIRE ABOUT THIS ROOM ↗</a></div>
  </article>
  {% endfor %}
@@ -84,17 +84,11 @@
    <div><p class="eyebrow">OWNER-APPROVED RATE GUIDE</p><h2 id="room-inspiration-title">Choose your <em>stay.</em></h2></div>
    <p>Two published room-rate categories. Actual room inventory, capacity, amenities and availability are confirmed directly by NOVA.</p>
   </div>
-  <div class="nova-rate-cards nova-interactive-rates">
-   <article class="nova-rate-card nova-rate-card-interactive">
-    <div class="nova-room-photo-pending">NOVA · COMFORT ROOM</div>
-    <div class="nova-rate-card-body"><p class="eyebrow">ESSENTIAL STAY</p><h3>Comfort Room</h3><p class="nova-rate-price">₱12,500 <span>/ room · night</span></p><p class="nova-rate-copy">An inviting stay for guests who value comfort, simplicity and a relaxing island break.</p><div class="nova-room-highlights"><span>✦ Relaxing room concept</span><span>✦ Guest amenities confirmed on request</span></div><button class="room-inquire-link nova-detail-button" type="button" data-room-open="comfort">VIEW ROOM DETAILS ↗</button><a class="room-inquire-link" href="/section/contact-booking?room=Comfort%20Room">REQUEST THIS ROOM ↗</a></div>
-   </article>
-   <article class="nova-rate-card nova-rate-card-featured nova-rate-card-interactive">
-    <div class="nova-room-photo-pending">NOVA · PREMIUM ROOM</div>
-    <div class="nova-rate-card-body"><p class="eyebrow">PREMIUM COLLECTION</p><h3>Premium Room</h3><p class="nova-rate-price">₱15,500 <span>/ room · night</span></p><p class="nova-rate-copy">An elevated room experience with a refined atmosphere and thoughtful comfort details.</p><div class="nova-room-highlights"><span>✦ Elevated room concept</span><span>✦ Premium inclusions confirmed on request</span></div><button class="room-inquire-link nova-detail-button" type="button" data-room-open="premium">VIEW ROOM DETAILS ↗</button><a class="room-inquire-link" href="/section/contact-booking?room=Premium%20Room">REQUEST THIS ROOM ↗</a></div>
-   </article>
+  <div class="nova-rate-cards">
+   <article class="nova-rate-card"><div class="nova-room-photo-pending">NOVA · FAMILY ROOM</div><div class="nova-rate-card-body"><p class="eyebrow">MADE FOR SHARED MOMENTS</p><h3>Family Room</h3><p class="nova-rate-price">Up to 12 <span>guests · per room</span></p><p class="nova-rate-copy">A welcoming choice for family holidays and group getaways, with space for everyone to enjoy the island together.</p><div class="nova-room-highlights"><span>✦ 10 rooms in this category</span><span>✦ Bed setup and amenities confirmed with NOVA</span></div><a class="room-inquire-link" href="/section/contact-booking?room=Family%20Room">REQUEST A FAMILY ROOM ↗</a></div></article>
+   <article class="nova-rate-card nova-rate-card-featured"><div class="nova-room-photo-pending">NOVA · COUPLE ROOM</div><div class="nova-rate-card-body"><p class="eyebrow">A QUIETER ISLAND ESCAPE</p><h3>Couple Room</h3><p class="nova-rate-price">2 <span>guests · per room</span></p><p class="nova-rate-copy">A relaxing option for two, ideal for couples seeking a peaceful Boracay break and time together.</p><div class="nova-room-highlights"><span>✦ 6 rooms in this category</span><span>✦ Bed setup and amenities confirmed with NOVA</span></div><a class="room-inquire-link" href="/section/contact-booking?room=Couple%20Room">REQUEST A COUPLE ROOM ↗</a></div></article>
   </div>
-  <p class="inspiration-disclaimer">Published guide rates: ₱12,500 and ₱15,500 per room per night. Actual room inventory, capacity, amenities and availability are confirmed directly by NOVA. Taxes, service charges and final booking details must be confirmed in writing. Room photographs and inclusions are confirmed directly by NOVA.</p>
+  <p class="inspiration-disclaimer">NOVA has 10 Family Rooms for up to 12 guests per room and 6 Couple Rooms for up to 2 guests per room. Rates, exact bed setup, amenities, room photographs and date-specific availability are confirmed directly by NOVA before a reservation is accepted.</p>
  </section>
  <div class="rate-guide home-rate-guide"><div class="rate-guide-heading"><p class="eyebrow">RATES & AVAILABILITY</p><h3>Ask for a <em>current quote.</em></h3><p>Ask NOVA for rates and room details.</p><a class="rate-tier-link" href="/section/contact-booking">REQUEST A ROOM QUOTE ↗</a></div></div>
 </section>
