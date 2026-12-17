@@ -1,5 +1,6 @@
 (() => {
   if (document.getElementById("nova-concierge")) return;
+  const csrfToken = document.currentScript?.dataset.csrf || "";
   const root = document.createElement("div");
   root.id = "nova-concierge";
   root.innerHTML = `
@@ -13,7 +14,7 @@
       .nova-bot{background:#e7f0eb;margin-right:auto}.nova-user{background:#dce9ff;margin-left:auto}
       #nova-chat-actions{display:flex;flex-wrap:wrap;gap:6px;padding:8px}
       #nova-chat-actions button{border:1px solid #b8cbc0;background:#fff;border-radius:18px;padding:6px 9px;cursor:pointer}
-      #nova-chat-book{display:block;text-align:center;padding:10px;background:#173f35;color:white;text-decoration:none}
+      #nova-chat-compose{display:flex;gap:6px;padding:8px}#nova-chat-message{min-width:0;flex:1;border:1px solid #b8cbc0;border-radius:18px;padding:9px;font:inherit}#nova-chat-compose button,#nova-chat-send-inquiry{border:0;border-radius:18px;padding:8px 12px;background:#173f35;color:white;cursor:pointer}#nova-chat-contact{display:none;padding:10px;border-top:1px solid #d9e3dd;max-height:45%;overflow:auto}#nova-chat-contact label{display:block;font-size:12px;margin:6px 0}#nova-chat-contact input,#nova-chat-contact select{box-sizing:border-box;width:100%;padding:8px;border:1px solid #cbd8d0;border-radius:8px}#nova-chat-status{font-size:12px;color:#53645a}#nova-chat-book{display:block;text-align:center;padding:10px;background:#173f35;color:white;text-decoration:none}
     </style>
     <section id="nova-chat-panel" aria-label="NOVA guest concierge">
       <div id="nova-chat-head">NOVA Guest Concierge</div>
@@ -25,7 +26,7 @@
         <button type="button" data-q="location">Location</button>
         <button type="button" data-q="payment">Payment</button>
       </div>
-      <a id="nova-chat-book" href="/section/contact-booking">Contact &amp; Booking</a>
+      <form id="nova-chat-compose"><input id="nova-chat-message" maxlength="500" placeholder="Type your question…" required><button type="submit">Send</button></form><button id="nova-chat-send-inquiry" type="button">Send an inquiry to NOVA</button><form id="nova-chat-contact"><strong>Send your inquiry</strong><label>Your name<input name="guest_name" maxlength="100" required></label><label>Mobile number<input name="phone" maxlength="25" placeholder="+63 9XX XXX XXXX" required></label><label>Email (optional)<input name="email" type="email" maxlength="254"></label><label>Inquiry type<select name="category"><option>Other</option><option>Reservation</option><option>Room availability</option><option>Cancellation / refund</option><option>Date change</option><option>Spa / massage</option></select></label><label>Check-in (optional)<input name="checkin" type="date"></label><label>Check-out (optional)<input name="checkout" type="date"></label><label>Guests<select name="guest_count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label><label>Room preference<select name="room_preference"><option>Any suitable room</option><option>Couple room</option><option>Family room</option><option>Suite</option><option>Multiple rooms</option></select></label><input type="hidden" name="message" id="nova-chat-hidden-message"><button type="submit">Submit inquiry securely</button><p id="nova-chat-status" role="status">Inquiry only—not a confirmed booking.</p></form><a id="nova-chat-book" href="/section/contact-booking">Contact &amp; Booking</a>
     </section>
     <button id="nova-chat-toggle" type="button" aria-expanded="false">Chat with NOVA</button>`;
   document.body.appendChild(root);
@@ -52,4 +53,23 @@
     log.scrollTop = log.scrollHeight;
   }
   root.querySelectorAll("[data-q]").forEach(button => button.addEventListener("click", () => reply(button.dataset.q)));
+  const transcript = [];
+  const compose = root.querySelector("#nova-chat-compose");
+  const chatInput = root.querySelector("#nova-chat-message");
+  const contactForm = root.querySelector("#nova-chat-contact");
+  const inquiryStatus = root.querySelector("#nova-chat-status");
+  const hiddenMessage = root.querySelector("#nova-chat-hidden-message");
+  function answerTyped(text) {
+    const q = text.toLowerCase();
+    if (/price|rate|cost|how much|presyo/.test(q)) return answers.rates;
+    if (/book|reserve|reservation|booking/.test(q)) return answers.booking;
+    if (/available|availability|vacant|date|check.?in|check.?out/.test(q)) return answers.availability;
+    if (/where|location|address|directions|saan/.test(q)) return answers.location;
+    if (/pay|payment|gcash|maya|deposit|refund/.test(q)) return answers.payment;
+    if (/spa|massage/.test(q)) return "Please send your preferred date and number of guests. NOVA must confirm the service schedule and current rates.";
+    return "I may not know that answer yet. Send your question to NOVA using the inquiry form. I cannot confirm room availability or payments.";
+  }
+  compose.addEventListener("submit", event => { event.preventDefault(); const question=chatInput.value.trim(); if(!question)return; const user=document.createElement("div"); user.className="nova-msg nova-user"; user.textContent=question; log.appendChild(user); const bot=document.createElement("div"); bot.className="nova-msg nova-bot"; bot.textContent=answerTyped(question); log.appendChild(bot); transcript.push("Guest: "+question); chatInput.value=""; log.scrollTop=log.scrollHeight; });
+  root.querySelector("#nova-chat-send-inquiry").addEventListener("click", () => { contactForm.style.display=contactForm.style.display==="block"?"none":"block"; hiddenMessage.value=transcript.join("\n").slice(-1800)||"Guest sent an inquiry through the NOVA website chatbot."; });
+  contactForm.addEventListener("submit", async event => { event.preventDefault(); hiddenMessage.value=transcript.join("\n").slice(-1800)||"Guest sent an inquiry through the NOVA website chatbot."; inquiryStatus.textContent="Sending inquiry…"; const data=new FormData(contactForm); data.append("_csrf_token",csrfToken); try { const response=await fetch("/request",{method:"POST",body:new URLSearchParams(data),credentials:"same-origin"}); const html=await response.text(); if(!response.ok||!html.includes("NVR-"))throw new Error("Submission failed"); const ref=html.match(/NVR-[A-F0-9]{8}/); contactForm.reset(); contactForm.style.display="none"; const done=document.createElement("div"); done.className="nova-msg nova-bot"; done.textContent="Thank you! NOVA received your inquiry. Reference: "+(ref?ref[0]:"submitted")+". This is not a confirmed reservation."; log.appendChild(done); inquiryStatus.textContent="Inquiry submitted."; log.scrollTop=log.scrollHeight; } catch(error) { inquiryStatus.textContent="Could not submit. Please use the full Contact & Booking form."; } });
 })();
