@@ -1021,3 +1021,24 @@ body{background:#fff;color:var(--nova-ink);-webkit-font-smoothing:antialiased}
 @keyframes novaCtaBreathe{0%,100%{box-shadow:0 10px 30px rgba(0,0,0,.18)}50%{box-shadow:0 12px 36px rgba(218,194,150,.28)}}
 @media(max-width:700px){.hero-wave{height:112px;opacity:.58}.hero-actions{gap:10px}.hero-actions .button{width:100%;justify-content:center}.hero-booking-note{font-size:.65rem;line-height:1.5;max-width:270px}}
 @media(prefers-reduced-motion:reduce){.hero-wave:before,.hero-wave:after,.hero-wave span,.hero-actions .button-gold{animation:none!important}}
+
+
+/* Conversion-focused direct contact and room-specific enquiries */
+.nova-whatsapp-float{position:fixed;right:24px;bottom:24px;z-index:28;display:flex;align-items:center;gap:12px;padding:13px 18px;border:1px solid rgba(217,189,142,.78);border-radius:3px;background:#103f3b;color:#fff;box-shadow:0 12px 34px rgba(8,35,32,.24);transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.nova-whatsapp-float:hover{transform:translateY(-4px);background:#17534c;box-shadow:0 17px 40px rgba(8,35,32,.3)}
+.nova-whatsapp-icon{display:grid;place-items:center;width:35px;height:35px;border:1px solid rgba(217,189,142,.8);border-radius:50%;font-size:1.35rem;color:#e8d2a9}
+.nova-whatsapp-float b,.nova-whatsapp-float small{display:block}
+.nova-whatsapp-float b{font-size:.66rem;letter-spacing:.13em}
+.nova-whatsapp-float small{margin-top:4px;font-size:.62rem;color:#d8e3dc}
+.nova-whatsapp-arrow{margin-left:4px;color:#e8d2a9}
+.nova-rate-card .room-inquire-link{transition:background .25s,color .25s,border-color .25s}
+.nova-rate-card .room-inquire-link:hover{background:#103f3b;color:#fff;border-color:#103f3b}
+.nova-rate-card .nova-detail-button:focus-visible,.nova-rate-card .room-inquire-link:focus-visible,.nova-whatsapp-float:focus-visible{outline:3px solid #bd965c;outline-offset:4px}
+@media(max-width:700px){
+ .nova-whatsapp-float{right:14px;bottom:76px;padding:10px 13px;gap:9px;box-shadow:0 8px 24px rgba(8,35,32,.22)}
+ .nova-whatsapp-icon{width:30px;height:30px}
+ .nova-whatsapp-float b{font-size:.58rem}
+ .nova-whatsapp-float small{font-size:.56rem}
+ .nova-whatsapp-arrow{font-size:.8rem}
+}
+@media(prefers-reduced-motion:reduce){.nova-whatsapp-float{transition:none}}
