@@ -112,21 +112,13 @@ def init_db():
                 "INSERT INTO site_content(content_key,content_value) VALUES(%s,%s) ON CONFLICT(content_key) DO NOTHING",
                 (key, value),
             )
-        # Owner-authorized Maya payment details: populate only blank fields so
-        # existing owner-configured payment settings are never overwritten.
-        owner_maya_defaults = {
-            "payment_method": "Maya Wallet",
-            "payment_account_name": "NOVA Boracay Resort",
-            "payment_account_number": "09922860183",
-            "payment_instructions": "Send only the confirmed deposit amount shown above. After payment, keep your Maya transaction receipt and contact NOVA with your booking reference. NOVA will manually verify the payment before updating your payment status. Never share your Maya PIN or OTP.",
-        }
-        for key, value in owner_maya_defaults.items():
-            c.execute(
-                """UPDATE site_content
-                   SET content_value=%s, updated_at=CURRENT_TIMESTAMP
-                   WHERE content_key=%s AND BTRIM(content_value)=''""",
-                (value, key),
-            )
+        # Payment is handled directly by the booking agent. Clear legacy wallet
+        # settings so old account details cannot be repopulated or displayed.
+        c.execute(
+            """UPDATE site_content
+               SET content_value='', updated_at=CURRENT_TIMESTAMP
+               WHERE content_key IN ('payment_instructions','payment_method','payment_account_name','payment_account_number')"""
+        )
         username = os.environ.get("ADMIN_USERNAME", "novaowner").strip()
         password = os.environ.get("ADMIN_PASSWORD", "")
         if username and password:
@@ -148,7 +140,6 @@ def security_headers(response):
     response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
     response.headers["Cache-Control"] = "no-store" if request.path.startswith("/admin") else "public, max-age=0, must-revalidate"
     return response
-
 def csrf_protect():
     token = request.form.get("_csrf_token", "")
     if not token or not secrets.compare_digest(token, session.get("_csrf_token", "")):
@@ -294,12 +285,7 @@ def booking_status():
                 """, (reference, email)).fetchone()
             if not booking:
                 error = "We couldn't find a booking with those details. Please check the reference and email."
-    payment_details = {}
-    if booking and booking["status"] == "Confirmed" and booking["payment_status"] != "Deposit Verified":
-        with db() as c:
-            rows = c.execute("SELECT content_key,content_value FROM site_content WHERE content_key IN ('payment_instructions','payment_method','payment_account_name','payment_account_number')").fetchall()
-            payment_details = {row["content_key"]: row["content_value"] for row in rows}
-    return render_template("booking_status.html", booking=booking, error=error, payment_details=payment_details)
+    return render_template("booking_status.html", booking=booking, error=error)
 
 @app.get("/favicon.ico")
 def favicon():
@@ -447,8 +433,7 @@ def login():
     error = None
     if request.method == "POST":
         csrf_protect()
-        if now < locked_until:
-            error = "Too many attempts. Please wait 15 minutes before trying again."
+        if now < locked_until:            error = "Too many attempts. Please wait 15 minutes before trying again."
         else:
             username = request.form.get("username", "").strip()[:120]
             password = request.form.get("password", "")
@@ -597,8 +582,7 @@ def update_booking(booking_id):
         abort(400)
     if payment_status == "Deposit Verified" and status != "Confirmed":
         flash("I-confirm muna ang reservation bago markahang verified ang deposit.")
-        return redirect(url_for("admin") + "#booking-list")
-    if payment_status == "Deposit Verified" and reservation_fee <= 0:
+        return redirect(url_for("admin") + "#booking-list")    if payment_status == "Deposit Verified" and reservation_fee <= 0:
         flash("Ilagay muna ang owner-approved reservation amount bago markahang verified ang payment.")
         return redirect(url_for("admin") + "#booking-list")
     if payment_status == "Deposit Verified" and not payment_reference:
@@ -691,8 +675,7 @@ def update_site_content():
     allowed = {
         "hero_eyebrow": 100, "hero_title": 120, "hero_copy": 500,
         "intro_title": 120, "intro_copy": 500, "promo_title": 120,
-        "promo_copy": 700, "announcement": 240, "footer_tagline": 160, "payment_instructions": 1200,
-        "payment_method": 80, "payment_account_name": 120, "payment_account_number": 120,
+        "promo_copy": 700, "announcement": 240, "footer_tagline": 160,
     }
     values = {}
     for key, limit in allowed.items():
