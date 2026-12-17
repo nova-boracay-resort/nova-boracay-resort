@@ -1054,3 +1054,9 @@ body{background:#fff;color:var(--nova-ink);-webkit-font-smoothing:antialiased}
 @keyframes novaCoastVideoDrift{0%{transform:scale(1.015) translateX(-.3%)}100%{transform:scale(1.08) translateX(.3%)}}
 @media(max-width:760px){.nova-stock-footage-note{left:10px;top:10px;font-size:.45rem;padding:7px}.nova-video-caption{left:14px;bottom:18px;font-size:.52rem}.nova-coast-video .nova-spa-promo-video{animation-duration:30s}}
 @media(prefers-reduced-motion:reduce){.nova-coast-video .nova-spa-promo-video{animation:none;transform:none}}
+
+/* Reliability and accessibility: visible feedback for the cinematic island video. */
+.nova-video-status{position:absolute;z-index:5;left:18px;bottom:54px;max-width:min(88%,420px);margin:0;padding:9px 12px;border:1px solid rgba(255,255,255,.35);border-radius:8px;background:rgba(7,35,34,.82);color:#fff;font-size:.72rem;line-height:1.5;backdrop-filter:blur(10px)}
+.nova-video-status[hidden]{display:none!important}
+@media(max-width:760px){.nova-video-status{left:10px;right:10px;bottom:48px;max-width:none;font-size:.68rem}}
+@media(prefers-reduced-motion:reduce){.nova-video-status{backdrop-filter:none}}
