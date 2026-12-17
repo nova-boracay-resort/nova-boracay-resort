@@ -1042,3 +1042,15 @@ body{background:#fff;color:var(--nova-ink);-webkit-font-smoothing:antialiased}
  .nova-whatsapp-arrow{font-size:.8rem}
 }
 @media(prefers-reduced-motion:reduce){.nova-whatsapp-float{transition:none}}
+
+
+/* NOVA cinematic Boracay video presentation */
+.nova-coast-video{isolation:isolate;background:#092e35}
+.nova-coast-video:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid rgba(235,213,169,.32);box-shadow:inset 0 0 80px rgba(0,22,27,.28)}
+.nova-coast-video .nova-spa-promo-video{filter:saturate(1.08) contrast(1.03);transform:scale(1.015);animation:novaCoastVideoDrift 24s ease-in-out infinite alternate}
+.nova-stock-footage-note{position:absolute;left:20px;top:18px;max-width:calc(100% - 40px);padding:8px 10px;background:rgba(5,28,30,.68);border:1px solid rgba(239,220,180,.35);color:#fff;font-size:.52rem;letter-spacing:.14em;line-height:1.5}
+.nova-footage-credit{margin:18px 0 0!important;font-size:.65rem!important;color:#c9d8d0!important}
+.nova-footage-credit a{color:#e5c894;text-decoration:underline;text-underline-offset:3px}
+@keyframes novaCoastVideoDrift{0%{transform:scale(1.015) translateX(-.3%)}100%{transform:scale(1.08) translateX(.3%)}}
+@media(max-width:760px){.nova-stock-footage-note{left:10px;top:10px;font-size:.45rem;padding:7px}.nova-video-caption{left:14px;bottom:18px;font-size:.52rem}.nova-coast-video .nova-spa-promo-video{animation-duration:30s}}
+@media(prefers-reduced-motion:reduce){.nova-coast-video .nova-spa-promo-video{animation:none;transform:none}}
