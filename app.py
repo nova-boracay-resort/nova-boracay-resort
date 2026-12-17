@@ -301,6 +301,17 @@ def booking_status():
             payment_details = {row["content_key"]: row["content_value"] for row in rows}
     return render_template("booking_status.html", booking=booking, error=error, payment_details=payment_details)
 
+@app.get("/favicon.ico")
+def favicon():
+    """Serve a lightweight NOVA brand mark for browsers requesting /favicon.ico."""
+    svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+      <rect width="100" height="100" rx="20" fill="#103f3b"/>
+      <text x="50" y="68" text-anchor="middle" font-family="Georgia,serif" font-size="62" fill="#d9bd8e">N</text>
+    </svg>"""
+    response = Response(svg, mimetype="image/svg+xml")
+    response.headers["Cache-Control"] = "public, max-age=86400"
+    return response
+
 @app.get("/robots.txt")
 def robots_txt():
     body = "User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /owner-access/\nSitemap: https://nova-boracay-resort.onrender.com/sitemap.xml\n"

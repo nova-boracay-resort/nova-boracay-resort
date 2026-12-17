@@ -24,22 +24,45 @@ document.addEventListener('DOMContentLoaded',()=>{
  });
  document.querySelectorAll('.main-nav a').forEach(link=>{const target=new URL(link.href,location.origin);if(target.pathname===location.pathname&&target.pathname!=='/')link.setAttribute('aria-current','page');});
  document.querySelectorAll('img').forEach(image=>image.addEventListener('error',()=>{image.classList.add('image-unavailable');image.alt=image.alt+' (image unavailable)';},{once:true}));
- const video=document.querySelector('.spa-video'),videoStatus=document.querySelector('.video-status');
+ const video=document.querySelector('.nova-spa-promo-video, .spa-video'),videoStatus=document.querySelector('.nova-video-status, .video-status');
+ const reducedVideoMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(video){
-  video.muted=true;video.defaultMuted=true;video.autoplay=true;video.loop=true;video.playsInline=true;
-  const showVideoError=()=>{if(videoStatus){videoStatus.textContent='Hindi ma-load ang video. Tingnan ang internet connection at subukang i-play muli.';videoStatus.hidden=false;}};
-  const showTapHint=()=>{if(videoStatus){videoStatus.textContent='Naka-ready ang spa video. Kung hindi ito kusang nag-play, pindutin ang play dahil maaaring naka-block ang autoplay ng browser.';videoStatus.hidden=false;}};
+  video.muted=true;video.defaultMuted=true;video.loop=true;video.playsInline=true;
+  if(reducedVideoMotion){video.autoplay=false;video.controls=true;}
+  const showVideoError=()=>{
+   if(videoStatus){videoStatus.textContent='Hindi ma-load ang cinematic video ngayon. Maaari mong i-refresh ang page o gamitin ang link ng video source.';videoStatus.hidden=false;}
+  };
+  const showTapHint=()=>{
+   if(videoStatus){videoStatus.textContent='Naka-ready ang island video. Pindutin ang video para i-play.';videoStatus.hidden=false;}
+  };
   const clearVideoMessage=()=>{if(videoStatus)videoStatus.hidden=true;};
+  const startPreview=()=>{
+   if(reducedVideoMotion||document.visibilityState!=='visible'||!video.paused||video.error)return;
+   video.muted=true;
+   const attempt=video.play();
+   if(attempt&&typeof attempt.then==='function')attempt.then(clearVideoMessage).catch(showTapHint);
+  };
   video.addEventListener('error',showVideoError);
   video.addEventListener('playing',clearVideoMessage);
   video.addEventListener('canplay',clearVideoMessage);
-  const startPreview=()=>{if(document.visibilityState!=='visible'||!video.paused||video.error)return;video.muted=true;const attempt=video.play();if(attempt&&typeof attempt.then==='function')attempt.then(clearVideoMessage).catch(showTapHint);};
-  video.addEventListener('loadedmetadata',startPreview,{once:true});
-  video.addEventListener('canplay',startPreview);
-  if(document.visibilityState==='visible')startPreview();
-  if('IntersectionObserver'in window){const videoObserver=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){startPreview();videoObserver.disconnect();}},{threshold:.15});videoObserver.observe(video);}
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&video.paused&&!video.ended)startPreview();});
-  video.addEventListener('click',()=>{if(video.paused&&!video.error){video.muted=true;video.play().then(clearVideoMessage).catch(showTapHint);}});
+  if(!reducedVideoMotion){
+   video.autoplay=true;
+   video.addEventListener('loadedmetadata',startPreview,{once:true});
+   video.addEventListener('canplay',startPreview);
+   if(document.visibilityState==='visible')startPreview();
+   if('IntersectionObserver'in window){
+    const videoObserver=new IntersectionObserver(entries=>{
+     if(entries.some(entry=>entry.isIntersecting)){startPreview();videoObserver.disconnect();}
+    },{threshold:.15});
+    videoObserver.observe(video);
+   }
+   document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='visible'&&video.paused&&!video.ended)startPreview();
+   });
+   video.addEventListener('click',()=>{
+    if(video.paused&&!video.error){video.muted=true;video.play().then(clearVideoMessage).catch(showTapHint);}
+   });
+  }
  }
  const shareButton=document.querySelector('.share-site'),shareFeedback=document.querySelector('.share-feedback');
  if(shareButton){shareButton.addEventListener('click',async()=>{const url=window.location.origin+window.location.pathname;try{if(navigator.share){await navigator.share({title:'NOVA Boracay Resort',text:'Discover NOVA Boracay Resort and upcoming Christmas campaign updates.',url});if(shareFeedback)shareFeedback.textContent='Thanks for sharing the NOVA Christmas spirit! 🎄🎁';}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);if(shareFeedback)shareFeedback.textContent='Christmas joy link copied! Share it with friends and family. 🎄';}else{if(shareFeedback)shareFeedback.textContent='Share the NOVA website with friends and family this Christmas. 🎄';}}catch(err){if(err?.name!=='AbortError'&&shareFeedback)shareFeedback.textContent='You can copy the NOVA website address and share the Christmas joy. 🎁';}});}
