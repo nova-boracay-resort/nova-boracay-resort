@@ -65,6 +65,7 @@
  {% endif %}
  </section>
 <section id="rooms" class="stay-section">
+ {% if room_status.verified %}
  <div class="section-heading reveal"><div><p class="eyebrow">YOUR PLACE IN PARADISE</p><h2>Find your <em>stay.</em></h2></div><p>Choose your stay.</p></div>
  <div class="room-grid">
  {% for r in rooms if r.description and not r.description.startswith('Sample listing') %}
@@ -72,8 +73,9 @@
   <div class="room-art"><div class="room-photo-empty">Actual NOVA room photo pending verification</div></div>
   <div class="room-info"><div><p class="eyebrow">ACCOMMODATION</p><h3>{{r.name}}</h3></div><p>{{r.description}}</p><div class="room-meta"><span>Up to {{r.capacity}} guests</span><span>{{r.quantity}} room(s)</span></div>{% if r.bed_details %}<p class="room-extra-detail"><strong>Bed:</strong> {{r.bed_details}}</p>{% endif %}{% if r.amenities %}<p class="room-extra-detail"><strong>Amenities:</strong> {{r.amenities}}</p>{% endif %}<div class="room-price-breakdown"><span>Nightly rate <b>{% if r.rate %}₱{{'%.2f'|format(r.rate)}}{% else %}Quote on request{% endif %}</b></span><span>Service fee / room <b>₱{{'%.2f'|format(r.service_fee or 0)}}</b></span></div><div class="room-bottom"><strong>{% if r.rate %}₱{{'%.2f'|format(r.rate + (r.service_fee or 0))}} <small>/ room, first night incl. fee</small>{% else %}Rate to be confirmed{% endif %}</strong><a href="/section/contact-booking" class="circle-link" aria-label="Ask about {{r.name}}">↗</a></div><a class="room-inquire-link" href="/section/contact-booking">INQUIRE ABOUT THIS ROOM ↗</a></div>
  </article>
- {% else %}<p class="small-note">Room details are being updated. Contact NOVA for current room options and rates.</p>{% endfor %}
+ {% endfor %}
  </div>
+ {% endif %}
 
  <section class="room-inspiration" aria-labelledby="room-inspiration-title">
   <div class="section-heading">
@@ -104,7 +106,7 @@
  </div>
  <div class="nova-spa-copy"><p class="eyebrow">SLOW DOWN · RESTORE · RECONNECT</p><h2 id="nova-spa-title">Make room for <em>relaxation.</em></h2><p>Let the rhythm of island life inspire your next escape. Explore the NOVA experience and plan your preferred stay.</p><a class="button button-gold" href="/section/spa">EXPLORE WELLNESS ↗</a><a class="nova-spa-book" href="/section/contact-booking">PLAN YOUR STAY ↗</a></div>
 </section>
-<section id="discover" class="discover-section nova-photo-hold"><div class="section-heading"><div><p class="eyebrow">NOVA BORACAY RESORT</p><h2>Discover the <em>property.</em></h2></div><p>Only verified NOVA property photos will be displayed in this gallery.</p></div><p class="nova-photo-hold-note">Property gallery temporarily hidden until the original NOVA photos can be verified and loaded.</p></section>
+
 <section class="promo-hub nova-christmas" id="promos" aria-labelledby="holiday-title">
  <div class="christmas-inner">
   <div class="christmas-copy reveal">
