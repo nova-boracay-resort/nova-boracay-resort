@@ -582,11 +582,12 @@ def update_booking(booking_id):
         abort(400)
     if payment_status == "Deposit Verified" and status != "Confirmed":
         flash("I-confirm muna ang reservation bago markahang verified ang deposit.")
-        return redirect(url_for("admin") + "#booking-list")    if payment_status == "Deposit Verified" and reservation_fee <= 0:
+        return redirect(url_for("admin") + "#booking-list")
+    if payment_status == "Deposit Verified" and reservation_fee <= 0:
         flash("Ilagay muna ang owner-approved reservation amount bago markahang verified ang payment.")
         return redirect(url_for("admin") + "#booking-list")
     if payment_status == "Deposit Verified" and not payment_reference:
-        flash("Ilagay ang Maya transaction reference bago markahang Deposit Verified.")
+        flash("Ilagay ang payment transaction reference bago markahang Deposit Verified.")
         return redirect(url_for("admin") + "#booking-list")
     with db() as c:
         current = c.execute(
