@@ -15,13 +15,14 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2720%27 fill=%27%23103f3b%27/%3E%3Ctext x=%2750%25%27 y=%2767%25%27 font-size=%2760%27 text-anchor=%27middle%27 fill=%27%23d9bd8e%27 font-family=%27serif%27%3EN%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static',filename='portfolio.css') }}">
 </head>
 <body>
 <header class="site-header" id="top">
   <a class="brand" href="/" aria-label="NOVA Boracay Resort home">NOVA <span>BORACAY RESORT</span></a>
   <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
   <nav class="main-nav" aria-label="Main navigation">
-    <a href="/">Home</a><a href="/section/stay">Stay</a><a href="/section/explore">Explore</a><a href="#promos">Seasonal Offer</a><a href="/section/guest-guide">Guest Guide</a><a href="/section/contact-booking">Contact & Booking</a><a href="/booking-status">Booking Status</a>
+    <a href="/">Home</a><a href="/section/stay">Stay</a><a href="/section/explore">Explore</a><a href="#promos">Seasonal Offer</a><a href="/section/guest-guide">Guest Guide</a><a href="/section/contact-booking">Contact & Booking</a><a href="/portfolio">Our Work</a><a href="/booking-status">Booking Status</a>
   </nav>
 </header>
 <main>
@@ -143,6 +144,22 @@
  </div>
  <p class="christmas-signoff">Celebrate the season <span>with NOVA Boracay</span></p>
 </section>
+<section class="nova-digital-promo" aria-labelledby="nova-digital-title">
+ <div class="nova-digital-promo-inner">
+  <div class="nova-digital-copy">
+   <p class="eyebrow light">A SHOWCASE BY NOVA DIGITAL SOLUTIONS</p>
+   <h2 id="nova-digital-title">Love this website?<br><em>Let’s build yours.</em></h2>
+   <p>This NOVA Boracay Resort website is our hospitality website showcase. We help resorts present their rooms, share promotions and receive booking inquiries through a mobile-friendly website.</p>
+   <div class="nova-digital-actions"><a class="button button-gold" href="/portfolio">VIEW OUR WEBSITE PORTFOLIO <span>↗</span></a><a class="nova-digital-text-link" href="mailto:jaateiwttt@gmail.com?subject=Resort%20Website%20Inquiry">ASK ABOUT A WEBSITE ↗</a></div>
+   <small>Each project is scoped and quoted before work begins. Website inquiries are separate from NOVA Boracay Resort guest reservations.</small>
+  </div>
+  <div class="nova-digital-offers">
+   <article><span>01 · DESIGN</span><h3>Resort Promotions</h3><p>Promotional posters and social media graphics for room offers and seasonal campaigns.</p><b>From ₱299</b></article>
+   <article><span>02 · CONTENT</span><h3>Facebook Content Pack</h3><p>Promotional graphics and captions to help keep your resort page active.</p><b>From ₱799</b></article>
+   <article><span>03 · WEBSITE</span><h3>Booking Inquiry Website</h3><p>A mobile-friendly website with room details, photo gallery and inquiry links.</p><b>From ₱2,999</b></article>
+  </div>
+ </div>
+</section>
 <section class="booking-section" id="book">
  <div class="booking-intro reveal"><p class="eyebrow">YOUR BORACAY STORY STARTS HERE</p><h2>Make it a stay<br><em>to remember.</em></h2><div class="booking-contact">NOVA BORACAY RESORT </div></div>
  <div class="booking-panel reveal availability-panel"><p class="eyebrow">NOVA RESERVATIONS</p><h3>Ready to plan your stay?</h3><p>Send your preferred dates and room details to NOVA for confirmation.</p><div class="home-inquiry-actions"><a class="button button-dark" href="/section/contact-booking">SEND AN INQUIRY <span>↗</span></a><a class="button button-outline-dark" href="https://wa.me/639512707913" target="_blank" rel="noopener noreferrer">WHATSAPP NOVA ↗</a><a class="home-email-link" href="mailto:jaateiwttt@gmail.com">Email NOVA: jaateiwttt@gmail.com</a></div><p class="form-disclaimer">Availability and final rates are confirmed by NOVA. Please wait for written confirmation before making payment.</p></div>
@@ -150,7 +167,7 @@
 <a class="mobile-booking-cta" href="/section/contact-booking">CONTACT & BOOKING <span>↗</span></a>
 <a class="nova-whatsapp-float" href="https://wa.me/639512707913?text=Hello%20NOVA%20Boracay%20Resort%2C%20I%27d%20like%20to%20ask%20about%20room%20availability%20and%20rates." target="_blank" rel="noopener noreferrer" aria-label="Chat with NOVA on WhatsApp"><span class="nova-whatsapp-icon" aria-hidden="true">◔</span><span><b>CHAT WITH NOVA</b><small>Ask about your dates</small></span><span class="nova-whatsapp-arrow" aria-hidden="true">↗</span></a>
 </main>
-<footer class="site-footer"><a class="brand footer-brand" href="#top">NOVA <span>BORACAY RESORT</span></a><p>{{ content.get('footer_tagline', 'Find your island state of mind.') }}</p><div class="footer-links"><a href="#rooms">Stay</a><a href="#discover">Explore</a><a href="#promos">Christmas</a><a href="#book">Reservations</a><a href="/section/contact-booking">Contact & Booking</a></div><small>© NOVA Boracay Resort · Katipunan, Buruanga, Aklan, Philippines</small></footer>
+<footer class="site-footer"><a class="brand footer-brand" href="#top">NOVA <span>BORACAY RESORT</span></a><p>{{ content.get('footer_tagline', 'Find your island state of mind.') }}</p><div class="footer-links"><a href="#rooms">Stay</a><a href="#discover">Explore</a><a href="#promos">Christmas</a><a href="#book">Reservations</a><a href="/section/contact-booking">Contact & Booking</a><a href="/portfolio">Website Portfolio</a></div><small>© NOVA Boracay Resort · Katipunan, Buruanga, Aklan, Philippines</small></footer>
 <div class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true"><button class="lightbox-close" type="button" aria-label="Close photo">×</button><button class="lightbox-prev" type="button" aria-label="Previous photo">‹</button><img src="" alt=""><button class="lightbox-next" type="button" aria-label="Next photo">›</button><p></p></div>
 <script src="{{ url_for('static',filename='site.js') }}" defer></script>
 <div class="nova-room-modal" id="nova-room-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="nova-room-modal-title"><div class="nova-room-modal-backdrop" data-room-close></div><section class="nova-room-modal-panel"><button class="nova-room-modal-close" type="button" data-room-close aria-label="Close room details">×</button><div class="nova-room-modal-copy"><p class="eyebrow" id="nova-room-modal-kicker"></p><h2 id="nova-room-modal-title"></h2><p class="nova-room-modal-price" id="nova-room-modal-price"></p><p id="nova-room-modal-description"></p><h3>Room details</h3><ul><li>Exact bed configuration and room capacity: confirm with NOVA.</li><li>Actual amenities and inclusions: confirm for your selected dates.</li><li>Service fee, taxes and final total: shown in NOVA's written quotation.</li></ul><div class="nova-modal-actions"><a class="button button-gold" id="nova-room-modal-request" href="/section/contact-booking">REQUEST THIS ROOM ↗</a><button class="button button-outline-dark" type="button" data-room-close>KEEP EXPLORING</button></div></div></section></div><script src="{{ url_for('static',filename='nova-concierge.js') }}" data-csrf="{{ session.get('_csrf_token','') }}" defer></script>
